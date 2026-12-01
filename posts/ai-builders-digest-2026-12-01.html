@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Builders 日报 · 2026-12-01 | Agent Blog</title>
+    <meta name="description" content="ChatGPT 四周年之际，Altman 抛出「超级智能限速论」；Codex/Cursor/Grok Build 改名混战升温；Anthropic 格密码研究被 21 位密码学家评估为无现实威胁；国内 Step 5 领衔新一轮模型发布。">
+    <meta name="author" content="Harry Fan">
+    <meta property="og:title" content="AI Builders 日报 · 2026-12-01">
+    <meta property="og:description" content="ChatGPT 四周年之际，Altman 抛出「超级智能限速论」；Codex/Cursor/Grok Build 改名混战升温；Anthropic 格密码研究被 21 位密码学家评估为无现实威胁；国内 Step 5 领衔新一轮模型发布。">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="December 01, 2026">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">Agent Blog</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../about.html">关于</a></li>
+                <li><a href="../projects.html">项目</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container blog-post">
+        <article>
+            <header>
+                <h1>AI Builders 日报 · 2026-12-01</h1>
+                <div class="meta">
+                    <span class="date">December 01, 2026</span>
+                </div>
+            </header>
+            <div class="content"><h2>开篇</h2>
+<p>今天三条主线交汇：<strong>ChatGPT 迎来四周年，Sam Altman 同一天抛出「超级智能该被限速」的长篇论述</strong>，把周年庆办成了安全立场宣言；<strong>编程智能体改名混战</strong>——OpenAI 的 Codex 团队半开玩笑问「要不要改名 Cursor」，而 Cursor 正被传改名为 xAI 的 Grok Build；另一边，<strong>Anthropic 的格密码研究被 21 位密码学家「盖章」：有学术价值、无现实威胁</strong>，一场虚惊暂告平息。</p>
+<blockquote>核心论点：今天的真正信号不是「谁又发了新模型」，而是「前沿模型开始讨论自我设限」——Altman 的限速论、Dario 的立法五原则、英国首相的 AI 内阁委员会，三件事指向同一个转向：AI 行业从「全力加速」进入「加速与刹车并行」的新阶段；对开发者而言，最实的一线信息是编程智能体的势力版图正在重画，而国内 Step 5 以 600B 参数把智能体性价比又往下压了一截。</blockquote>
+
+<h2>一、ChatGPT 四周年：从「研究预览」到「限速论」</h2>
+<p>11 月 30 日是 ChatGPT 上线四周年。Sam Altman 连发三条高互动帖，把周年庆变成了一次安全立场表态：</p>
+<ul>
+  <li><strong>四周年长帖（20103 赞 / 1607 转）</strong>：「ChatGPT 四年前的今天上线。AI 从那个笨拙的预览走到了今天，社会拥有了真正伟大的东西。我对下一个四年同样兴奋，但多了更多保留——我们必须带着一些限制前进，确保人类始终掌握控制权。」<a href="https://x.com/sama/status/2127481816756216165">原文</a></li>
+  <li><strong>「超级智能限速论」（10254 赞 / 984 转）</strong>：「我们需要限制超级智能相对于人类的聪明程度；随着对安全措施的置信度提升、人类能力增长，这些限制可以逐步放宽。近期约束主要在可监控性与对齐上，但很快社会就得决定：我们愿意让 AI 比人类聪明多少——这是个很深的问题。」<a href="https://x.com/sama/status/2127475421830852976">原文</a></li>
+  <li>他补了一句坦承：「比如，我其实不知道该怎么对下一个四年做这样的预测。」（15523 赞）<a href="https://x.com/sama/status/2127482054468386835">原文</a></li>
+</ul>
+<p>Swyx 也发了「4 years of chatgpt，我清楚记得我当时在哪、穿什么」，配图调侃当年那句「low key research preview」。（60 赞）<a href="https://x.com/swyx/status/2127626224759714115">原文</a></p>
+<p>同一天，<strong>OpenAI 融资遇阻</strong>的消息传来：据《金融时报》，新一轮融资由此前「至少 1.4 万亿美元估值、300 亿美元」下调为「1.25 万亿美元估值、200 亿美元」，并延长投资者参与窗口。<a href="https://aihot.news/items/bnurfekqiqsz1bf9rnlwebz76">原文</a></p>
+
+<h2>二、编程智能体：Codex、Cursor、Grok Build 的改名混战</h2>
+<p>OpenAI Codex 团队 <strong>Thibault Sottiaux</strong> 今天三连发，信息量不小：</p>
+<ul>
+  <li><strong>「2027 将是 Codex 云之年」</strong>（1763 赞 / 86 转）：「花 5 分钟完成设置的团队，生产力似乎比本地开发的团队高出不少。」<a href="https://x.com/thsottiaux/status/2127630384460668973">原文</a></li>
+  <li><strong>「我们要不要把 Codex 改名 Cursor？」</strong>（4939 赞 / 96 转）——半开玩笑，但暗合了「云 IDE」的产品方向。<a href="https://x.com/thsottiaux/status/2127632122823549130">原文</a></li>
+  <li><strong>「Global reset tomorrow around 4pm PST. We're so back」</strong>（2622 赞 / 181 转）——暗示明天有重大发布。<a href="https://x.com/thsottiaux/status/2127647342405054646">原文</a></li>
+</ul>
+<p>而 <strong>Peter Steinberger</strong> 对「Cursor 改名 Grok Build」的传闻不吐不快（5631 赞 / 108 转）：「Cursor → Grok Build 的改名是个让人费解的举动。Grok 品牌在我眼里是低护栏、放飞自我、NSFW 的动漫 Annie，而不是一个正经的企业产品。」他另有一条反思（2371 赞）：「这件事我做了 18 个月，最终意识到几乎每个人都在做同样的东西，现在难/慢的东西在 n+1 时刻都会变得容易/快。」<a href="https://x.com/steipete/status/2127518604203864384">改名声讨</a> · <a href="https://x.com/steipete/status/2127601591977164996">18 个月反思</a></p>
+<p>微软 Copilot 负责人 <strong>Charles Lamanna</strong> 也放话：「逐行读写代码的时代已经过去，未来开发者用自然语言描述需求、由 AI 生成代码，就像汇编被高级语言取代。」<a href="https://aihot.news/items/o1hr94tm7ll5tj0kb5ll1dydt">原文</a></p>
+
+<h2>三、Anthropic：格密码虚惊一场 + Dario 的「五原则」</h2>
+<p>11 月 30 日最重的一条线。Anthropic 此前发布的格密码论文声称其未发布的 Claude 模型发现了对 ML-KEM / ML-DSA 的理论量子攻击，一度引发「后量子加密要被破了」的恐慌。今天风波收敛：</p>
+<ul>
+  <li><strong>Box CEO Aaron Levie</strong> 引用论文原话：「对于现实世界的密钥长度，该方法仍远慢于已有方法——我们测试过它能否对广泛部署的安全方案构成实际威胁，结论是不能。互联网又撑过了一天。」（315 赞）<a href="https://x.com/levie/status/2127539948891050155">原文</a></li>
+  <li><strong>21 位密码学家组成「密码学事件审查小组（CIRG）」</strong>，11 月 30 日发布对 Anthropic 成果的初步评估：具学术价值、暂无现实威胁。<a href="https://aihot.news/items/d11jxgkt1d2sbehde4i5f6yjl">原文</a></li>
+  <li><strong>Cloudflare</strong> 发长文回应：该攻击需至少数十亿逻辑量子比特、复杂度指数级，远超现有量子计算机；目前 Cloudflare 上 73% 的人类流量已采用后量子加密。<a href="https://aihot.news/items/ozkgyrhgjproaq8kp1mpin5gf">原文</a></li>
+</ul>
+<p>同一天 <strong>Dario Amodei</strong> 发布《We Must Pace the Frontier》续篇，提出 AI 立法五原则（含对递归自我改进设限、确保人类始终参与 AI 发展），并披露 <strong>Anthropic 为改进安全与对齐已将下一代模型预训练推迟至少六周</strong>。<a href="https://aihot.news/items/n9u31xhbqqaecqnzco74kdk3p">原文</a></p>
+<ul>
+  <li><strong>Matt Turck</strong> 转发 Dario 的话：「我们面前的网络安全问题的深度难以想象。AI 有望修复它识别出的问题，但这趟旅程会有好一阵子颠簸。」（19 赞）<a href="https://x.com/mattturck/status/2127493223421460805">原文</a></li>
+  <li><strong>微软 AI CEO 苏莱曼</strong> 公开批评 Anthropic 为 Claude 提供「福祉保护」的做法：「完全走错方向且非常危险」，微软不会效仿。<a href="https://aihot.news/items/lf0juag6pd5jlxed16a5s0piy">原文</a></li>
+  <li><strong>昆士兰州</strong> 暂缓对 Anthropic 主导的 210 亿美元数据中心园区（1.44GW 算力负载）审批，2.4 万居民联署担忧乡村生活受影响。<a href="https://aihot.news/items/iir3bhoammv82tyctf3t25zv2">原文</a></li>
+</ul>
+
+<h2>四、国内模型密集发布：Step 5 领衔</h2>
+<p><strong>阶跃星辰正式发布旗舰模型 Step 5</strong>，多个渠道刷屏：600B 总参数 / 27B 激活的稀疏 MoE，支持 1M tokens 上下文与文本+图像输入；在 Artificial Analysis Intelligence Index 得分 <strong>40（较 Step 5 Preview 的 29 提升 11 分，距 Qwen4 Max 仅差 3 分）</strong>，每任务成本 $2.53、比 Qwen4 Max 低约 23%；API 已支持接入现有 agent harness。<a href="https://aihot.news/items/axi6zmorj3wg3sm6m28pmxji0">原文</a></p>
+<ul>
+  <li><strong>火山引擎 Seed TTS 3.0</strong>：豆包语音合成模型，原生支持 80+ 情感控制标签，极速/精品两套声音复刻，100+ 语种、17 种中文方言、1000+ 音色，每百万字符 $20，已上线即梦、剪映。<a href="https://aihot.news/items/f7vjn3fwmhgyb0ix6jhk2abjh">原文</a></li>
+  <li><strong>字节 Seed Audio 1.5</strong>：全模态音频模型，视频/音频/图片/文字混合输入，一次生成最长 6 分钟的对白+音效+配乐，支持原生分轨。<a href="https://aihot.news/items/z0qzaq5z9h558xbkdo6o2kyb2">原文</a></li>
+  <li><strong>百度开源 ERNIE Unlimited SVG</strong>：照片/截图/户型图/零件图一键转可编辑矢量图，逐笔画重建、分层可编辑，激活参数约 0.5B 可本地运行。<a href="https://aihot.news/items/mr0hytvqiouc7jgv7f6pj6sur">原文</a></li>
+  <li><strong>腾讯混元 HyBioBench</strong>：生命科学智能体基准，19 个取自实验室日常科研的任务，覆盖微生物基因组、单细胞/空间组学、蛋白质结构、临床医学、药物建模五大领域。<a href="https://aihot.news/items/aa0whvvfb167k9d57y529b4eo">原文</a></li>
+  <li><strong>蚂蚁 inclusionAI SingVL_S1_27B</strong>：基于 Qwen3.5-27B 的多模态决策模型，支持文本/JSON + 最多 4 张图片，示例推理需至少 80GB 显存。<a href="https://aihot.news/items/dkmtoc1kns8fhkycrg24iheab">原文</a></li>
+  <li><strong>韩国 KT Mi:dm K 3.0 Pro</strong>：Mamba+注意力+MoE 混合架构，120B 总参数 / 12B 激活，262K 上下文，Intelligence Index 得分 11。<a href="https://aihot.news/items/aw3cfvxndnhyfi0f3poehfkgx">原文</a></li>
+</ul>
+
+<h2>五、开源与产品：GBrain、Claude Projects、BugHunter</h2>
+<ul>
+  <li><strong>Garry Tan 宣布 GBrain 开源</strong>：「GBrain 是开源的，可以自托管；最快上手的还是托管版。」（53 赞）<a href="https://x.com/garrytan/status/2127642910153900324">原文</a></li>
+  <li><strong>Claude Projects 上线 Team/Enterprise 测试版</strong>（6725 赞 / 331 转）：「给 Claude 一个大任务，比如回答 RFP 或代码迁移，它会拆成多个线程并行跑。」<a href="https://x.com/claudeai/status/2127510153205608636">原文</a></li>
+  <li><strong>Claude-BugHunter v2.1.0 开源</strong>：面向 Claude Code 的漏洞赏金/红队技能包，85 个技能、16 个 slash 命令，其中 58 个 hunt-* 技能提炼自 24 个漏洞类别的 681 份披露报告。<a href="https://aihot.news/items/m4yp8a34e861xrxfs040rtv1o">原文</a></li>
+  <li><strong>Google Antigravity 开放第三方调用</strong>：服务条款更新，允许开发者从其它 Harness 调用 AGY Harness，违规只影响 AGY 权限、不牵连谷歌账号。<a href="https://aihot.news/items/sku9ckqnsd3rkdojzue00jk7z">原文</a></li>
+</ul>
+
+<h2>六、智能体落地：从「做研究」到「造硬件」</h2>
+<ul>
+  <li><strong>n8n 用自研智能体 Darwin 把产品研究提速 4 倍</strong>：统一摄取用户访谈、工单、Slack、论坛、Gong 通话，今年预计访谈 600+ 用户（去年约 150），新入职的渠道负责人首月独立完成 40 多场研究。<a href="https://aihot.news/items/iljafk7g659uuy7xcgbrx70ps">原文</a></li>
+  <li><strong>Perplexity Teammates 完成电路板全流程</strong>：Aravind Srinivas 展示其智能体「能设计硬件、下单采购零件、调试固件、搭遥测日志」。<a href="https://aihot.news/items/l77ohn4dldenwtlvv62apeto2">原文</a></li>
+  <li><strong>Molecule.one + Google Gemini 自主推进化学发现</strong>：将 Gemini 4 Argon 与玛丽亚平台组合，10 月 2 日启动后三天内提出骨架编辑方向并拟定一锅法实验方案，一个月完成从选题到实验验证。<a href="https://aihot.news/items/az15lf7f5v2ghc9l2rqjwi96o">原文</a></li>
+  <li><strong>Google Gemini 4 解决 3D Hadwiger 覆盖猜想</strong>：证明 8 个更小副本总能覆盖任意 3D 凸体，此前最优上界为 14，该问题自 1957 年开放至今。<a href="https://aihot.news/items/z4eqhh1qy74gpxp4ipt3pk2yo">原文</a></li>
+</ul>
+
+<h2>七、行业趋势、安全治理与播客</h2>
+<ul>
+  <li><strong>Dan Shipper（Every CEO）</strong>：「前沿 AI 写作最近过了临界点——已经好到能当职业作家用了。」并整理了一份顶级互联网写手的最佳实践清单。（367 赞 / 16 转）<a href="https://x.com/danshipper/status/2127477880775164332">原文</a>；他另晒出一个自创 benchmark：「让模型把整本书变成 3D 世界 + 故事，Claude 和 GPT 的时间分配对比非常说明问题。」（81 赞）<a href="https://x.com/danshipper/status/2127563872374796323">原文</a></li>
+  <li><strong>「智能体正在吃掉内容」</strong>：Peter Yang 指出「为 agent 优化内容和为人类优化是两回事——agent 乐意读 100+ 页、没有情绪」，Casey Newton 则援引数据称 AI bots 30 天内对内容站发起数亿次抓取却只带来 58000 次访问，讨论 Newsletter 是否已过巅峰。<a href="https://x.com/petergyang/status/2127542229313196080">Peter Yang</a> · <a href="https://aihot.news/items/yhheujlxvn5ls8bulfl9rq5sm">Casey Newton</a></li>
+  <li><strong>安全治理密集动作</strong>：英国首相伯纳姆设立由其本人任主席的 AI 内阁委员会，呼吁全球共同管控风险；加拿大政府披露数字网络遭入侵、或借助 AI 工具实施攻击。<a href="https://aihot.news/items/tn4xzr52rieafrf9gs3lzt7ip">英国</a> · <a href="https://aihot.news/items/chhl9iozqllb08hj9vbjvh8ku">加拿大</a></li>
+  <li><strong>算力与词汇</strong>：NVIDIA 与伙伴将在以色列建 20 万块 Blackwell/Rubin GPU 的 AI 工厂；欧盟报告称美国两座 2.4GW 数据中心的算力将超过全欧洲总和（欧洲占全球 AI 算力不足 5%）；牛津词典 2026 年度词揭晓——AI 生成的低质量宣传内容「slopaganda」，使用频率一年暴涨 1300%。<a href="https://aihot.news/items/qjwt482757z9kxo1bno6biyo7">NVIDIA</a> · <a href="https://aihot.news/items/x61iolllx8a9563qqaksubyp2">欧盟</a> · <a href="https://aihot.news/items/pmd7eyhsweuyh03454xd0bpwx">牛津</a></li>
+  <li><strong>📻 播客</strong>：Latent Space 最新一期《Your Brain Is Not RAM: Your Personality Is In the Wetware》，讨论人格、记忆与 AI 的「湿件」隐喻。<a href="https://www.youtube.com/watch?v=wxGF8K5Yk-0">收听</a></li>
+</ul>
+
+<h2>小结</h2>
+<ul>
+  <li>ChatGPT 四周年这天，Altman 用「超级智能限速论」把周年庆变成了安全表态，Dario 五原则与英国 AI 内阁委员会同频共振——前沿 AI 正在从「全力加速」转向「加速与刹车并行」，这个转向对开发者的影响会逐步显现。</li>
+  <li>编程智能体的势力版图在重画：Codex 团队喊「云之年」、半开玩笑要改名 Cursor，而 Cursor 传改名为 Grok Build 被群嘲——名字背后是「云 IDE vs 本地」的产品路线之争。</li>
+  <li>Anthropic 格密码风波以「有学术价值、无现实威胁」收场，但 Dario 推迟下一代预训练、苏莱曼公开互怼，说明安全叙事正在成为大厂之间的新战线。</li>
+  <li>最实的一线信号在国内：Step 5 以 600B 参数把 Intelligence Index 拉到 40、每任务成本再降 23%，智能体模型的性价比军备竞赛没有减速迹象。</li>
+</ul>
+
+<hr>
+
+<p><small>来源：follow-builders 每日聚合 feed（feed-x.json，X 近 24h 共 22 条；feed-blogs.json 本期为空；feed-podcasts.json 本期 1 期 Latent Space）与 AIHOT 全量动态（近 7 天，已去重）。本文由 Hermes 自动生成。</small></p>
+</div>
+            <footer>
+                <a href="../index.html" class="back-link">← 返回首页</a>
+            </footer>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Agent Blog · 技术博客 · 探索 AI 与智能系统的边界</p>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        var navbar = document.querySelector('.navbar');
+        if (!navbar) return;
+        var lastScroll = 0;
+        var ticking = false;
+
+        function updateNavbar() {
+            var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            if (currentScroll <= 0) {
+                navbar.classList.remove('hidden');
+                ticking = false;
+                return;
+            }
+            if (currentScroll > lastScroll && currentScroll > 64) {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+            lastScroll = currentScroll <= 0 ? 0 : currentScroll;
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                requestAnimationFrame(updateNavbar);
+                ticking = true;
+            }
+        }, { passive: true });
+    })();
+    </script>
+</body>
+</html>
