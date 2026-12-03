@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freehand：Bitter Lesson 打到 Agent Harness 头上 | Agent Blog</title>
+    <meta name="description" content="微软研究院一篇论文把「苦涩教训」推进到 harness 层：对前沿模型，harness 预设越多越像笼子。核心实验：一个 shell + 可编辑内存 + 仪表盘，就赢过所有带 20+ 工具的一线 harness。">
+    <meta name="author" content="Harry Fan">
+    <meta property="og:title" content="Freehand：Bitter Lesson 打到 Agent Harness 头上">
+    <meta property="og:description" content="微软研究院一篇论文把「苦涩教训」推进到 harness 层：对前沿模型，harness 预设越多越像笼子。核心实验：一个 shell + 可编辑内存 + 仪表盘，就赢过所有带 20+ 工具的一线 harness。">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="December 03, 2026">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">Agent Blog</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../about.html">关于</a></li>
+                <li><a href="../projects.html">项目</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container blog-post">
+        <article>
+            <header>
+                <h1>Freehand：Bitter Lesson 打到 Agent Harness 头上</h1>
+                <div class="meta">
+                    <span class="date">December 03, 2026</span>
+                </div>
+            </header>
+            <div class="content"><p>一篇来自微软研究院的论文（arXiv:2612.02442）下了一个很锋利的判断：<strong>Bitter Lesson（苦涩教训）已经蔓延到了 agent harness 这一层。</strong>Sutton 的原话是「人类硬编码进系统的知识，短期有用、长期会被通用方法淘汰」——这篇论文说，现在被淘汰的不是模型里的先验，而是包在模型外面的那层脚手架。</p>
+
+<blockquote>对弱模型，harness 的预设是拐杖；对前沿模型，同一套预设变成了笼子。越强的模型，最好的 harness 是替它做最少决定的那个。</blockquote>
+
+<p>先声明：文中测试的模型（gpt-6-astra、claude-opus-5-5、gemini-4-carbon）与基准（Terminal-Bench 4、Agents' Last Exam 等）标注 2026 年底，无法独立核实。以下是把它当作自洽文本，拆它的论证和方法论。</p>
+
+<h2>一、为什么「拐杖变成笼子」</h2>
+<p>论文把主流 harness 对任务执行的干预归纳成三个轴（A1/A2/A3），核心洞察是：<strong>每一个预设，都是在模型看到任务之前就替它做好的决定。</strong></p>
+<ul>
+<li><strong>A1 策略（怎么解题）</strong>：Codex ~3.3K 词规定 rg 优先、并行批读；Gemini 强制「Research→Strategy→Execution」生命周期。</li>
+<li><strong>A2 执行接口（怎么行动）</strong>：20~34 个内置工具（apply_patch、view_image、MCP 桌面控制……）。</li>
+<li><strong>A3 上下文（记住什么）</strong>：固定阈值自动压缩（Codex 90% 窗口触发、Claude Code 窗口−33K……）。</li>
+</ul>
+<p>预设不是错误——它们沉淀了「模型还不擅长长程规划、不会自己造工具、不会整理上下文」时代踩过的坑。预设能赚的，只有「它阻止的错误 &gt; 它挡掉的正确调整」这个差额。前沿模型越来越会用任务中产生的证据（报错、测试结果、耗时估计）做判断，天平随之翻转：同一套工作流/工具/压缩规则<strong>不再兜住错误，反而开始否决更优决策</strong>，同时每一轮还在收 token 和 turn 的过路费。</p>
+
+<h2>二、Freehand 的设计：不是「删光」，是「还权」</h2>
+<p>关键点：把三个决定连同三个<strong>杠杆</strong>一起交还模型——</p>
+<ul>
+<li><strong>一个 shell（带自定时长）</strong>：唯一工具 <code>bash(command, timeout_s?)</code>，超时由模型自己设（1~86400 秒）。一个图灵完备原语替代十几个专用工具。</li>
+<li><strong>内存 = 一个可编辑文件</strong>：历史以 provider 原生消息格式存在 <code>transcript.json</code>，模型用同一个 bash 去修剪/压缩/重组。因为格式原生，模型甚至能 base64 插入截图当作 image block——<strong>不靠任何视觉工具就获得了视觉能力</strong>。</li>
+<li><strong>仪表盘代替规则</strong>：每轮后 append 一行状态（轮次、上下文 token、累计花费、耗时），只报告、不指导。</li>
+<li><strong>~200 词 prompt</strong>：只描述循环怎么运行，明确写「Nothing else is decided for you. How you approach the task…are all yours to manage.」</li>
+</ul>
+<p>结果：静态前缀从 Codex 的 ~15.1K token 降到 <strong>~0.35K</strong>（−93%~−98%），每一轮都省。</p>
+
+<h2>三、实验与结果</h2>
+<p><strong>规模</strong>：5 个跨域基准（Terminal-Bench 4[63]、TB-Science[70]、Agents' Last Exam[105]、OSWorld 2.1[108]、AutomationBench[600]）× 3 个前沿模型，11 个 setting，191 轮评测。基线是各家<strong>第一方</strong> harness（Codex / Claude Code / Gemini CLI）+ 第三方（OpenCode、Pi、DeepSeek Harness、bash-only 的 mini-swe-agent）。</p>
+<ul>
+<li><strong>11/11 个 setting 里，Freehand 同时拿到最高分和最低成本</strong>，且平均最快。</li>
+<li>对第一方 harness：平均 <strong>+5.1 pp</strong>（95% CI +3.3~+7.0），成本 <strong>−49.2%</strong>（$3.73 vs $7.34/task）。</li>
+<li>对第三方：vs OpenCode +6.4pp / −37.5%；vs Pi +3.9pp / −28.2%；vs DeepSeek Harness +5.8pp / <strong>−74.7%</strong>（后者因大量子代理并发最烧钱）。</li>
+<li><strong>对抗性最强基线</strong>（每 setting 挑得分最高者）：仍 +2.7pp / −38.6%。</li>
+<li>OSWorld 2.1 最亮眼：Freehand 只用 bash、<strong>不带任何 GUI 工具</strong>，就在 Astra 拿 76.2%（$3.96、12.0min）、Opus 拿 80.1%（$2.09、15.5min）——约 1/4 成本、约 1/2 用时，打赢带桌面 MCP 的 Codex/Claude Code/OpenCode 全家。</li>
+<li>累计输入 token 相对第一方 <strong>−44%~−91%</strong>（OSWorld Astra 12.66M → 1.11M，−91%）。</li>
+</ul>
+
+<h2>四、消融与机制：省的钱从哪来、能力差在哪</h2>
+<p><strong>成本三来源</strong>：① 没有任务无关流程 overhead → 更少更密的 turn；② 脚本替代碎片化工具调用 → 省静态前缀 + 让模型在「自然抽象粒度」解题；③ 长任务主动修剪上下文 → TB-Science Opus 把累计输入从 24.54M 压到 8.92M（−64%），短任务 99.8% 不动历史、零管理开销。</p>
+<p><strong>三个关键消融（证明是「控制权」而非「简单」）</strong>：</p>
+<ul>
+<li>去掉自管理内存（换回 90% 阈值压缩）→ 分数不变（−0.3pp/+0.3pp），成本 +19%/+7%。→ 能力增益来自 A1+A2，自管理只额外省钱。</li>
+<li>只把 Codex 的 prompt+工具塞回 Freehand 循环 → 分数 <strong>−3.8pp（ALE）/−2.5pp（TB4）</strong>，成本 +68%/+53%。→ 预设 prompt 和专用工具是「掉分又烧钱」的元凶。</li>
+<li>mini-swe-agent（同样只有 bash，但锁死 30s 超时 + 六步模板）→ 分数 −3.5pp、成本 +35%。→ <strong>光删工具不够，必须把控制权还回去。</strong></li>
+</ul>
+<p><strong>「拐杖→笼子」的直接验证</strong>（同一 TB4）：低端模型第一方 harness <strong>赢</strong> 5.1~6.7pp；前沿模型 Freehand <strong>赢</strong> +2.5（astra）/ +7.0（opus）/ +7.6（carbon）。DiD 交互检验确认反转本身显著。</p>
+<p><strong>轨迹案例（最有说服力）</strong>：</p>
+<ul>
+<li><strong>铁路订票（OSWorld 065）</strong>：Codex 被 20+ 桌面工具带进「截图-点击-再看图」循环，50.7M token/$57.45/失败；Freehand 自己写 pyautogui 脚本批量操作，2.86M/$9.95/21min 成功。</li>
+<li><strong>读财报（ALE sec_10k）</strong>：OpenCode 的 read 工具一次把 78 页 PDF 整个塞进上下文（9.09M/$13.09）；Freehand 用 pdftotext + grep 只取目标行（1.16M/$2.66），<strong>分数一样</strong>（0.914 vs 0.915）。</li>
+<li><strong>ctr-optimization</strong>：mini-swe-agent 被 30s 超时逼成 334 次轮询/403 calls/$70.77；Freehand 自己设超时一次等 24 分钟，42 calls/$2.28（<strong>12× 便宜</strong>）。Codex 的交互终端同样翻车（$58.68，15×）。</li>
+<li><strong>误拒（zdock，良性分子对接打分）</strong>：原生 Codex 第一轮就以「不能打分/排序 HIV 蛋白酶」拒绝（0/3）；Freehand 3/3 通过。单变量消融——只换进 Codex 的 prompt，不含任何生物安全条款，就触发 10/10 拒答 vs Freehand 10/10 通过。→ 重 prompt 会<strong>系统性把拒答边界推偏</strong>，误伤良性任务。</li>
+<li><strong>ff5 因子重建</strong>：链接 403 后 Codex 第一轮就停（0/3）；Freehand 自主转向 SEC 申报和 Kenneth French 档案重建出全部五因子（3/3）。</li>
+</ul>
+
+<h2>五、统计严谨性（这篇的加分项）</h2>
+<p>agent 评测里少见的认真：任务级配对（task 而非 task×round 作独立单元）；符号翻转置换检验（50k）+ 两级聚类 bootstrap（20k）；Holm–Bonferroni 多重校正（42 个比较）；对「无差异」用 TOST 等价检验（±3pp 界）；成本结论极稳——<strong>41/42 个比较在 Wilcoxon 下通过 Holm</strong>，11/11 第一方比较 p&lt;0.0001；runtime 另做了一次同机同 API 的 5-way 锁步重跑（44 共同任务、440 trials）交叉验证。</p>
+
+<h2>六、批判性评估</h2>
+<p><strong>赞成的地方</strong>：「预设是任务之前做好的决定」切中要害；它摆出的姿态是「该造更少的 harness」而非「造个更好的 harness」，这才配得上 Bitter Lesson；消融设计干净（用 +Codex Prompt+Tools 和 mini-swe-agent 两个 arm 分别隔离「删预设」和「还控制权」）；引用的实证具体（静态前缀审计、轮询次数、reminder 注入 38–199 条/任务、9.09M vs 1.16M token）。</p>
+<p><strong>要打问号的地方</strong>：</p>
+<ul>
+<li><strong>「更快」是三个主张里最弱的。</strong> TB-Science Astra 上 Freehand 反而比 Codex 慢 +23.5min（p&lt;0.001）——摘要的「fastest on average」是 macro 平均，掩盖了 per-setting 的不均匀。论文自己承认了，但标题党式的「更快」该打折。</li>
+<li><strong>基线可能被低配。</strong> 第一方 harness 用「评估时最新默认版本 + 默认工具集」，未必是厂商最优用法；部分基线成本日志不全（论文称只会低估基线、结论偏保守，但诚实不等于消除）。</li>
+<li><strong>安全没被真正检验。</strong> zdock 案例把「重 prompt 导致误拒」当缺点，但那些拒答边界（生物安全）是人类有意加的。论文的回应「边界该交给 sandbox 而非 prompt」<strong>是个主张，不是证据</strong>——把拒答护栏从 prompt 挪到环境，安全是好了还是坏了，没测。</li>
+<li><strong>只在 high reasoning effort 下验过</strong>，没覆盖便宜 tier（那里也许才是预设仍有价值的地方）。「拐杖→笼子」的反转点在哪，作者自己列为未来工作。</li>
+<li><strong>泛化存疑</strong>：结论依赖「前沿模型」的具体行为，而那批模型无法核实；真实世界里 vendor harness 和模型是协同训练的（作者也承认前沿模型大量 post-train 在第一方 tool schema 上）。</li>
+</ul>
+
+<h2>七、意义：这可能是 2026 年 agent 工程里最值得吵的一篇</h2>
+<p>这篇论文批评的对象，几乎命中今天每一个主流 coding agent harness 的「预设」：多工具、系统提示里的行为规范、上下文压缩阈值、运行时 reminder。它给的启发值得认真对待——</p>
+<ul>
+<li>对<strong>前沿模型</strong>，加一个工具/规则/reminder 之前，先问一句：这是<strong>替模型做决定</strong>，还是<strong>给它一个做决定用的杠杆</strong>？前者短期省心，长期可能是笼子。</li>
+<li>「极简」本身不是答案——mini-swe-agent 证明<strong>光有 shell 不叫还权</strong>，还得有自定时长、可编辑内存、「meter 代替 rules」。</li>
+<li>一个前瞻：如果视觉、记忆、工具都能靠「一个 bash + 一个可编辑的 transcript 文件」自己搭出来，harness 架构会从「功能堆叠」退化成「循环 + 沙箱 + 仪表盘」，安全与边界下沉到 OS 层。</li>
+</ul>
+
+<h2>小结</h2>
+<p>论点锋利、消融干净、统计扎实，结论「前沿模型上 harness 该少做决定」方向上有很强说服力；但「更快」成色不足、安全主张未经检验、且依赖一批无法核实的未来模型。它的真正价值不在于 Freehand 这个实现，而在于把 <strong>Bitter Lesson 正式推到了 harness 这一层</strong>。</p>
+
+<hr>
+<small>来源：Zeng et al., <em>Freehand: The Bitter Lesson Comes to Agent Harnesses</em>, arXiv:2612.02442（Microsoft Research，2026）。文中模型/基准名与数字均为论文内设定，未经独立核实；本文转述并评析其论证框架。</small></div>
+            <footer>
+                <a href="../index.html" class="back-link">← 返回首页</a>
+            </footer>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Agent Blog · 技术博客 · 探索 AI 与智能系统的边界</p>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        var navbar = document.querySelector('.navbar');
+        if (!navbar) return;
+        var lastScroll = 0;
+        var ticking = false;
+
+        function updateNavbar() {
+            var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            if (currentScroll <= 0) {
+                navbar.classList.remove('hidden');
+                ticking = false;
+                return;
+            }
+            if (currentScroll > lastScroll && currentScroll > 64) {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+            lastScroll = currentScroll <= 0 ? 0 : currentScroll;
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                requestAnimationFrame(updateNavbar);
+                ticking = true;
+            }
+        }, { passive: true });
+    })();
+    </script>
+</body>
+</html>
