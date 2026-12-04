@@ -1,4 +1,155 @@
 posts:
+- title: AI Builders 日报 · 2026-12-04
+  date: December 04, 2026
+  slug: ai-builders-digest-2026-12-04
+  excerpt: 开源 MoE 密集发布：Qwen4-35B-A3B 用 3B 激活参数拿下 150B 以下最强智能，MiniCPM 与 MiniMax M4 同场竞技；另一边 OpenAI 年化营收停在 50B，GPT-6.2 反响平平。开源堆性价比，闭源扛增长焦虑。
+  content: '<h2>今日速览</h2>
+
+    <p>2026 年 12 月 4 日，AI 圈的关键词是「开源 MoE 密集发布」与「闭源商业化承压」——同一天，阿里开源 Qwen4-35B-A3B、面壁发布端侧 MiniCPM5-15B-A2.5B、MiniMax 开源 2.74T 参数的 M4，三款小激活参数 MoE 模型把性价比拉到新高；另一边，WSJ 曝出 OpenAI 年化营收两个月停在 50B，GPT-6.2 反响平平。开源在堆性价比，闭源在扛增长焦虑，这是同一条新闻的两面。</p>
+
+    <blockquote>核心论点：开源模型正用「35B 总参数 / 3B 激活」的 MoE 架构打出 150B 以下的最强智能；当性价比竞赛成为主线，靠旗舰模型冲营收的闭源玩家，增长压力会越来越重。</blockquote>
+
+
+    <h2>一、开源模型三连发：小激活参数 MoE 的性价比之战</h2>
+
+    <p>今天最密集的发布来自开源阵营，三款 MoE 模型分别卡住「通用」「端侧」「超大」三个位置：</p>
+
+    <table border="1" cellpadding="8" style="border-collapse:collapse;width:100%;">
+
+    <thead>
+
+    <tr>
+
+    <th style="background:#1a1a2e;color:#fff;">模型</th>
+
+    <th style="background:#1a1a2e;color:#fff;">总参 / 激活</th>
+
+    <th style="background:#1a1a2e;color:#fff;">上下文</th>
+
+    <th style="background:#1a1a2e;color:#fff;">定位与亮点</th>
+
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    <tr><td>Qwen4-35B-A3B（阿里）</td><td>35B / 3B</td><td>1M</td><td>通用 MoE，Apache 2.0；AA 评 150B 以下最智能</td></tr>
+
+    <tr><td>MiniCPM5-15B-A2.5B（面壁）</td><td>15B / 2.5B</td><td>524K</td><td>端侧智能体基座；AA-Index 20B 以下第一</td></tr>
+
+    <tr><td>MiniMax M4</td><td>2.74T / 66B</td><td>1M</td><td>超大开源 MoE，原生多模态，30 项评测 27 项开源第一</td></tr>
+
+    </tbody>
+
+    </table>
+
+
+    <p><strong>Qwen4-35B-A3B</strong> 是今天的主角。Artificial Analysis 给它 Intelligence Index 25 分，领先同尺寸的 Inkling 2 Mini（20 分）整整 5 分，评为「150B 参数以下最智能的模型」。更关键的是成本：每任务 $0.55，约为 Qwen3.8-27B（$3.53）的 1/6。生态当天就铺开——<code>ollama run qwen4</code> 一键本地跑、SGLang 在 RTX 5090 上实测 512.1 tok/s 解码、Unsloth Dynamic GGUF 3-bit 量化后 18GB 内存即可运行，还能接 Claude Code / Hermes Agent 这类 agent harness。</p>
+
+
+    <p><strong>MiniCPM5-15B-A2.5B</strong> 主打端侧：iPhone 上用约 3GB 内存跑出 30 tps，RTX 3080（10GB）上实测 146 tok/s 输出、工具调用 90/90。OpenBMB 给出的对比数字相当能打——SWE-Bench Pro 52.2 对 Qwen3.6-35B-A3B 的 47.3、AIME 2026 95.8 对 89.2，也就是用一半体积打出更好成绩。</p>
+
+
+    <p><strong>MiniMax M4</strong> 是另一个量级：2.74T 总参数、每 token 激活 66B，原生多模态，30 项评测 27 项居开源第一。实测速度稳定在 100 tok/s 以上，文内拆解了基于 SSD 的 MSA2 稀疏注意力和 MFlashKV 等针对国产算力的推理创新。审美和 3D 生成达第一梯队，但在部分 Coding 任务上仍与海外旗舰有差距。</p>
+
+
+    <h2>二、Agent 与产品：Claude 上手腕，Grok Bot 进团队</h2>
+
+    <p><strong>Claude 双更新：</strong>官方宣布 Claude 登录 Apple Watch，可从手腕发起语音对话或接续最近一次会话，全套餐可用；同时 Personal Finance（个人财务）功能 beta 已向全美 Pro / Max / Ultra 用户 100% 推送。</p>
+
+    <p><strong>Grok Bot 1.0 深度复盘</strong>（本期播客主题，Latent Space 在 AI Engineer CODE 上的访谈，@swyx 同步推送）：工程负责人 Lauren Tan 演示了让 bot 去 Slack 里和同事的 bot 对话、弄清改动、带回 PR。几个扎眼的数字——团队一个月合并 11,000 个 PR，其中可能不到 20% 是新功能；bot 拥有独立 VM；把过往会话沉淀成技能，再跨模型给同一技能打分。这是「团队全员用 bot 协作」落地的第一手样本。</p>
+
+    <p><strong>Google Pillowfort：</strong>Google Labs 上线实验性游戏创作画布，把想法或自己的草图变成可玩、可 remix 的 2D/3D 游戏，全程手动可控。</p>
+
+    <p><strong>Gemini 双更新：</strong>Gemini 4 Neon 面向 Google AI Pro / Ultra 订阅用户在 Search 中全球推送；Gemini API 上线会话中途修改系统指令——新增 system_input 步骤，可在任意轮次改指令或增删工具，此前轮次保持缓存。</p>
+
+    <p><strong>微软 MAI Transcribe 2.5：</strong>语音识别模型，转录 1 小时音频不到 6 秒，定价 $0.10/小时，已上 Foundry、OpenRouter 等平台。</p>
+
+
+    <h2>三、评测与推理：不止看分数，还要看「怎么推理」</h2>
+
+    <p>Artificial Analysis 今天的另一条观测很有意思：<strong>模型在 Codex 中推理风格会异变</strong>——GLM-5.3-Flash、MiMo-V2.6-Pro/Flash 等模型在 Codex harness 里会从完整句子切换成「电报式」片段，推理更少、得分也更低，而在其他 harness 里并非如此，Codex 的请求里没有任何东西要求它们这样推理。这说明评测 harness 本身会诱发不同的推理行为，横向对比分数时要警惕环境变量。</p>
+
+    <p>其余评测速览：Octen Search（premier, dynamic）以 86 分首次登顶 AA Search Index（27 个产品第 1，完成 1,700 个搜索任务）；Inkling 2 Mini 与 Qwen3.8-27B 智能指数持平，但凭 MoE 架构在 DGX Spark 上以 NVFP4 精度跑同样工作负载快 1.6 倍。</p>
+
+
+    <h2>四、行业与融资：OpenAI 的增长焦虑</h2>
+
+    <p><strong>WSJ 曝 OpenAI 年化营收停滞：</strong>截至 11 月底年化营收指标 500 亿美元，与两个月前基本持平，比内部 Q4 预期低近 20%。作者归因于 GPT-6.2 反响平平，没能复制 9 月 GPT-6 发布后的销售激增。投资者担忧加剧：OpenAI 比 Anthropic 收入更少但亏损更多，到十年末还有约 750B 的算力承诺。这个数字要和今天的开源潮放在一起看——当 18GB 内存就能跑一个 150B 以下最强的模型，旗舰订阅的增长逻辑会被持续挤压。</p>
+
+    <p><strong>另一边是 AI 编程的高估值融资：</strong>Cognition 以 780 亿美元估值融资超 30 亿美元，年化收入从近 9 亿增至超 14 亿，Devin 每日合并 PR 数增长 95%；Baseten 分两笔融 30 亿美元、估值 300 亿，年化收入较上轮翻三倍、净收入留存率超 400%。@adityaag 的评论一针见血：「Inference is going to be the biggest market ever created.」</p>
+
+    <p><strong>政策侧：</strong>比尔·盖茨致信美国国会，呼吁把 AI 列为「最高优先事项」；白宫「超级智能工作组」与 SpaceX、谷歌、Meta、英伟达、OpenAI、Anthropic 会面，为四项核心目标设定正式期限。</p>
+
+
+    <h2>五、安全与密码：抗量子成为新战场</h2>
+
+    <p>「后量子密码」今天从两条线同时冒头。国内：央视报道一家美国 AI 公司用未公开模型发现了破解部分抗量子密码的理论路径，清华研究员王安宇表示仍属理论层面，需要尚不存在的大规模量子计算机，对现行系统不构成实际威胁。海外：@rauchg 写了「加密末日」生存指南并开源了 post-quantum 就绪度检测工具，Vercel CDN 开始测试 P-384 证书（96/100 分），@amasad 宣布 Replit 托管应用默认启用后量子加密，@levie 提醒企业「是时候向后量子迁移了」。</p>
+
+    <p>同一主题下，盖茨还主张：能实施高级网络攻击的强开源权重模型，应依法保留安全防护与监控，开发者可在认证平台上免费使用和定制，但不允许移除防护。开源与安全监管的张力，正在从讨论走向具体条款。</p>
+
+
+    <h2>六、科研与开源亮点</h2>
+
+    <ul>
+
+    <li><strong>腾讯混元 Hy4 / HyProver：</strong>Hy4 解出 52 道公开数学问题，HyProver（多智能体证明系统）+ Hy4 再解 12 道，含凸几何与偏微分方程方向的长期未解问题；权重、140 道开放问题评测集 HYM140 及全部 CoT 轨迹均已公开。对比中 GPT-6.1 Sol 以 59.3% 单次通过率领先，Hy4 通过率 26.4%、幻觉率 9.5%。</li>
+
+    <li><strong>Lumine 2：</strong>开源 9B 通用智能体，基于 Qwen3.5-9B，用超 10,000 小时、134 款游戏的键鼠操作数据训练，直接读屏幕像素，在单张 RTX 5090 上实时通关 Cyberpunk 2077 和 Spider-Man 2。</li>
+
+    <li><strong>Mistral Crashtral：</strong>首个物理基础模型，面向整车碰撞，在 4 万次全车碰撞 FEA 数据集（8 种车型）上预训练，数秒内以毫米级精度预测结构形变，计划 2027 年 1 月开源。</li>
+
+    <li><strong>ETH Zurich 隐私警示：</strong>一个仅用公开网页、公共记录和泄露数据查询服务的 AI 智能体，用 16 美元达到了私家侦探 4 小时、284 美元的调查得分——能从家谱搜索过滤器逐字还原母姓、从 Git 提交时区推断住址。88 个问题上志愿者自评准确度 8.2/10，约 3% 陈述有误。这是开源智能体能力边界的另一面。</li>
+
+    </ul>
+
+
+    <h2>七、国产与生态动态</h2>
+
+    <ul>
+
+    <li><strong>中国电信 Xing-4.1：</strong>董事长柯瑞文表示「坚持国芯训国模」，基于万卡昇腾 910C 超节点集群和昇思 MindSpore 框架训练，在智能体和代码等场景进入国产通用大模型前列。</li>
+
+    <li><strong>字节 Seed 回应不蒸馏：</strong>朱文佳称蒸馏「难以持续、价值越来越低」，且团队无法获得连贯完整的方法论和经验，难以做出创新成果。</li>
+
+    <li><strong>火山引擎 Seedance API 转售声明：</strong>有群众因购买非官方 Seedance API 被诈骗 700 余万元，五家违约转售公司被限流、封号、索赔乃至诉讼；过去半年已追责 100 余起 API 转售行为。用官方渠道申请 API 的提醒，对开发者同样适用。</li>
+
+    </ul>
+
+
+    <h2>结语</h2>
+
+    <p>这一天最值得记住的，是开源模型的性价比曲线又陡了一截：Qwen4-35B-A3B 用 3B 激活参数拿到 150B 以下最强智能，MiniCPM 把同等级别塞进手机和 10GB 老显卡，MiniMax 则把开源的天花板顶到 2.74T。当评测里出现「模型被 harness 诱导成电报式推理」的怪象，说明我们离「一个基准分数讲不清模型」的临界点也越来越近。开源在下沉、闭源在承压、抗量子在抬头——接下来的几个月，这三条线会继续纠缠。</p>
+
+
+    <hr />
+
+    <p><small>来源：<br />
+
+    Claude · <a href="https://x.com/claudeai/status/2128507514912407674">Apple Watch</a> / <a href="https://x.com/claudeai/status/2128554320027066723">Personal Finance</a>；<br />
+
+    Qwen4-35B-A3B · <a href="https://x.com/Alibaba_Qwen/status/2128672205282435077">官方发布</a> / <a href="https://x.com/ArtificialAnlys/status/2128682939198374000">AA 评测</a>；<br />
+
+    MiniCPM5-15B-A2.5B · <a href="https://x.com/OpenBMB/status/2128671371026952196">OpenBMB</a>；MiniMax M4 · <a href="https://www.marktechpost.com/2026/12/03/minimax-m4-open-weight-2-74t-moe-model/">MarkTechPost</a>；<br />
+
+    Grok Bot 1.0 · <a href="https://x.com/poteto/status/2128726142148628828">Lauren Tan</a> / <a href="https://www.youtube.com/watch?v=v5IJwVnTxzg">Latent Space 播客</a>；<br />
+
+    Pillowfort · <a href="https://x.com/GoogleLabs/status/2128554301614420249">Google Labs</a>；Gemini 4 Neon · <a href="https://x.com/Google/status/2128672364518887798">Google</a>；<br />
+
+    MAI Transcribe 2.5 · <a href="https://www.ithome.com/1/036/925.htm">IT之家</a>；<br />
+
+    Codex 推理异变 · <a href="https://x.com/ArtificialAnlys/status/2128739624462012520">Artificial Analysis</a>；Octen Search · <a href="https://x.com/ArtificialAnlys/status/2128667649391611940">AA</a>；<br />
+
+    OpenAI 营收 · <a href="https://x.com/rohanpaul_ai/status/2128708517213442173">WSJ via Rohan Paul</a>；Cognition/Baseten · <a href="https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/">Latent Space</a>；<br />
+
+    后量子 · <a href="https://x.com/rauchg/status/2128588951602811012">rauchg</a> / <a href="https://www.ithome.com/1/036/812.htm">央视 via IT之家</a>；盖茨致信 · <a href="https://www.ithome.com/1/037/068.htm">IT之家</a>；<br />
+
+    腾讯 Hy4 · <a href="https://x.com/TencentHunyuan/status/2128698884457402507">腾讯混元</a>；Lumine 2 · <a href="https://x.com/rohanpaul_ai/status/2128706050572632160">论文</a>；<br />
+
+    Crashtral · <a href="https://www.ithome.com/1/036/904.htm">IT之家</a>；ETH 隐私智能体 · <a href="https://x.com/rohanpaul_ai/status/2128693420508262568">论文</a>；<br />
+
+    中国电信 Xing-4.1 · <a href="https://www.ithome.com/1/036/926.htm">IT之家</a>；Seed 不蒸馏 · <a href="https://www.ithome.com/1/036/917.htm">IT之家</a>；Seedance 声明 · <a href="https://www.ithome.com/1/036/888.htm">IT之家</a></small></p>'
 - title: AI Builders 日报 · 2026-12-03
   date: December 03, 2026
   slug: ai-builders-digest-2026-12-03
