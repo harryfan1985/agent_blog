@@ -1,4 +1,131 @@
 posts:
+- title: AI Builders 日报 · 2026-12-06
+  date: December 06, 2026
+  slug: ai-builders-digest-2026-12-06
+  excerpt: OpenAI 与 Anthropic 联合承认未发布模型挖出密码学漏洞、后量子迁移提前至 2027 上半年；MiniMax M4 重返前沿、Antigravity 破 500 万周活、Perplexity Orchestrator 18 天 8.59 万亿 token。
+  content: '<p>今天最重的一条，不是哪家发了新模型，而是 OpenAI 与 Anthropic 两家顶级实验室联合承认——他们<strong>还没发布的模型</strong>，已经在互联网加密算法的底层数学里挖出了长期存在的漏洞，并顺势把「后量子密码迁移」的时间表往前拽了一年半。</p>
+
+
+    <blockquote>核心论点：AI 能力兑现的速度，正在以「周」为单位改写基础设施议程——从密码学迁移，到 MiniMax M4 重返前沿、Google Antigravity 破 500 万周活、Perplexity Orchestrator 18 天吞下 8.59 万亿 token。这一周的关键词是「主权」与「自动化」：谁掌握推理，谁掌握攻防。</blockquote>
+
+
+    <h2>一、头条：OpenAI × Anthropic 联合声明——密码学被自家模型「挖」出漏洞</h2>
+
+
+    <p>两家实验室在测试尚未发布的模型时，<strong>各自独立</strong>发现现有互联网加密算法底层数学中长期存在的弱点，已私下报告美国政府（NSA 已于 12 月 2 日跟进，推动国家安全系统加速后量子迁移）。关键定性有三点：</p>
+
+
+    <ul>
+
+    <li><strong>不是即时威胁</strong>：弱点「一直存在」、不构成对公众的直接威胁，也不影响 NIST 后量子标准的有效性；</li>
+
+    <li><strong>时间表提前</strong>：两家把采用 NIST 后量子标准的计划从原定节点提前到 <strong>2027 年上半年</strong>，关键系统更早切换；</li>
+
+    <li><strong>管控收紧</strong>：限制研究结果访问、加强对最强模型的安全管控，并声明「与 Anthropic 近期关于格密码学的论文无关」。</li>
+
+    </ul>
+
+
+    <p>业界的解读更激进。François Chollet 直言「ECC 已被削弱，256 bit 及以下强度应视为不安全——用相当有限的算力即可破解，攻击不只是理论可行」。现场反应也很耐人寻味：Sam Altman 发帖「非常感谢 Anthropic 的分享」（1.1 万赞），OpenAI 首席研究官 Mark Chen 则表示会与 Anthropic 及其他前沿实验室「共同研究这个超越单一公司利益的问题」。作者：Sam Altman（<a href="https://x.com/sama/status/2129286759980941733">@sama</a>）、François Chollet（<a href="https://aihot.news/items/ky4elc2n99ufxed6nny04x6q0">via AIHOT</a>）。</p>
+
+
+    <h2>二、模型与开源：MiniMax 重返前沿，开源权重差距持续收窄</h2>
+
+
+    <ul>
+
+    <li><strong>MiniMax 伙伴日</strong>：创始人兼 CEO 闫俊杰复盘 M3 表现不佳后，全公司重构组织、技术与 Infra，主旨「首先是一家大模型公司」；称新发布的 M4 可能是当前国内最好的模型。<a href="https://aihot.news/items/x2jewh4xnmnr3jqbjduncbi3c">原文</a></li>
+
+    <li><strong>H3 开源视频模型</strong>：开放权重 4 个月累计下载量突破 <strong>2.05 亿次</strong>（近 30 天平均约 26 次/秒），已衍生 1893 个仓库，被超 100 家高校和实验室采纳。<a href="https://aihot.news/items/ryus7qrdrj9euiz6a60ud0gsj">原文</a></li>
+
+    <li><strong>中美开放权重智能体差距收窄</strong>：中国对美国的领先优势从 8 月约 250 分收窄到 12 月约 90 分（Agent Arena Index：中国最佳 MiniMax-M4 1194 分 vs 美国最佳 Inkling 2 Small 1104 分）。<a href="https://aihot.news/items/qpe8xz6hg7eb0zd3i0vjvorsv">原文</a></li>
+
+    <li><strong>Qwen Search-ASR</strong>：基于 Qwen3-Omni-30B-A3B，让语音识别学会「何时联网搜索」来核验新兴/长尾实体拼写——英文 WER 降 53.1%、中文 CER 降 25.5%。<a href="https://aihot.news/items/ujw50sybl39xsnjple4mjwdjq">原文</a></li>
+
+    <li><strong>Amazon Chronos-3</strong>：第三代开源时序基础模型，Apache 2.0 提供 5 个规格（25M–1.5B 参数），上下文达 32,768 步，支持文本引导预测。<a href="https://aihot.news/items/hdr7rika8fja9ita5n2xcbtli">原文</a></li>
+
+    </ul>
+
+
+    <h2>三、产品与平台：Antigravity 破 500 万、Orchestrator 增速惊人</h2>
+
+
+    <ul>
+
+    <li><strong>Google Antigravity</strong>：周活跃用户突破 <strong>500 万</strong>，Sundar Pichai 亲自确认，官方为所有用户重置 Gemini 额度庆祝。<a href="https://aihot.news/items/cdfsygxwtga99melo3hul4bgn">原文</a></li>
+
+    <li><strong>Perplexity Orchestrator API</strong>：上线 18 天服务 <strong>8.59 万亿 token、7580 万次请求</strong>，月运行速率约 15 万亿 token，单日峰值 622B token，活跃机构数较上线日增长 6 倍；一个 key 统一管 45+ 前沿与开放权重模型并自动故障切换。<a href="https://aihot.news/items/pof6pt4a3y8empeoj9rj35mwy">原文</a></li>
+
+    <li><strong>Gemini iOS 重构</strong>（X 帖）：Josh Woodward 透露 Gemini iOS 聊天视图从 64k 行「架构债」重构到 6k 行、代码少 90%，各项指标全面上升。作者：Josh Woodward（<a href="https://x.com/joshwoodward/status/2129386299610267982">@joshwoodward</a>，788 赞）。</li>
+
+    <li><strong>Claude Code mods</strong>：Ado Kukic 的 Advent of Claude 系列演示 mod 插件机制（JS 事件处理器、会话内热加载、改写界面/挂起工具调用），以及「Artifacts 直接调用 Claude」「图像像素坐标边界框」等技巧。<a href="https://aihot.news/items/wrbuz7ly0um3qdvcwt0r6hvvb">原文</a></li>
+
+    </ul>
+
+
+    <h2>四、Agent 与工具链：bitter lesson 又一次应验</h2>
+
+
+    <ul>
+
+    <li><strong>bitter lesson</strong>：Peter Steinberger 感叹「最新一代模型不再需要我的 CLI 工具了——它们直接 crack 开 SQLite 查数据」。作者：Peter Steinberger（<a href="https://x.com/steipete/status/2129344796506657146">@steipete</a>，1593 赞）。</li>
+
+    <li><strong>X MCP 很有用</strong>：Guillermo Rauch（Vercel/Next.js）称「X MCP 让任何 agent 都能接地当下正在发生的事」。作者：Guillermo Rauch（<a href="https://x.com/rauchg/status/2129347953827668189">@rauchg</a>，830 赞）。</li>
+
+    <li><strong>验证循环是复合资产</strong>：Rauch 还透露 Turborepo 已通过 <strong>2 万核心测试</strong>（每次发布约 3 万项验证）——「验证循环越强，agent 越能快速落地 PR，产品质量越高」。<a href="https://x.com/rauchg/status/2129406860239520128">原文</a></li>
+
+    <li><strong>微软 Freehand 论文</strong>：当 harness 只提供「外壳 + 可编辑记忆 + token/成本/时间计量」、把决策权交回模型而非替它做决定时，前沿 agent 得分更高、成本更低。<a href="https://aihot.news/items/uto407siuqeim42b84jv3yitg">原文</a></li>
+
+    <li><strong>NVIDIA Agentic Geometric Perception</strong>：让现成编码智能体把已有视觉模型当工具、无任务特定训练，16 项基准中 15 项超过最强现有方法。<a href="https://aihot.news/items/yzyug30jh5gegs2j4okp7o9g3">原文</a></li>
+
+    </ul>
+
+
+    <h2>五、行业与安全：AI 攻防双双进入「自动化」时代</h2>
+
+
+    <ul>
+
+    <li><strong>FBI 警告</strong>：黑客至少自 10 月起用 ARTEX 等 AI 智能体自动化攻击政府/警方/基础设施——从首次扫描到窃取数据全流程（子域发现、密码喷洒、劫持 token、串联配置错误提权）。<a href="https://aihot.news/items/mo8p5a9tsxyvnrg1sfk1n6cw1">原文</a></li>
+
+    <li><strong>Suleyman 警告「自维持智能体（SSA）」</strong>：明年这类智能体或能自创收入、持有资产（可能是加密资产）、用利润购买算力并日益自主运行，且无需跨过 AGI 门槛。<a href="https://aihot.news/items/rjq3d30prl71cbvdp6i57b3hz">原文</a></li>
+
+    <li><strong>蒸馏战转向 Google</strong>：The Information 报道，Anthropic/OpenAI 封锁蒸馏后，中国开发者转向 Gemini 4 Carbon/Neon，Google DeepMind 已发现异常访问并封禁可疑账号。Matt Turck 顺势抛出「美国 AI、中国根基？到底谁在蒸馏谁」（转 Nathan Lambert 讨论）。<a href="https://aihot.news/items/usm5qpmmlpgqzsg5ndbtu9a3z">原文</a>、<a href="https://x.com/mattturck/status/2129334177736904812">Matt Turck</a></li>
+
+    <li><strong>DoorDash 安全事件</strong>：黑客用 AI 工具获取四个国家用户联系信息（姓名/邮箱/电话/配送地址，不含支付与密码）。<a href="https://aihot.news/items/ve7t8hnddhk4d7skr5hjgu71l">原文</a></li>
+
+    <li><strong>国内监管</strong>：公安部通报 2026 年大模型监督检查，超六成企业训练数据环节存在问题，200 余款 AI 服务未落实等保。<a href="https://aihot.news/items/h7thgqhxqt5yywbesivod5j0s">原文</a></li>
+
+    </ul>
+
+
+    <p>另有两则耐人寻味的「信号」：Garry Tan（<a href="https://x.com/garrytan/status/2129401771231785389">@garrytan</a>）称某条动态是「通往真正 ASI 的现实金丝雀」；Amjad Masad（<a href="https://x.com/amasad/status/2129380162903130561">@amasad</a>）则说 Nuance Labs 的新头像「刚跨过恐怖谷」，正在解锁一种新的「AI 精神错乱」。</p>
+
+
+    <h2>六、本期播客：SaaSpocalypse 真的来了吗？Jason Fried 这样说</h2>
+
+
+    <p>今日唯一一期播客 <em>Is the SaaSpocalypse Real?</em> 请来 Basecamp CEO Jason Fried。一年前 Basecamp 还「不用 AI 写代码」（DHH 那句著名的「每次用 AI 都感觉能力正从指尖流失」），一年后 Jason 的回答是「我们全程都在用」。他最妙的洞察是一个隐喻：既然 agent 能一夜之间 one-shot 出一个简化版 Basecamp，那「人人都能做软件」反而让产品容易「<strong>郊区蔓延</strong>」（suburban sprawl）——什么都有，但彼此不搭、没有生命感。伟大的产品应当像一座「城市」，而非一片郊区。<a href="https://www.youtube.com/watch?v=8EVMh017XPk">收听</a></p>
+
+
+    <h2>三条 takeaway</h2>
+
+
+    <ul>
+
+    <li><strong>密码学迁移是本周最重要的基础设施信号</strong>——后量子时间表被拉到 2027 上半年，而不是某个遥远的「未来议题」；</li>
+
+    <li><strong>开源权重模型的中美差距在持续收窄</strong>——MiniMax 用 M4 把「首先是大模型公司」重新喊了出来，而美国侧的杀手是工具链与验证基建（Turborepo 2 万测试、Orchestrator 8.59 万亿 token）；</li>
+
+    <li><strong>「验证循环」与「极简 harness」成为 agent 落地的两条主线</strong>——越强验证、越少替模型做决定，agent 越靠谱。</li>
+
+    </ul>
+
+
+    <hr>
+
+
+    <p><small>来源：follow-builders X feed（<a href="https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-x.json">feed-x</a>）· follow-builders podcasts（<a href="https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-podcasts.json">feed-podcasts</a>）· AIHOT 聚合（<a href="https://aihot.news/feed/all.xml">RSS</a>）· OpenAI × Anthropic 联合声明（<a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAI</a> / <a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic</a>）</small></p>'
 - title: AI Builders 日报 · 2026-12-05
   date: December 05, 2026
   slug: ai-builders-digest-2026-12-05
