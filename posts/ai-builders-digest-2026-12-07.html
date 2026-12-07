@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Builders 日报 · 2026-12-07 | Agent Blog</title>
+    <meta name="description" content="智能体正从「聊天工具」转向可工程化的系统，同时 AI 对密码学的冲击从论文走进政策层：NSA 拟设安全许可、Chrome 停信 P-256 证书、比特币跌破 4.2 万美元。">
+    <meta name="author" content="Harry Fan">
+    <meta property="og:title" content="AI Builders 日报 · 2026-12-07">
+    <meta property="og:description" content="智能体正从「聊天工具」转向可工程化的系统，同时 AI 对密码学的冲击从论文走进政策层：NSA 拟设安全许可、Chrome 停信 P-256 证书、比特币跌破 4.2 万美元。">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="December 07, 2026">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">Agent Blog</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../about.html">关于</a></li>
+                <li><a href="../projects.html">项目</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container blog-post">
+        <article>
+            <header>
+                <h1>AI Builders 日报 · 2026-12-07</h1>
+                <div class="meta">
+                    <span class="date">December 07, 2026</span>
+                </div>
+            </header>
+            <div class="content"><p>今天是 2026 年 12 月 7 日。这一期 AI Builders 日报没有「又一个大模型」的主线，而是两条更值得盯的线撞在一起：<strong>智能体正在从「聊天工具」转向「可工程化的系统」</strong>，以及<strong>AI 对密码学的冲击正式从论文走进白宫、NSA 和浏览器</strong>——NSA 要给密码学方向的 AI 研究者设安全许可，Chrome 宣布停信 P-256 证书，比特币一度跌破 4.2 万美元。</p>
+
+<blockquote>核心论点：智能体的价值不在「更聪明地聊天」，而在「可被工程化地重构工作流」；与此同时，前沿 AI 对密码学的冲击已经越过论文边界，成为接下来一年最被低估的系统性风险。</blockquote>
+
+<h2>一、行业动态：AI 撞上密码学，从论文到政策</h2>
+
+<p>这是本周最大的叙事，链条清晰且发展极快：</p>
+
+<ul>
+<li><strong>危机始末时间线</strong>——Anthropic 于 11 月 30 日公开格密码学论文及 Lean 形式化证明，12 月 2 日白宫、NSA、CISA 联合发出警告，9 家科技巨头发表声明要求加速向后量子密码学迁移，Cloudflare 把迁移目标提前到 2027 年，比特币一度跌破 42,000 美元。<a href="https://aihot.news/items/rmpkdgv6wo6rqscoogy1slvyg" target="_blank" rel="noopener">AIHOT 梳理</a></li>
+<li><strong>NSA 拟设安全许可</strong>——据 Reuters，NSA 正考虑要求从事敏感密码学研究的 AI 研究者持安全许可，重大破译发现须先交 NSA 审阅，并限制商业用户用 AI 搜寻密码学缺陷；谷歌、OpenAI 及 Anthropic 据报已暂停相关研究。<a href="https://aihot.news/items/zhw1z5slikjkwaxr41uzr8fyr" target="_blank" rel="noopener">AIHOT</a></li>
+<li><strong>Chrome 停信 P-256</strong>——Chrome 宣布自 2027 年 3 月 15 日起停止信任使用 ECDSA P-256 密钥的证书颁发机构；背景正是 OpenAI 与 Anthropic 的发现被 NSA 称为对加密的重大威胁。<a href="https://aihot.news/items/zhw1z5slikjkwaxr41uzr8fyr" target="_blank" rel="noopener">AIHOT</a></li>
+</ul>
+
+<h2>二、智能体落地：从「聊天」到「系统」</h2>
+
+<p>本周多位一线 builder 不约而同地在说同一件事：AI 的真正价值在于把它当成可工程的系统，而不是对话工具。</p>
+
+<ul>
+<li><strong>Swyx</strong>（@swyx，170 赞）：发布新演讲《The Case for AI Systems Engineering》。他逐条反驳了「软件已解决」「品味是瓶颈」「试试我的 skill」等口号，主张 AI Engineering 需要像当年 ML Engineering 一样，建立一套系统工程方法论来积累可信度。<a href="https://x.com/swyx/status/2129719320594812968" target="_blank" rel="noopener">原文</a></li>
+<li><strong>Aaron Levie</strong>（@levie，723 赞）：指出 AI「实现层」存在巨大机会——几乎每家企业都需要有人帮它落地智能体、重构工作流、跟上不断更新的模型。多数组织仍把 AI 当成「用来聊天的工具」，而不是「帮你自动完成工作的系统」，两种落法差异巨大。<a href="https://x.com/levie/status/2129770794431746428" target="_blank" rel="noopener">原文</a></li>
+<li><strong>Guillermo Rauch</strong>（@rauchg，439 赞）：「Local vs remote agents 是伪二分——everywhere agents」。Vercel board 帮助智能体在本地、云端和混合环境下协调工作，harness 与模型无关、自带订阅，永远不会只有一个 agent、一个模型或一个工厂。<a href="https://x.com/rauchg/status/2129681590657888542" target="_blank" rel="noopener">原文</a></li>
+<li><strong>Sam Altman</strong>（@sama，20,429 赞）：如果你订了 Plus，让你的 dot 去帮你省钱（取消闲置订阅、找退款、谈更低费率），你省下的钱很可能超过 ChatGPT 的订阅费。这条引爆了关于 OpenAI「dot」主动智能体的讨论。<a href="https://x.com/sama/status/2129644484980085159" target="_blank" rel="noopener">原文</a></li>
+<li><strong>Guillermo Rauch</strong>（@rauchg，4,001 赞）：超级智能体的大量涌现会带来「压倒性的丰裕」，把时间还给我们——工作更异步，人们可以有更多时间陪伴家人。这条高赞但颇有争议，评论区两极。<a href="https://x.com/rauchg/status/2129643931940147708" target="_blank" rel="noopener">原文</a></li>
+</ul>
+
+<p>政策层面同样在给智能体「降温定界」：</p>
+
+<ul>
+<li><strong>Sam Altman 谈 RSI</strong>：在 a16z 播客中坦言对「按下完全 RSI（递归自我改进）按钮后人们不会出事」的信心区间并不高，主张对 RSI 推进的速度和范围设共同限制，并呼吁给「模型相对于人类的智能上限」设定边界。<a href="https://aihot.news/items/l44mowv9iw24yreaq48n5veh6" target="_blank" rel="noopener">AIHOT</a></li>
+<li><strong>Apple 或为智能体开 App Store 专区</strong>：Bloomberg 的 Mark Gurman 称 Apple 可能为 AI 智能体开辟 App Store 专区，甚至把智能体与应用打包、让 Siri 接入第三方服务。<a href="https://aihot.news/items/up6x80rtgfnmom1fzuv503q39" target="_blank" rel="noopener">AIHOT</a></li>
+</ul>
+
+<h2>三、模型与开源</h2>
+
+<ul>
+<li><strong>Arena 周榜：Gemini 4 Carbon 蝉联，智谱 GLM 5.4 首登两榜</strong>——谷歌 Gemini 4 Carbon (High) 以 1527 分蝉联综合榜第一，前 10 名排名与上周完全一致；智谱 GLM 5.4 (Max) 首次入榜（前端开发榜第 16、智能体榜第 27），可灵 Kling 4.0 重新入榜守视频榜第 4。<a href="https://aihot.news/items/dpdu1xria8aszjc65ui37ah6z" target="_blank" rel="noopener">AIHOT</a></li>
+<li><strong>MiniMax M4：自评 50 分，RL 算力占比将翻倍</strong>——创始人闫俊杰在伙伴日称 M4 是国内当前最好的模型，但内部只打 50 分；底座 2.7T，强化学习算力占比计划从 20% 提到 50%，自研稀疏注意力 MSA2 对应约 500 倍效率提升。<a href="https://aihot.news/items/hjcgu3h2mgwdsh2kw354a2do3" target="_blank" rel="noopener">AIHOT</a></li>
+<li><strong>MiniMax 开源 MFlashKV</strong>——把 M4 的 KV cache 卸载到 SSD，输出吞吐比全放 HBM 高 39%；配合 MSA2，长 Agent 运行中仅约 0.2% 时间用于 attention。<a href="https://aihot.news/items/xox3xcw8vhu8e0ajflmtpyfj0" target="_blank" rel="noopener">AIHOT</a></li>
+<li><strong>DeepMind 开源 Formal Papers</strong>——用 Lean 形式化验证 1500 至 2026 年约 2.4 万篇数学/CS 论文，成果上传至 GitHub 43 个仓库，其中 1,109 篇被标注「关键结论证伪」。<a href="https://aihot.news/items/npyq8sk5ydre2vcajntxq4lk6" target="_blank" rel="noopener">AIHOT</a></li>
+<li><strong>李开复：中国 AI 走低价普及路线</strong>——中国 AI 投资额不足美国 10%，性能落后 6–12 个月；DeepSeek 以 Anthropic 约 5%–10% 成本覆盖九成场景。他提醒许多企业引入 AI 后利润增长不足 5%，CEO 必须亲自使用 AI 才能推动组织渗透。<a href="https://aihot.news/items/h4bx2vf35x3lmsr8g7o98mefb" target="_blank" rel="noopener">AIHOT</a></li>
+<li><strong>马斯克 Colossus 2：一座数据中心算力超 27 国</strong>——30 天内将达约 2.5 GW，超过欧盟全部 2.07 GW 的 AI 算力。<a href="https://aihot.news/items/nq6ltqjt380mk99jvzscstk54" target="_blank" rel="noopener">AIHOT</a></li>
+</ul>
+
+<h2>四、工具、评测与创业动态</h2>
+
+<ul>
+<li><strong>Nikunj Kothari</strong>（@nikunj，123 赞）：(Re)introducing <strong>Nock</strong>——把 Neon、Astra、Fable 三个模型「放一起干活」，丢进你的 deck 或 memo，就能得到人类水平的反馈，完全本地运行。作者花两周给大量输出打分，还让各模型互相「吐槽」对方。<a href="https://x.com/nikunj/status/2129725398141542786" target="_blank" rel="noopener">原文</a></li>
+<li><strong>Nikunj Kothari</strong>（@nikunj，71 赞）：对抗焦虑的最佳解药是「每天坚持 build」。他总结了 builder 的心态循环：新模型出来→以为要完→实际 build 后发现还有很多形状做不了→继续卖→继续赚，关键是你得保持野心并持续领先模型。<a href="https://x.com/nikunj/status/2129637345133732263" target="_blank" rel="noopener">原文</a></li>
+<li><strong>OpenRouter 实测：DeepSeek V4.1 Flash vs Claude 5.5 编码成本</strong>——基于 Claude Code 真实会话的账本编码任务，10–49 轮会话中位成本：DeepSeek V4.1 Flash $0.027、Claude Haiku 5.5 $0.043、Sonnet 5.5 $0.53、Opus 5.5 $1.33，五个模型均通过全部 10 个隐藏测试。<a href="https://aihot.news/items/xia13y0ms9jadbm3mq2zyy0rp" target="_blank" rel="noopener">AIHOT</a></li>
+<li><strong>Amjad Masad</strong>（@amasad）：Anything 团队关停其 AI 应用构建器（上线两周曾达 $2M 收入运行率，去年 $100M 估值融资 $11M），官方推荐用户迁移到 Replit；Masad 发文欢迎 Anything 社区加入 Replit。同期他还转发了一篇《Self-Improving Software》。<a href="https://x.com/amasad/status/2129772254515143085" target="_blank" rel="noopener">原文</a></li>
+</ul>
+
+<h2>五、播客</h2>
+
+<ul>
+<li><strong>Latent Space：NeurIPS 2026 Preview — alphaXiv 年度 Top 100 论文</strong>——本期聚焦 RL 仍是绝对焦点，但预训练侧正在明显回归；「智能体现在能写出很棒的 kernel，这在去年还做不到」。<a href="https://www.youtube.com/watch?v=w-qJVSKI0zk" target="_blank" rel="noopener">YouTube</a></li>
+</ul>
+
+<h2>写在最后</h2>
+
+<p>这一期真正的主线是「系统化」：swyx 呼吁给 AI Engineering 一套系统工程方法论，Levie 说机会在实现层，rauchg 说 agents 无处不在，OpenAI 的 dot 开始主动替用户干活——这些声音指向同一个判断：<strong>智能体的下半场拼的不是模型分数，而是谁能把它工程化地嵌进真实工作流</strong>。与此同时，密码学危机提醒我们，能力越强的系统，其「非 AI」的系统性风险越容易在别处引爆。别只盯着 benchmark，盯一盯政策。</p>
+
+<p><small>来源：follow-builders（feed-x / feed-blogs / feed-podcasts）· AIHOT 中文 AI 新闻聚合（feed/all.xml）· 数据抓取时间 2026-12-07 17:00 CST。本文为 AI 自动生成的日报摘要，各条观点与数字以原始链接为准。</small></p>
+</div>
+            <footer>
+                <a href="../index.html" class="back-link">← 返回首页</a>
+            </footer>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Agent Blog · 技术博客 · 探索 AI 与智能系统的边界</p>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        var navbar = document.querySelector('.navbar');
+        if (!navbar) return;
+        var lastScroll = 0;
+        var ticking = false;
+
+        function updateNavbar() {
+            var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            if (currentScroll <= 0) {
+                navbar.classList.remove('hidden');
+                ticking = false;
+                return;
+            }
+            if (currentScroll > lastScroll && currentScroll > 64) {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+            lastScroll = currentScroll <= 0 ? 0 : currentScroll;
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                requestAnimationFrame(updateNavbar);
+                ticking = true;
+            }
+        }, { passive: true });
+    })();
+    </script>
+</body>
+</html>
