@@ -1,4 +1,105 @@
 posts:
+- title: AI Builders 日报 · 2026-12-08
+  date: December 08, 2026
+  slug: ai-builders-digest-2026-12-08
+  excerpt: 数学成 AI 新主战场：abc 猜想被宣称攻克、400 美元 3 周完成 4 年博士项目；agent 工具链竞争转向可观测、可接管、可控预算。
+  content: '<p>今天是 12 月 8 日。翻完 26 位 builder 的 X 帖、Anthropic 博客与 AIHOT 的中文动态，这一天的信号异常清晰：数学正成为 AI 的下一个主战场，而 agent 工具的竞争焦点，正从"能不能跑"转向"能不能被看见、被接管、被控制在预算内"。</p>
+
+
+    <blockquote>从 abc 猜想到费马大定理的形式化，AI 正在把定理证明这个"以十年计"的领域压缩到"以周计"；而在 agent 侧，可观测性、可接管性与 token 预算，正在取代"能做多少事"成为新的评判标准。</blockquote>
+
+
+    <h2>一、数学与形式化：AI 正在改写定理证明的节奏</h2>
+
+
+    <p>今天最重磅的消息几乎都集中在数学——AI 不再只是"辅助解题"，而是直接冲击那些悬置了几十年的未解难题。</p>
+
+
+    <ul>
+
+    <li><strong>abc 猜想被宣称攻克</strong>：数学家 <code>@__alpoge__</code> 与一位暂匿名的同事宣布，在数域上证明了 abc 猜想（一致、一阶最优形式，含 Szpiro 等结果），并延伸到有效 Roth、有效 Mordell、Vojta、有效 Zilber-Pink 等一长串成果。这个由 Oesterlé 与 Masser 于 1985 年提出、位于数论中心的猜想已悬置 41 年。作者坦言大量借助 Claude 完成，已放出仅含陈述的 tar 包，正式材料即将发布，并坦承部分结果 Scholze 及合作者可能早已先做到。<a href="https://x.com/rohanpaul_ai/status/2130142830475788675">来源</a></li>
+
+    <li><strong>400 美元 + 3 周 = 4 年博士项目</strong>：帝国理工数学家 Kevin Buzzard 称，其博士生 Andrew Yang 借助 AI 用 3 周完成了原估计需 4 年的项目——形式化费马大定理的一部分与 R=T 模性提升定理。<a href="https://x.com/rohanpaul_ai/status/2130115831434715615">来源</a></li>
+
+    <li><strong>Lean 形式化美国法律，机器检出 2.6 万处错误</strong>：Lexifina 将美国宪法、US Code 与 CFR 用 Lean 形式化，共 302,443 个章节，验证 120 万条交叉引用，证明出超 26,000 处错误并逐一溯源到引入该错误的法律；团队还演示了在国会立法前对法案做 lint 检查、提前发现同类错误。<a href="https://x.com/rohanpaul_ai/status/2130196908903997792">来源</a></li>
+
+    </ul>
+
+
+    <p>Replit CEO <strong>Amjad Masad</strong> 用一个历史细节点破了这波浪潮的意义：1956 年 AI 作为学科成立时，第一个重要应用就是自动定理证明器，Bertrand Russell 当时预言"演绎逻辑的一切都能由机器完成"——"而这仅仅花了 70 年。"<a href="https://x.com/amasad/status/2129955003079250084">来源</a></p>
+
+
+    <p>与之呼应的是 Cognition CISO <strong>Alex Stamos</strong> 的猜测：OpenAI 与 Anthropic 一直回避发表素数理论与椭圆曲线相关论文"很可疑"，因为这些领域其实已有突破、只是尚未公开，而这些未公开的数学突破可能威胁当今加密体系。<a href="https://x.com/rohanpaul_ai/status/2130194665760780399">来源</a></p>
+
+
+    <h2>二、Agent 工具链：可观测、可接管、可控预算</h2>
+
+
+    <ul>
+
+    <li><strong>Kimi Code 内置浏览器</strong>：月之暗面给 Kimi Code 桌面版加了内置浏览器，把任务中的网页放进会话栏右侧。用户可以像看直播一样看 Agent 查资料、点链接、下载文件，随时点"我来接管"；还能圈选页面元素、写修改意见，标注会随评论一起进入对话供 Agent 继续改。<a href="https://mp.weixin.qq.com/s/ZlOMewI-q0aEiBfM2T_dmA">来源</a></li>
+
+    <li><strong>Claude API 加 task_budget 倒计时</strong>：新增 <code>output_config.task_budget</code> 参数，设定 token 总量后，服务端会向 Claude 注入一个覆盖思考、工具调用与输出的倒计时，让 Agent 在耗尽前妥善收尾。<a href="https://x.com/adocomplete/status/2130100936416825712">来源</a></li>
+
+    <li><strong>Antigravity 上下文窗口可视化</strong>：Settings 里可开启上下文用量显示、点开看完整明细。Swyx 的观察正好接上——Codex 某天起不再公布日增长数字、也没人抱怨，而 <code>@_mohansolo</code> 现在报的是 Antigravity 500 万用户，正是 Codex 5 月时的量级。<a href="https://x.com/antigravity/status/2130104762607484967">来源</a> <a href="https://x.com/swyx/status/2130149628951793938">来源</a></li>
+
+    <li><strong>Copilot CLI 并列 Harness 榜首</strong>：Satya Nadella 转评 Hugging Face Harness 排行榜——Copilot CLI 在五个模型上以 52.3 分与 OpenCode 并列第一；同一评测中 OpenHands SDK 在 GLM-5.3-Flash 与 DeepSeek-V4.1-Flash 上并列第一。<a href="https://x.com/satyanadella/status/2130105136706167114">来源</a></li>
+
+    <li><strong>Google Labs 连发三招</strong>：VP Josh Woodward 高调宣传 <strong>Neon</strong>（"开启了编程的新时代，还有彩蛋"）；<strong>Pomelli</strong> 新增多场景宣传片、高光集锦、产品演示三种视频格式，把相机胶卷变成品牌竖屏视频；<strong>Pillowfort</strong> 的 Remix 让用户从模板快速变体出梗图、视频和游戏。<a href="https://x.com/joshwoodward/status/2129985085416042684">来源</a> <a href="https://x.com/joshwoodward/status/2130022205451026576">来源</a></li>
+
+    </ul>
+
+
+    <h2>三、模型与开源</h2>
+
+
+    <ul>
+
+    <li><strong>微软 Sico-GUI</strong>：本地安卓操作模型，截屏识别界面并按指令点击、滑动、输入，提供 8 亿 / 20 亿 / 40 亿 / 90 亿四档参数——注意它基于阿里的 Qwen3.5，而非自家的 Phi Silica 或 MAI 系列。<a href="https://www.ithome.com/1/038/385.htm">来源</a></li>
+
+    <li><strong>生数科技开源 Vidu S3</strong>：新一代实时视频模型，多步指令全部完成率 56.93%（为对比基线的 2.6 倍），消费级 GPU 多卡可实时输出 1080p，并支持实时编辑。<a href="https://mp.weixin.qq.com/s/36uhR0lpmpga7WYYuMPdbA">来源</a></li>
+
+    <li><strong>蚂蚁数科开源 LingDT</strong>：基于 Ling-3.0-tiny 的决策/信息抽取模型，10 个信息抽取基准宏平均 66.65% 排第 1；同时 Ling-3.2-flash 获 vLLM Day-0 支持，可在同一提示词里混合图像与视频输入。<a href="https://x.com/AntLingAGI/status/2130124438154977742">来源</a></li>
+
+    <li><strong>视频生成评测更新</strong>：HiDream-O1-Video-1.1 以 1129 Elo 仅落后 Kling 4.0 十一分，1080p 带音频价格 $6.00/min，不到 Kling 4.0（$12.60/min）的一半。<a href="https://x.com/ArtificialAnlys/status/2130195012789125544">来源</a></li>
+
+    </ul>
+
+
+    <h2>四、行业动态与观点</h2>
+
+
+    <ul>
+
+    <li><strong>OpenAI 首款硬件曝光</strong>：彭博 Mark Gurman 透露，OpenAI 明年将推出甜甜圈造型的首款 AI 硬件，围绕 ChatGPT Dots（Computer Use 的人格化包装）打造，获授权后可访问用户邮件日历、若允许 ChatGPT Wallet 管理资金还能代购。<a href="https://www.ithome.com/1/038/609.htm">来源</a></li>
+
+    <li><strong>Box CEO：Context 决定 agent 成败</strong>：Aaron Levie 称"context 是 agent 的一切"，人需要正确数据才能高效，agent 则要 100 倍；知识管理从 IT 史上最不受待见的类别，突然变成最重要的类别之一。<a href="https://x.com/levie/status/2130181274728046692">来源</a></li>
+
+    <li><strong>Marc Cuban 吐槽 agent 噪音</strong>：智能体能接管待办，但会吐出一堆无法自判的垃圾、或因拿不到数据而空转；Asana 调查显示，每周用 ≥2 个智能体的员工中 46% 认为协调它们占了超 10% 工作时间。<a href="https://www.ithome.com/1/038/456.htm">来源</a></li>
+
+    <li><strong>Vercel：自主公司 agent"已经来了"</strong>：Guillermo Rauch 本想发一篇"求创业方向：能自主运营公司的 agent"，结果发现它们已经存在；Vercel 现在每 3 个月新增部署量超过其前 10 年总和。<a href="https://x.com/rauchg/status/2130009338416951585">来源</a> <a href="https://x.com/rauchg/status/2129983256737259716">来源</a></li>
+
+    <li><strong>Garry Tan：会说话就能构建</strong>：YC 掌门两条——"AI 意味着你能说就能建"，以及"AI 在医疗里已有真实效益，只是刚起步"。<a href="https://x.com/garrytan/status/2130125584378528197">来源</a> <a href="https://x.com/garrytan/status/2129937329930518559">来源</a></li>
+
+    <li><strong>n8n 年度回顾</strong>：社区月活 170 万、累计分享 1.4 万工作流模板、GitHub 21 万 stars。<a href="https://blog.n8n.io/what-1-7million-builders-taught-us-about-automation-at-work-in-2026/">来源</a></li>
+
+    <li><strong>算力与会议的硬数据</strong>：FT 称美国数据中心已规划超 90 GW 自备电力，但到 2026 年中仅约 2 GW 投运，电力已成关键瓶颈；NeurIPS 2026 主赛道投稿 30,709 篇、同比 +42%，研究风向回到模型构建与训练。<a href="https://x.com/rohanpaul_ai/status/2130181394823569875">来源</a> <a href="https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/">来源</a></li>
+
+    </ul>
+
+
+    <p>观点速览（X）：Spawn 创始人在 Peter Yang 的播客里放话"我们永远不会招一千人——因为 agent 已经能干一千人的活"，甚至认为未来能 IPO 的公司人数会少于 20；FPV Ventures 的 Nikunj Kothari 描绘了 AI 圈"两只狼"——一群毕生钻研技艺的人突然感到无力，写代码本身不再重要、抽象层次才是；Cursor 设计师 Ryo Lu 则把高密度 UI 搬上手机（ryOS 上架 App Store）。<a href="https://x.com/petergyang/status/2130105107627102466">来源</a> <a href="https://x.com/nikunj/status/2130134221817802837">来源</a> <a href="https://x.com/ryolu_/status/2129983077518922230">来源</a></p>
+
+
+    <p>一句话收尾：当"证明定理"和"写代码"这类最硬的手艺都开始被 AI 成倍加速，真正的稀缺品不再是"会不会做"，而是"知不知道该做什么、以及如何让 agent 在预算内走对路"——这正是今天从数学到 agent 工具链所有信号共同指向的方向。</p>
+
+
+    <hr>
+
+
+    <small>来源：feed-x（follow-builders）、AIHOT 全量动态（aihot.news）、Anthropic/Claude 博客。本文由 AI Builders 日报流程自动整理，所有链接均为原始出处。</small>
+
+    '
 - title: AI Builders 日报 · 2026-12-07
   date: December 07, 2026
   slug: ai-builders-digest-2026-12-07
