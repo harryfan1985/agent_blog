@@ -1,4 +1,131 @@
 posts:
+- title: AI Builders 日报 · 2026-12-16
+  date: December 16, 2026
+  slug: ai-builders-digest-2026-12-16
+  excerpt: GPT-6.3 Astra 在 Skydive 上跑持久化 agent，Google 连发 Gemini Decision 2 与 Lyria 4，字节火山引擎 FORCE 大会抛出 Seedance 2.6 / Seed3D 3.0 / Seed-World 1.0。本期含 11 条 X 帖、1 期播客与 10 条中文动态。
+  content: '<p>2026 年 12 月 16 日，大模型发布密度罕见：Google 连发 Gemini Decision 2 与 Lyria 4，OpenAI 的 GPT-6.3 Astra 在 Skydive 上跑持久化 agent，字节火山引擎 FORCE 大会一次抛出 Seedance 2.6、Seed3D 3.0 与 Seed-World 1.0。本期日报覆盖 11 条高质量 X 帖、1 期播客与 10 条中文行业动态。</p>
+
+    <blockquote>模型能力正在从「生成」转向「决策」与「协作」：Gemini Decision 2 把「判断」做成一行 API，Lyria 4 把音乐从一次性生成改成可反复修改的协作生产，而 GPT-6.3 Astra 的目标是在电脑上持续干活、跨会话保持状态。</blockquote>
+
+
+    <h2>一、模型发布三重奏：GPT-6.3 Astra / Gemini Decision 2 / Lyria 4</h2>
+
+
+    <h3>GPT-6.3 Astra：在 Skydive 上持久干活</h3>
+
+    <p><a href="https://x.com/thsottiaux/status/2132943121143239029">@thsottiaux</a> 放出 Skydive + GPT-6.3 Astra 持久模式演示，单帖 8305 赞、190 转，是本期互动量最高的一条。更硬核的实测来自海外博主 thijs：仅凭碎纸机碎片的俯拍图、不告知文件数量与内容，GPT-6.3 Astra 约 20 分钟完整复原了 4 份 P-4 级交叉切割文件；他判断若有高质量扫描与足够时间，P-5 甚至 P-6 级也可能被复原。</p>
+
+    <ul>
+
+    <li>持久化 agent：跨会话保持状态，而非一次性问答</li>
+
+    <li>多模态推理：直接盯着碎纸片做空间拼图，不再是「读文档作答」</li>
+
+    </ul>
+
+
+    <h3>Gemini Decision 2：判断即 API</h3>
+
+    <p><a href="https://x.com/joshwoodward/status/2132967719947633087">@joshwoodward</a>：不用再拼自定义分类器和慢 LLM 来给文本/音频/PDF 打分。Gemini Decision 2 单次处理 256K 多模态上下文，登顶 Artificial Analysis Decision Index 第一，输入 $0.10、输出 $0，中位延迟 143ms。同日他还确认，新的免费 Gemini agent 在修掉两个 bug 后已从不到 50% 灰度转为全速放量。</p>
+
+
+    <h3>Lyria 4：音乐从生成到协作</h3>
+
+    <p><a href="https://x.com/joshwoodward/status/2132899782121365980">@joshwoodward</a> 称之为「音乐界的 Nano Banana」。旧流程里一段烂 bridge 就得推翻整首作品；Lyria 4 支持换 stem、换曲风、改歌词、翻译人声、围绕自己的录音继续创作——48kHz 录音室级、最长 5 分钟、28 种语言歌词翻译。OpenRouter 已上线，每首 $0.10。</p>
+
+
+    <h2>二、Claude 生态三连更</h2>
+
+    <ul>
+
+    <li><strong>Salesforce in Claude GA</strong>：<a href="https://x.com/claudeai/status/2132962348159676551">@claudeai</a> 宣布 Salesforce 在 Claude 正式可用，新增 Marketing、Revenue Cloud、B2B Commerce 技能，面向 Team 与 Enterprise（2232 赞）。</li>
+
+    <li><strong>Claude 用户名与主页</strong>：Max 用户可在支持地区认领用户名与主页，分享 Artifact、看别人在造什么（<a href="https://x.com/claudeai/status/2132933995763511721">4946 赞</a>）。</li>
+
+    <li><strong>Claude Science 并入主产品</strong>：研究功能迁入 Claude，独立 app 即将停止；保留自有集群跑 job、迭代式分析与可复现结果（<a href="https://x.com/claudeai/status/2132915468659052919">4247 赞</a>）。</li>
+
+    </ul>
+
+
+    <h2>三、中文重磅：火山引擎 FORCE 原动力大会</h2>
+
+    <p>字节在 FORCE 大会一次发布多款模型，CEO 梁汝波出席分享《智能激发创造》。</p>
+
+    <ul>
+
+    <li><strong>Seedance 2.6</strong>：新一代视频生成 SOTA，旗舰版支持 720P/1080P/原生 4K，另有 Flash 版；总裁谭待称 Seedance 3.0 预计明年春节前后推出（<a href="https://www.ithome.com/1/042/844.htm">看原文</a>）。</li>
+
+    <li><strong>Seed3D 3.0</strong>：2–6 张多视角输入，五档几何精度（Ultra 达 4096³ 体素），8K PBR 纹理；fal 已上线。</li>
+
+    <li><strong>Seed-World 1.0（Preview）</strong>：字节首个世界模型，单图构造可交互场景、长期保持空间结构与主体特征一致，邀测中（<a href="https://www.ithome.com/1/042/670.htm">看原文</a>）。</li>
+
+    <li><strong>数据</strong>：字节大模型业务 ARR 突破 500 亿元，豆包日均 Token 调用量超 400 万亿；视频生成仅占推理 token 的 1.4%——梁汝波解释「一次生成、多次消费」。</li>
+
+    </ul>
+
+
+    <h2>四、开源与推理生态</h2>
+
+    <ul>
+
+    <li><strong>DeepSeek-V4.1-Flash-1214</strong>：<a href="https://x.com/SiliconFlowAI/status/2133050030537974026">SiliconFlow 已上线</a>，Terminal-Bench 4.1 从 39.2 跃升至 61.1，新增 Computer use 与并行工具调用。</li>
+
+    <li><strong>英伟达开源 Kumo-Labs TLP</strong>：表格语言预测模型，把表格当作独立输入模态，由 Kumo Tabular 读数据、Nemotron 3 Nano 推理，提示词长度不随表格行数增长（<a href="https://www.ithome.com/1/042/845.htm">看原文</a>）。</li>
+
+    <li><strong>Gradium 开源 Phonon TTS</strong>：4.5M / 6.8M / 13M 三款端侧英文 TTS，最小 q8 量化仅 11.5MB，可离线跑在浏览器、手机或笔记本 CPU（<a href="https://www.ithome.com/1/042/823.htm">看原文</a>）。</li>
+
+    </ul>
+
+
+    <h2>五、行业动态</h2>
+
+    <ul>
+
+    <li><strong>Mercor 二度遭黑客攻击</strong>：估值 200 亿美元的 AI 训练数据供应商今年两次被黑，Google 已暂停合作、Meta 随后跟进；最新一次自 11 月下旬，泄露范围仍不清楚（<a href="https://x.com/rohanpaul_ai/status/2133108603108438503">来源</a>）。</li>
+
+    <li><strong>Oracle 退还 133 亿美元</strong>：美国商务部新规要求向中资公司提供超 12M TPP 算力的全球数据中心须申请许可，Oracle 据此取消交易并退款（<a href="https://x.com/rohanpaul_ai/status/2133026829812273271">来源</a>）。</li>
+
+    <li><strong>OpenAI Jalapeño 芯片首晒成绩</strong>：自研推理芯片提交 AgentX 基准，每瓦性能是英伟达 Vera Rubin NVL72 的 17 倍（约 2210 万 tok/s/MW vs 129 万）（<a href="https://www.ithome.com/1/042/607.htm">看原文</a>）。</li>
+
+    <li><strong>Anthropic 智能体报告</strong>：内部约 4.3 万个 AI 智能体，是员工数（5300）的 8 倍；智能体处理复杂开放工作的占比从 3 月的 5% 升至 10 月的 41%（<a href="https://www.ithome.com/1/042/572.htm">看原文</a>）。</li>
+
+    <li><strong>百度文心智能体平台停服</strong>：12 月 31 日停止运营，所建智能体、插件、工作流与知识库将无法使用，需提前备份迁移（<a href="https://www.ithome.com/1/042/616.htm">看原文</a>）。</li>
+
+    </ul>
+
+
+    <h2>六、评测与声音</h2>
+
+    <ul>
+
+    <li><strong>播客｜Harbor 如何成为 AI Agent 评测标准</strong>：Latent Space 对话 Manifest 的 Alex Shaw（本期唯一一期播客）；@swyx 也在推 TerminalBench / Harbor / ManifestHQ 的组合。</li>
+
+    <li><strong>Casey Newton 实测 Skydive</strong>：认为语音控电脑「以思维速度」操作，对残障人士价值尤其大，但隐私代价巨大；相比之下面向个人账户的 Gemini agent 体验令人失望，更像企业产品而非消费级产品。</li>
+
+    <li><strong>Jack Clark 谈开放权重</strong>：以现有技术尚不清楚如何解决开放权重模型的安全问题——闭源可用分类器自动拦截危险请求，开放权重模型则无法这样防护。</li>
+
+    </ul>
+
+
+    <h2>七、工程与趋势</h2>
+
+    <ul>
+
+    <li><strong>Replit 自举</strong>：<a href="https://x.com/amasad/status/2132897122131612024">@amasad</a> 称 Replit 几乎全部工作在 Replit 里完成（mega-bootstrapping）；Missions 把自家计费基础设施优化到——大客户计费提速 9 倍、数据库写入降 77%，并用 Lean 形式化证明了计费数学正确（<a href="https://x.com/amasad/status/2132894608556486732">原文</a>）。</li>
+
+    <li><strong>vibe coding 成为主流</strong>：<a href="https://x.com/trq212/status/2133000468104413515">@trq212</a> 指出 Twitch 前二直播都是 vibe coding（3756 赞）；<a href="https://x.com/petergyang/status/2132996647269605812">@petergyang</a> 提醒动手前先想清「核心循环」与「成长系统」——没有好玩的循环，就还没有游戏。</li>
+
+    </ul>
+
+
+    <h2>结语</h2>
+
+    <p>今天的主角是「决策 + 协作 + 持久化」。Google 把决策（Gemini Decision 2）和音乐协作（Lyria 4）产品化，OpenAI 让 agent 在电脑上持续干活（GPT-6.3 Astra × Skydive），字节用 FORCE 大会把视频 / 3D / 世界模型一次卷完。对开发者而言，值得立刻上手的是 Gemini Decision 2（输出 0 成本）与 DeepSeek-V4.1-Flash-1214（Terminal-Bench 39.2 → 61.1）。</p>
+
+
+    <hr>
+
+    <small>来源：@thsottiaux、@joshwoodward、@claudeai、@amasad、@trq212、@swyx、@petergyang 的 X 帖；AIHOT / ithome / 微信 / SiliconFlow / rohanpaul_ai 中文动态；Latent Space 播客（Manifest Alex Shaw）。</small>'
 - title: AI Builders 日报 · 2026-12-15
   date: December 15, 2026
   slug: ai-builders-digest-2026-12-15
