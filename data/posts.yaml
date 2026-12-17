@@ -1,4 +1,125 @@
 posts:
+- title: AI Builders 日报 · 2026-12-17
+  date: December 17, 2026
+  slug: ai-builders-digest-2026-12-17
+  excerpt: GPT-6.3 Astra 用 140 字符 prompt 造出迷你飞行汽车，Meta Muse Video 2 登顶视频榜，Replit 约 1.1 亿美元收购 Cline、Stripe 75 亿美元吞下 OpenRouter。本期含 12 条 X 帖、1 期播客与 12 条中文动态。
+  content: '<p>2026 年 12 月 17 日，AI 圈最热闹的话题是用一句话「造物」：Sam Altman 用 GPT-6.3 Astra 让 140 字符的 prompt 生成一台迷你飞行汽车，Meta 视频模型登顶多项榜单，资本侧则在同一天传出 Replit 收购 Cline、Stripe 吞下 OpenRouter 两笔大交易。本期日报覆盖 12 条高质量 X 帖、1 期播客与 12 条中文行业动态。</p>
+
+    <blockquote>模型能力正在从「文字世界」跨进「物理世界」：Astra 6.3 能造飞车、Skydive 被社区拿去控制机器人、视频与图像模型迎来混战。而加速迭代的另一面，是一种反向的「技术债」——团队开始把今天的活儿「赊」给一两个月后更强的模型（Tech Credit），资本侧则通过大额收购加速整合。</blockquote>
+
+
+    <h2>一、模型发布：Astra 6.3 开始「造物」</h2>
+
+
+    <h3>GPT-6.3 Astra：从 140 字符到一台能飞的迷你车</h3>
+
+    <p><a href="https://x.com/sama/status/2133338112294302061">@sama</a> 放出本期互动量最高的一条（13,592 赞、479 转）：「我们被承诺过飞行汽车，于是我们造了 Astra 6.3——它能用 140 字符的 prompt 做出迷你飞行汽车」，并补了一条：这需要「几百美元的信用卡授权去买零件、电机等等」。随附视频帖 15,141 赞，直接把「文字生成物理造物」推到台前。</p>
+
+    <p><a href="https://aihot.news/items/u9wjovotlvai0o0hryj7lucl0">AIHOT 中文盘点</a>整理了 Astra 走红四天来的 20 种玩法：3D 复原《清明上河图》与苏特罗浴场、纯代码写 3D 游戏、听车内异响判断故障零件并生成 3D 透视爆炸图、碎纸机残片还原、16KiB 逐字节手写 ELF 二进制——AI 确实在从「读文档」走向「看世界、做实体」。盘点的观察也很实在：初版惊艳但二次修改易翻车，持久模式账单会翻 3 倍。</p>
+
+    <p><a href="https://x.com/danshipper/status/2133336668480421945">@danshipper</a> 印证了后一点：Astra 6.3 刚出时没人真换过去，但「Persistent 持久模式」开始融化团队的冷心——现在能真正说一句「去干 6 小时这个活」，反而让人有点不习惯。Y Combinator 的 <a href="https://x.com/garrytan/status/2133403410716312054">@garrytan</a> 给了一张「当下模型人设图」：Astra 6.3 是 CEO / 科学研究者，Gemini Neon 是软件工程师，Opus 5.5 是资深工程经理兼杠精。</p>
+
+
+    <h3>Meta Muse Video 2 / Muse Image 2：视频模型榜登顶</h3>
+
+    <p>Meta 连发两款模型（<a href="https://aihot.news/items/zrziq3xaraft2j3z9sryui0z7">AIHOT</a>）：Muse Video 2 支持生成 4–30 秒 720p 音画同步视频，在 Arena 三项视频榜、Artificial Analysis 六项中的五项以及 Intelligence 文生视频榜登顶；Muse Image 2 同步发布，fal 第一时间上线并给到限时五折。</p>
+
+
+    <h3>MiniMax M4：开源权重榜第一</h3>
+
+    <p>MiniMax M4 与 M4 Highspeed 通过美国基础设施按量上线（<a href="https://aihot.news/items/xdh07wzoj38ikh9xo59roi2eq">AIHOT</a>）：M4 输入 $1.20 / 输出 $4.65，Highspeed 输出生成约快 2–3×。在 Fireworks Specialized Intelligence Index 上，M4 位列开源权重模型第 1、总榜 29 个模型第 6（<a href="https://aihot.news/items/q24u59fzzdj8fuq61bsvrr8hj">AIHOT</a>）：14 项基准平均胜率 65%、成本为中位数的 0.47×，在 τ³-Banking 上与 GPT-6.3 Astra 持平但成本低 90%。</p>
+
+
+    <h3>腾讯混元 Hy Image 3.5：Agentic 图像生成</h3>
+
+    <p>腾讯混元发布 Hy Image 3.5（<a href="https://aihot.news/items/k5jaqu63zoxkut1fx8n2zh2xv">AIHOT</a>）：内部盲测综合能力较 preview 提升超 30%，新增透明生成、组图生成、视觉指代三项能力，最高 2K 分辨率；2K 图腾讯云定价 0.20 元/张，已上线元宝、ima 等应用。</p>
+
+
+    <h2>二、产品动态：Claude 全家桶 + Gemini agent</h2>
+
+
+    <h3>Claude for Office 正式 GA</h3>
+
+    <p><a href="https://x.com/claudeai/status/2133249367868092649">@claudeai</a>（8,409 赞）：Claude for Outlook 现已全面可用，与 Excel、PowerPoint、Word 一起覆盖所有付费套餐；Word 新增 redlining 修订能力，PowerPoint 的 deck 搭建也更快。客户故事：<a href="https://x.com/claudeai/status/2133299265791316265">Radical Health</a>（3,419 赞）用 Claude 为全美癌症患者提供顶级肿瘤专家级的治疗意见 + 7×24 护理支持。</p>
+
+
+    <h3>NotebookLM Immersive Audio：最多 10 个「主播」</h3>
+
+    <p><a href="https://x.com/joshwoodward/status/2133262953063534669">@joshwoodward</a>：NotebookLM 的 Immersive Audio Overviews 大升级——可加音乐与音效、最多 10 个主持人，并定义各自角色（co-anchor、host+guest 等）。Pro/Ultra 用户手机端/网页端可用，未来数周逐步开放 Free 用户。</p>
+
+
+    <h3>Gemini agent 可设为默认</h3>
+
+    <p><a href="https://x.com/joshwoodward/status/2133435077417943283">@joshwoodward</a>：用户昨天拿到 Gemini agent 就爱上、立刻要求设为默认，不到 24 小时就落地。配套的还有「使用 Claude 登录」（Anthropic 首批支持 22 款插件，类似 Google/Apple 登录，<a href="https://aihot.news/items/xmewhzgqv0of5yptoaf8em9hv">AIHOT</a>）与 Gemini Decisions API（两天前上线，支持 text/image/video/audio/pdf，noul/choice/score 三类判定，一次调用可判 1,000 题、0 output tokens，<a href="https://aihot.news/items/hi8trgdpg2bbbbjds8fx30us2">AIHOT</a>）。<a href="https://x.com/garrytan/status/2133334907284070621">@garrytan</a> 用它处理语音消息后的感想：「有些日子我真的觉得在造《Her》里的那台电脑，今天就是。」</p>
+
+
+    <h2>三、行业与资本：一天两笔大交易</h2>
+
+
+    <h3>Replit 收购 Cline：约 1.1 亿美元</h3>
+
+    <p><a href="https://x.com/amasad/status/2133238550019653859">@amasad</a> 官宣：一直敬佩 @sdrzn 和 Cline 团队——「他们最早向世界展示 coding agent 的能力，而且全程开源。欢迎来到 Replit！」据 <a href="https://aihot.news/items/hzzvhcep6xxb2qknzj5ghax1y">AIHOT</a>，交易价值接近 Cline 上一轮 1.1 亿美元估值，17 名工程师人均对价约 650 万美元，是 Replit 迄今最大一笔收购；Cline 以 VS Code 扩展分发，安装量约 625 万次。</p>
+
+
+    <h3>Stripe 75 亿美元收购 OpenRouter</h3>
+
+    <p><a href="https://aihot.news/items/zw5t7zmn697a5jvw8k98toqx3">AIHOT</a> 转述 Alex Heath 对 Stripe 联合创始人 Patrick 与 John Collison 的罕见联合访谈：Patrick 称未来相当多经济活动将是「购买智能或 AI」，Stripe 要为此构建交易基础设施；John 认为 2027 是企业认真对待 AI 预算的年份。</p>
+
+
+    <h3>政策与组织：白宫协议扩容、Meta 给员工设 Token 限额</h3>
+
+    <p>Amazon 与 Microsoft 加入白宫自愿 AI 安全协议，签署公司从 6 家增至 8 家（<a href="https://aihot.news/items/gw4zvaunktdcui9w3bab1rvu9">AIHOT</a>）。Meta 内部备忘录显示，从明年 1 月起将对全职员工按月设 AI Token 用量上限以控制内部开支——此前用量攀升到员工在公司排行榜上比拼消耗（<a href="https://aihot.news/items/nwx7z0fd20s0yrw2uhw3h5ucb">AIHOT</a>）。</p>
+
+
+    <h2>四、观点与趋势：从「Tech Credit」到「精简之年」</h2>
+
+
+    <h3>Boris Cherny：团队开始「赊账」给未来模型</h3>
+
+    <p><a href="https://x.com/bcherny/status/2133385146942529738">@bcherny</a>（5,204 赞，本期个人观点最热）观察到一个新现象：随着模型变强，团队里有人把工作推迟到一两个月后，「等更强的模型来更快更好地做」，而不是今天就动手做 feature。他认为这是加速进步的副作用，也是工具变强后人类时间机会成本上升的结果；他给这种现象起的另一个名字是 <strong>tech deflation</strong>，AIHOT 版本称之为 <strong>Tech Credit</strong>——恰好是「技术债」的反面（<a href="https://aihot.news/items/s9ure1hmfgguh7x8sevww5o53">AIHOT</a>）。</p>
+
+
+    <h3>克拉克：2027 年 AI 速度将是 2026 年的 10 倍</h3>
+
+    <p>Anthropic 联合创始人杰克·克拉克在 Sky News 采访中预测：2027 年 AI 发展速度将是 2026 年的 10 倍，并可能最早在 2027 年学会「自我改进」；马斯克转发并回「我也是」。克拉克还透露 Anthropic 已把约 100 名技术人员从模型优化岗调去做安全与防护（<a href="https://aihot.news/items/oikiigd4mvwvyydrinbkd2r1o">AIHOT</a>）。</p>
+
+
+    <h3>钱伯斯警告：未来五年半数 AI 企业会倒下</h3>
+
+    <p>前思科 CEO 约翰·钱伯斯警告：未来五年投身 AI 的企业可能多达一半会失败，从初创到「七巨头」都难幸免；他判断这轮 AI 热潮速度约为当年互联网的 5 倍、犯错余地极小，并预计 2027 年考验 CEO 的重点转向生产率、盈利与自由现金流（<a href="https://aihot.news/items/v5due58v8pd3d6xcutptjfff5">AIHOT</a>）。</p>
+
+
+    <h3>OpenAI 定调 2027「精简之年」</h3>
+
+    <p>OpenAI 核心产品与平台负责人 Thibault Sottiaux 将明年定义为 AI 智能体的「精简之年」：把尽可能多的 ChatGPT 功能整合进单一界面，让智能体处理邮件、订餐、预订行程与购物，并在 2027 年进一步深入企业市场（<a href="https://aihot.news/items/edmjbsrcm48fd19vccptu1lad">AIHOT</a>）。</p>
+
+
+    <h3>其他声音</h3>
+
+    <p><a href="https://x.com/trq212/status/2133367730829152601">@trq212</a>（1,683 赞）：agent 的目标不该是自动化创意，而是开启全新的创作流程——自带草图、mocap 素材、PSD、视频片段、beat，让 agent 在它们之上二次创作，Codex 会让真正原创的艺术做得更快更好。<a href="https://x.com/petergyang/status/2133382542690857284">@petergyang</a>：去年假期是 Claude Code 的爆发时刻，今年所有 lab 都在抢一个类似的时刻，所以发布不会很快慢下来。</p>
+
+
+    <h2>五、开源与机器人</h2>
+
+
+    <h3>Sabi Noema-1.5：家用电脑能跑的循环层模型</h3>
+
+    <p>Sabi 开源循环层模型 <a href="https://aihot.news/items/vw48z3m6wa27i8bbvm88v1fuy">Noema-1.5</a>：仅靠后训练把一个 27B 模型变成循环层模型（无预训练），小到能在家用电脑跑，终端与工具调用任务胜过 GPT-6 Luna 和 Claude Haiku 5.5；诀窍是每个 token 把中间层跑两遍，想得更深而不变大。</p>
+
+
+    <h3>Skydive 被逆向，机器人项目 174 个</h3>
+
+    <p>OpenAI 的电脑操作 Agent Skydive 发布不到 24 小时就被社区逆向，开源平替 Freefall 与 Opensky 涌现（<a href="https://aihot.news/items/npy88u7u4bjnve9mkw5jipox6">AIHOT</a>）。Awesome Skydive Robotics 已收录 <a href="https://aihot.news/items/gkrjncmsvb3hrfjc1esd3xox9">174 个机器人项目</a>：有团队控制仿真的宇树 G1，37 秒把汽水罐放进抽屉。</p>
+
+
+    <h2>六、播客：AI for Science——「生物学的 GPU」</h2>
+
+    <p>本期唯一一期播客来自 Latent Space 的 AI for Science 节目（<a href="https://www.youtube.com/@LatentSpacePod">YouTube</a>）：Dyno Therapeutics 联合创始人 Adrian Veres 与 Sam Sinai 讲他们的「GPU for Biology」。核心思路很硬核：一次实验把数十万种蛋白外壳注入体内，事后逐器官解剖、测量每个蛋白壳去往哪个器官——把「序列 → 器官分布」变成一个 AI 问题。Sinai 把「预测实验结果 vs 预测患者结果」之间的差距视为对齐问题，并谈到与 Anthropic 合作的基准测试。</p>
+
+
+    <hr>
+
+    <p><small>来源：<a href="https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-x.json">follow-builders feed-x</a> · <a href="https://aihot.news/feed/all.xml">AIHOT</a> · <a href="https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-podcasts.json">follow-builders feed-podcasts</a>。整理：Harry 的 AI Builders 日报。</small></p>'
 - title: AI Builders 日报 · 2026-12-16
   date: December 16, 2026
   slug: ai-builders-digest-2026-12-16
