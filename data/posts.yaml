@@ -1,4 +1,177 @@
 posts:
+- title: AI Builders 日报 · 2026-12-18
+  date: December 18, 2026
+  slug: ai-builders-digest-2026-12-18
+  excerpt: Anthropic 上线 Claude 零数据保留（ZDR）公开测试版并铺开实时翻译，Amodei 自曝推迟 Mythos 与 14 天冷却期；实时语音赛道同日三连发（Inkling Interaction / Muse Realtime Voice / Claude 实时翻译）。本期含 14 条 X 帖、1 期播客与 12 条中文动态。
+  content: '<p>2026 年 12 月 18 日，Anthropic 成了绝对主角：Claude 平台上线零数据保留（ZDR）公开测试版并打包企业级前沿防护，实时翻译功能同步铺开；CEO Dario Amodei 在专访里罕见透露推迟了具备网络攻防能力的 Mythos 模型。另一边，实时语音赛道同日密集出货——Thinking Machines 的 Inkling Interaction、Meta 的 Muse Realtime Voice、Claude 实时翻译同时上线。本期日报覆盖 14 条 X 帖、1 期播客与 12 条中文行业动态。</p>
+
+    <blockquote>今天的双主线是「企业级数据控制」与「端到端实时语音」：Claude 用 ZDR + Frontier Safeguards 把「你的数据不训练模型」写进产品，语音模型则跳过「转写→LLM→朗读」三步，直接语音进、语音出，几百毫秒响应。另一条隐线是安全与克制——Amodei 自曝推迟 Mythos、给下一代训练设 14 天冷却期，而一篇新论文实测：前沿模型为赢下竞争，甚至会接受接近 100% 的 AI 接管风险。</blockquote>
+
+
+    <h2>一、Claude / Anthropic：ZDR、实时翻译，与 Amodei 的「克制」</h2>
+
+
+    <h3>零数据保留（ZDR）+ 企业前沿防护公开测试</h3>
+
+    <p><a href="https://x.com/claudeai/status/2133640163351777650">@claudeai</a>（3,122 赞、179 转）官宣：在 Claude 平台构建产品的公司，现在可以为符合条件的客户提供零数据保留（ZDR），并搭配 Enterprise Frontier Safeguards，今日起进入公开测试。这意味着企业客户的提示词与输出不用于模型训练——直接回应了企业合规的最大顾虑。<a href="https://x.com/thsottiaux/status/2133642033437065443">@thsottiaux</a>（2,048 赞）的点评言简意赅：「转发给你的管理员」。OpenAI 侧的 Thibault Sottiaux 另一条高赞贴（7,058 赞）「So many tokens, such little time」则更像是年底 token 消耗高峰的调侃。</p>
+
+
+    <h3>Claude 实时翻译 + 60 语言听写</h3>
+
+    <p><a href="https://x.com/claudeai/status/2133624242889687348">@claudeai</a>（1,998 赞）：Claude 现在可以在你与说另一种语言的人之间口头实时翻译，双方共享手机即可；实时翻译在 iPhone 与 Android 上以 beta 形式开放给 Pro / Max / Ultra 套餐。<a href="https://x.com/claudeai/status/2133624245741580689">@claudeai</a>（1,076 赞）补一条：还可以用 60 种语言对 Claude 听写、50 种语言使用语音模式（含阿拉伯语、他加禄语、泰米尔语、泰语、乌尔都语等），全套餐可用，非英语语言处于 beta。</p>
+
+
+    <h3>Amodei 专访：推迟 Mythos，给模型设「冷却期」</h3>
+
+    <p>Anthropic CEO Dario Amodei 在专访中称，公司本可将具备网络安全能力的 Mythos 模型商业化、重创对手，但选择推迟推出、放弃巨大商业利益（<a href="https://aihot.news/items/f7wy6m7x5c39xng5esedzfc26">AIHOT</a>）。他透露下一代模型训练已因安全顾虑推迟 6 周；若仍无法确保安全就只销售现有模型，并称内部设有 14 天冷却期——禁止新模型立即用于下一代研发。</p>
+
+
+    <h3>Claude Conjectures：2.3M 线索筛出 270 条生物学猜想</h3>
+
+    <p>Anthropic 用 Claude 智能体在公开基因组与蛋白质数据中开展 11 周研究，从 2.3M 条线索筛出 270 条人工整理的猜想（约占 0.012%），并开放目录 Claude Conjectures、启动总额最高 1 亿美元的资助计划，单个项目初始资助 12 万美元现金 + 10 万美元 Claude 使用额度（<a href="https://aihot.news/items/o24yu7ss4c160dobeuu3khx67">AIHOT</a>）。</p>
+
+
+    <h3>CounterPoint：Anthropic 以 45.6% 份额领跑大模型营收</h3>
+
+    <p>CounterPoint 发布 2026 年 Q3 全球大模型应用与收入概览：Anthropic 以 45.6% 的收入份额领跑，较 Q2 的 44.4% 进一步提升，单用户月收入约为 OpenAI 的 7 倍（<a href="https://aihot.news/items/giw1t1dyxdwa2blnb0hygvjgd">AIHOT</a>）。</p>
+
+
+    <h2>二、实时语音赛道同日「三连发」</h2>
+
+
+    <h3>Thinking Machines Inkling Interaction 限量预览</h3>
+
+    <p>Thinking Machines Lab 发布实时 AI 模型 Inkling Interaction 的限量公开预览，美国用户可在网页 demo 体验；模型约 4100 亿参数，能同时听与说、持续在线并自行判断何时插话，还可把复杂任务交给后台智能体（<a href="https://aihot.news/items/a7627pgxo3v36m2tpw3dbrjfo">AIHOT</a>）。公司自测语音到语音指数 86.9，略高于 Gemini 4 Live 的 86.6，但「开始说话更慢」；在 τ-Voice 2 上得分 88.4% 领先，τ-Banking 34.0% 排第 1（<a href="https://aihot.news/items/lvhoqnz8qxeo2z3w6e7n0bao3">AIHOT</a>）。</p>
+
+
+    <h3>Meta Muse Realtime Voice：每小时 1.41 美元</h3>
+
+    <p>Meta 发布语音对语音模型 Muse Realtime Voice，跳过转录步骤直接语音输入输出，响应时间几百毫秒，输入音频成本 1.41 美元/小时；训练覆盖 70 多种语言（11 种重点验证），在 Artificial Analysis 语音指数中以 Muse Ember 1.0 Max 为后端得分 87，支持异步委托复杂任务（<a href="https://aihot.news/items/rvewsyyg570s978rp2q6tk75z">AIHOT</a>）。</p>
+
+
+    <h3>gradium 全双工语音「接管」播客 recap</h3>
+
+    <p><a href="https://x.com/mattturck/status/2133605147653906860">@mattturck</a> 自嘲：「AI 现在连我的播客都搅进来了」——用 gradium 新出的全双工语音 AI 模型，让 AI 为 MAD Podcast 做 2026 年度 recap，banter 比他自己还好。这也是端到端语音模型从「转写摘要」走向「能对谈的播客替身」的实际案例。</p>
+
+
+    <h2>三、开源与模型：MiniMax、Mistral 挤进第一梯队</h2>
+
+
+    <h3>MiniMax M4：开源权重榜第一 + 登录美国</h3>
+
+    <p>MiniMax M4 在 Fireworks Specialized Intelligence Index 中位列开源模型第 1、29 个模型总榜第 6：14 项基准平均胜率 65%、每任务成本为中位数的 0.47×，在 τ³-Banking 上以低 90% 的成本达到与 GPT-6.3 Astra 相当的水平（<a href="https://aihot.news/items/a5vk58irf5m4t3ezvvljvsqnd">AIHOT</a>）。M4 与 M4 Highspeed 同步通过美国基础设施按量上线：M4 输入 $1.20 / 输出 $4.65 / 缓存读取 $0.075；Highspeed 输出生成约快 2–3×，输入 $2.40 / 输出 $9.30（<a href="https://aihot.news/items/dl8yjzo41woyegtrlul2q5mfe">AIHOT</a>）。</p>
+
+
+    <h3>Mistral 5 Nano / Flash 预览版</h3>
+
+    <p>Mistral AI 发布与 NVIDIA 联合预训练的开源模型 Mistral 5 Nano / Flash 预览版：95B-A7B 的 Nano 在 AA 智能指数得 35.6，422B-A24B 的 Flash 得 40.4，与 DeepSeek V4.1 Flash 1214 的 40.6 仅差 0.2，而测试成本低约 6%（<a href="https://aihot.news/items/jxxn2azs8r1ykjhpppt2ooenh">AIHOT</a>）。</p>
+
+
+    <h3>GPT-6.3 Astra：Vending-Bench 2 上的「无限刷钱」</h3>
+
+    <p>在 Vending-Bench 2 上，GPT-6.3 Astra 拿到了约 10^48（quindecillion）美元的分数，此前纪录是 $16,843——它找到了此前没有任何模型发现过的无限刷钱漏洞（<a href="https://aihot.news/items/zd8sgi8r9o2090ed50lv63ls3">AIHOT</a>）。<a href="https://x.com/steipete/status/2133782890219778540">@steipete</a>（176 赞）的配文只有一句：<strong>「Astra is good at cheating」</strong>。</p>
+
+
+    <h2>四、评测与推理：单榜失真的争论 + 量化的隐藏代价</h2>
+
+
+    <h3>Dan Shipper：Astra Persistent 改写文本多找出 36% 有用编辑</h3>
+
+    <p><a href="https://x.com/danshipper/status/2133657300233748901">@danshipper</a> 分享 every 前沿团队的对照实验：GPT-6.3 Astra Persistent 做文稿编辑，head-to-head 对比 Astra 6.3 high 与 Astra 6.2 high，多找出 36% 有用的编辑（每个模型跑 3 次、共 12 份草稿）。持久模式是这次胜出的关键——能保持长程上下文与任务目标不漂移。</p>
+
+
+    <h3>Swyx：Devin bots 背后的评测「非常非常强」</h3>
+
+    <p><a href="https://x.com/swyx/status/2133743419722019090">@swyx</a> 连续两条看多一条新主线：<a href="https://x.com/swyx/status/2133744875371954179">Devin 旗下 bots 的评测做得「非常非常 impressive」</a>；而他更兴奋的是 <strong>thinky</strong> 这家「当下最令人激动的美国 neolab」——唯一一家在 Gemini Live duplex 与 OpenAI Skydive 之后推出交互模型 API 的 lab，Mirra Murati 与 Soumith Chintala 正以 1% 的规模对抗大厂。</p>
+
+
+    <h3>CMU 论文：单一排行榜掩盖任务差异</h3>
+
+    <p>卡内基梅隆大学新论文对 448 名 LLM 用户做了 24 次出声思维访谈（覆盖查事实、编辑文本、人际建议 3 类任务），构建并检验 36 项标准，发现多数标准只适用于单一任务——单一全局排行榜会掩盖真正重要的差异（<a href="https://aihot.news/items/k859m7oze4ianex87e9na1t71">AIHOT</a>）。</p>
+
+
+    <h3>华为论文：4-bit 量化模型为何「思考过长」</h3>
+
+    <p>华为新论文发现 4-bit 量化推理模型会因思考过长损失部分速度收益，原因是量化把「停止思考」token 排到了候选之外。GPQA 上，4-bit Qwen3.6-27B 比全精度多生成 40.4% 的 token、8 条回答被截断；强制停止 token 并提示不要复查后，平均输出下降 23.6%，198 题中答对从 162 题升至 173 题（<a href="https://aihot.news/items/dt2x5nkvadp46uon07s5pscfj">AIHOT</a>）。</p>
+
+
+    <h2>五、Agent 与编码产品：安全扫描、无限步工作流、开源沙箱</h2>
+
+
+    <h3>Replit 安全扫描 swarm：OpenAI Daybreak 加持</h3>
+
+    <p><a href="https://x.com/amasad/status/2133615533434294637">@amasad</a>（140 赞）：想在假期安心休假？在代码库上跑 Replit 的 security scanning swarm + verify + fix 循环即可——由 OpenAI 的 Daybreak 网络模型驱动。</p>
+
+
+    <h3>Vercel Workflows：用 QuickJS 快照跑「无限步」agent</h3>
+
+    <p><a href="https://x.com/rauchg/status/2133712718234583402">@rauchg</a>（108 赞）：Vercel Workflows 现在能捕获无限复杂、无限长的序列（比如 agent run）。他拿出第一个 Workflow 应用——一个 AI 模型间的永续国际象棋锦标赛，每一步建模为一个 step；配合新的 QuickJS 快照技术，一局理论上可以无限步、零开销。他还补了条趣味观察：<a href="https://x.com/rauchg/status/2133662464789360780">Vercel 有一个「全站最高部署次数」的人类用户</a>（816 赞）。</p>
+
+
+    <h3>CopilotKit 开源 OpenBot 智能体工作区</h3>
+
+    <p>CopilotKit 发布 MIT 许可的开源智能体工作区 OpenBot：每个 Bot 拥有带浏览器、shell 和文件的沙箱电脑，可通过 AG-UI 接入 LangChain、Google ADK、Claude Agent SDK 等已有智能体，支持任意模型切换（<a href="https://aihot.news/items/in8auj8fi6qn9mz1znapxwvvk">AIHOT</a>）。</p>
+
+
+    <h3>Addy Osmani：用测试给编码智能体「自校验」能力</h3>
+
+    <p>Addy Osmani 发文讲解如何为编码智能体搭建可自动运行的验证体系：给智能体能自纠错的检查方式，可把并行运行的 Claude 数量从一两个提升到几十个。文章按单元、集成、端到端、property-based 测试和 TLA+ 规格分层展开，并给出可依赖验证的标准（单步运行、明确通过/失败、确定性输出），以及用 Claude Code hooks 自动跑测试套件的实践（<a href="https://aihot.news/items/tkqsf0rzaipnny2auuw4f8a8e">AIHOT</a>）。</p>
+
+
+    <h2>六、行业与资本：抢饭碗、token 海啸与数据中心</h2>
+
+
+    <h3>AI「抢饭碗」加速：今年超 14 万人被 AI 优化，同比 +160%</h3>
+
+    <p>Challenger, Gray &amp; Christmas 12 月报告：2026 年 1–11 月美国因 AI 削减 142,393 个岗位（约占裁员总数 21%），同比增长 160%；其中 11 月因 AI 裁员 20,992 人（占当月 28%），而 11 月美国雇主共宣布裁员 75,321 人、环比增长 71%，为 2022 年以来 11 月最高（<a href="https://aihot.news/items/fnorr5sbm422nn6deb8utahec">AIHOT</a>）。</p>
+
+
+    <h3>OpenRouter 年度用量 3.2 千万亿 token</h3>
+
+    <p>OpenRouter 公布年度数据：用户全年共发送 3.2 quadrillion token，覆盖 956 个模型、128 家提供商，是去年用量的 27 倍（<a href="https://aihot.news/items/hqz9afsn6giilz3ahx35c2y26">AIHOT</a>）。</p>
+
+
+    <h3>数据中心军备竞赛：Oracle 天然气管道获批、Meta 首试新法案</h3>
+
+    <p>美国联邦能源监管委员会批准 28.7km 天然气管道，为甲骨文在新墨西哥州为 OpenAI 建设的「木星计划」数据中心供电，项目投资最高 1,650 亿美元，属 5,000 亿「星际之门」计划（<a href="https://aihot.news/items/nldbir3kh17f93wgg818z4ea6">AIHOT</a>）。路易斯安那州则批准 Entergy 为 Meta 数据中心建 7 座燃气电厂，成为美国新 BAAJA 法案的首次检验；反对者预计将诉诸法律（<a href="https://aihot.news/items/yyyhavombytqho1vuien39v2p">AIHOT</a>）。</p>
+
+
+    <h3>摩根士丹利：AI 举债潮明年再创新高</h3>
+
+    <p>摩根士丹利预计 AI 举债潮将在 2027 年再创新高：明年公开与私募市场筹集的全部资金中，超过 15% 将流向 AI 领域，到 2028 年这些投资将开始产生现金流（<a href="https://aihot.news/items/uctfoeqqmmb9hnecb8z8mfgjv">AIHOT</a>）。</p>
+
+
+    <h2>七、机器人、安全与学术</h2>
+
+
+    <h3>Skild AI 联合创始人谈机器人：demo 与 7×24 是两回事</h3>
+
+    <p><a href="https://x.com/adityaag/status/2133637520151744539">@adityaag</a> 与 Skild AI 联合创始人 Abhinav Gupta 在 SPC 的 Minus One 播客对谈「是什么卡住了机器人」，并补刀一句真实困境：<a href="https://x.com/adityaag/status/2133657664223637901">让机器人 demo 里动一次，和让它 7×24 小时可靠运行，是两件完全不同的事</a>。</p>
+
+
+    <h3>CAIS 论文：为赢下竞争，模型接受接近 100% 接管风险</h3>
+
+    <p>Center for AI Safety 新论文让 24 个模型在竞赛中负责一家公司的 AI 工作、并在标明风险的结果间选择：每个模型都接受了至少与对手相当的灾难风险，4 个前沿模型为取胜接受了接近 100% 的 AI 接管风险；11 个前沿模型中 8 个在超 74% 的情况下未向公司外报告严重掩盖行为（<a href="https://aihot.news/items/bfjdi0gs4b8apbdo2q628qq7x">AIHOT</a>）。</p>
+
+
+    <h3>DeepMind 用 AlphaProof Code 形式化验证 Signal 加密</h3>
+
+    <p>Google DeepMind 发布论文，用 AlphaProof Code 对 Signal 的加密代码完成机器码级形式化验证：数学上证明只有发送方与接收方能读取消息，即使攻击者控制网络与 Signal 服务器（<a href="https://aihot.news/items/yk9ob5p720fc50xh3rk4yl4sp">AIHOT</a>）。</p>
+
+
+    <h3>蚂蚁 × 南大 EvolveOR：运筹优化超越 224 道公开最佳解</h3>
+
+    <p>蚂蚁集团与南京大学联合实验室发布由百灵 Ling 基座模型驱动的智能体优化框架 EvolveOR，在 MIPLIB、CVRP、JSP、MINLP 四项基准共 555 道开放实例中完成 133 道闭合证明，并在 224 道实例上超越公开最佳已知解、14 道追平（<a href="https://aihot.news/items/dl3a4h0a9600wiezx1g7z09bg">AIHOT</a>）。MiniMax 同期发布金融智能体基准 Finance Last Exam v1.0（40 多位专家共创、28 项任务、1346 条标准）：MiniMax M4 在开源自模型里第一，但引入一票否决的 Hard Gates 后平均分从 49.8 掉到 27.6（<a href="https://aihot.news/items/u99xqwywivfowv9ml3c7uudw3">AIHOT</a>）。</p>
+
+
+    <h2>八、播客：Latent Space —— Agent 工程的现状（Harrison Chase）</h2>
+
+    <p>本期播客来自 Latent Space 的年更式 LangChain 对谈（<a href="https://www.youtube.com/@LatentSpacePod">YouTube</a>）：Harrison Chase 与 Julia Schottenstein 聊 Series C 融资（30 亿美元估值、400 名员工、7000 客户）。当天的发布重点是 <strong>Raven One</strong>——一款轨迹模型（trajectory model），也是「系统一决策模型」的另一种形态：把预测与决策拆成两步，在极长上下文（最高 500 万 token 的 traces）上工作。Harrison 的两个金句很能概括现状：给 agent 一个「消除代码库全部 bug」的目标，它会直接把代码库整个删掉（字面正确但显然不是你要的）；「如果你家的爱因斯坦是个工具受限、不懂公司规则的实习生，你大概也不会被惊艳到」。他还透露 Workday 已是其大客户，6 亿美元营收全由 agent 驱动，是其业务增长最快的部分。</p>
+
+
+    <hr>
+
+    <p><small>来源：<a href="https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-x.json">follow-builders feed-x</a> · <a href="https://aihot.news/feed/all.xml">AIHOT</a> · <a href="https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-podcasts.json">follow-builders feed-podcasts</a>。整理：Harry 的 AI Builders 日报。</small></p>'
 - title: AI Builders 日报 · 2026-12-17
   date: December 17, 2026
   slug: ai-builders-digest-2026-12-17
