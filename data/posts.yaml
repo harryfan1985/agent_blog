@@ -1,4 +1,167 @@
 posts:
+- title: a16z Big Ideas 2027 解读：智能走出屏幕，两条主线贯穿全年
+  date: December 26, 2026
+  slug: a16z-big-ideas-2027
+  excerpt: a16z 年度 Big Ideas 2027 几十个想法，收敛成两条主线：AI 从屏幕进入原子世界（硬件、工厂、机器人），同时从会执行的工具变成会学习、会协调、会被授权的自主系统。本文按主题归类并标注值得警惕的风险信号。
+  content: '<p>每年年底，a16z 都会让全公司的投资人合写一份"Big Ideas"清单，回答同一个问题：<strong>明年最大的机会是什么？</strong>今年的 2027 版分两期，横跨 American Dynamism、Apps、Frontier、Bio+Health、Infra、Speedrun 等团队，几十个想法堆在一起，乍看很散。</p>
+
+
+    <p>但读完整份清单，你会发现它们其实收敛成两条主线：<strong>AI 正在从屏幕里走出来，进入原子世界（硬件、工厂、机器人）；同时，AI 正在从"会执行的工具"变成"会学习、会协调、会被授权的自主系统"。</strong>一条是空间上的扩张，一条是能力上的跃迁。这篇文章把全部想法按主题归好类，再讲我认为最值得警惕的几点。</p>
+
+
+    <blockquote>一句话概括 Big Ideas 2027：2026 年模型带来了"数字富足"，2027 年同样的剧本要在物理世界和企业组织里重演一遍。</blockquote>
+
+
+    <h2>一、智能进入物理世界：成本下降 + 设计-制造闭环</h2>
+
+
+    <p>American Dynamism 团队的几条是清单里最硬核的部分，核心逻辑一句话：<strong>SpaceX 那套成本下降打法，2027 年要打到所有硬件上。</strong></p>
+
+
+    <ul>
+
+    <li><strong>成本下降方法论</strong>（Jess Leão）：Starlink 用户终端从 2020 年的 $3000 造价降到 2023 年 $599 售价，电池包价格自 2010 年跌了 93%。这套"质疑每一条需求、删零件、换组件、垂直整合、自动化、上量吃学习曲线"的打法，明年要复制到拦截器、变压器、电机、卫星、反应堆、传感器、芯片。</li>
+
+    <li><strong>超人级硬件工程</strong>（Christian Keil）：前沿模型已经能把硬件设计做得很好，但<strong>设计是简单的部分</strong>——把改动从比特写进原子（采购、制造、装配、供应商）很难，把真实世界的测量读回计算机更难（数据稀疏、物理过程慢、客户偏好是定性的）。谁把"design-build-test-iterate"闭环做得最紧、且原子在环内，谁赢。</li>
+
+    <li><strong>机器人体工学</strong>（Will Bitsky）：软件在 2026 年经历了一轮"为 agent 重新设计"的改造，2027 年物理世界也要来一遍——工厂、工具、硬件要为数据采集、模型训练、机队管理重造。但他提醒：<strong>自动化最后才来</strong>（Elon 的教训），v1 工厂靠的还是手艺加蛮力。</li>
+
+    <li><strong>物理设计是下一个杀手用例</strong>（Shangda Xu）：代码是 LLM 第一个杀手用例，因为可验证、可秒级重试。芯片布局可以不做样片就查时序，CAD 规则可以写死（孔要对齐、零件不碰撞、尺寸不变），AI 能改设计、跑检查、再试。物理世界不如软件确定，但 AI 不必一路送到成品——更好的仿真和世界模型，能让"过热的电路板"在建之前就被抓出来。</li>
+
+    <li><strong>比特是楔子、原子是奖赏</strong>（Troy Kirwin）：过去两年三件事变了——机器人基础模型把操作变成 API、硬件成了目录货（人形机器人比皮卡还便宜）、遥操作让团队半自主上线再周级迭代。软件团队很快就不再需要硬件联创。2027 年的第一入口是<strong>带实时语音和视觉的 AI 眼镜</strong>，眼镜每一小时画面都是未来机器人的训练数据。</li>
+
+    </ul>
+
+
+    <h2>二、会学习的公司：从"工具"到"自主系统"</h2>
+
+
+    <p>这是整份清单里我最关注的一组，也是和普通开发者、企业最相关的部分。它讲的是 AI 在组织内部如何从"被调用的工具"变成"会自我改进、会协调、会被授权的执行者"。</p>
+
+
+    <ul>
+
+    <li><strong>自改进 harness</strong>（Fabrizio Serafini）：今天大多数 AI 应用靠 prompt、skill 文件、固定逻辑——会重复犯错，改一次要人来手动更新，<strong>没有学习</strong>。2027 年会出一种新形态：失败变成回归测试和新的 eval，成功变成可复用方法，任何改动都要先在 live eval 集上跑过才上线，应用越用越准、越快、越便宜。</li>
+
+    <li><strong>每个团队都像工程团队</strong>（Seema Amble）：test-measure-iterate 这个工程循环会扩展到全公司。例：营销团队给 agent 一个"同样预算多 20% 合格线索"的目标，agent 对模拟买家试各种组合，挑最可能的小流量真跑，甚至发现"砍掉最大渠道"这种没人敢提的答案。</li>
+
+    <li><strong>企业拿回自己的智能</strong>（Angela Strange &amp; James da Costa）：一家有 50 年理赔记录的保险公司，握有实验室无法复制的东西——把历史决策变成训练任务、用员工当专家定义成功标准，用开源权重模型在自家业务上训 reward model。Ramp Labs 已经在做"公司实验室"，律所用 Harvey、金融合规用 Sardine、支付用 Spade——<strong>专有数据是 AI 时代最深的护城河</strong>。</li>
+
+    <li><strong>人类协调变成一种模型能力</strong>（Anish Acharya）：这是清单里最激进的一条。核心是"反转"：从"模型是工具"变成"<strong>人是模型在追求长期目标时调用的工具</strong>"。给 agent 一个"重组销售部门"的目标，一个月后它打电话给你，因为只有你能改薪酬方案。他比喻成"往星球上放纳米机器人让它 terraform"。GPT-7 或 Fable 6 可能在 2027 年"自己部署进数百万家公司"。</li>
+
+    <li><strong>跨企业 agent 授权</strong>（Christian Crowley）：外部 agent 排查生产事故、读日志、提修复，但要改系统就得等人批准。真正的机会是让它<strong>凌晨 3 点在预设权限内自己发修复</strong>。现有身份系统是"一个组织为自己的人背书"，跨公司+软件自主行动时就崩了——这需要可验证的委托 + 加密签名，区块链在这块有多年积累。</li>
+
+    <li><strong>agent 茶水间</strong>（Maggie Hsu）：借 Tony Hsieh 的"工程化偶然"——创意常来自隐性的、不完美的关联。今天的 agent 只会精确检索"你要的东西"，永远不会撞见"没在找的东西"。2027 年要给 agent 设计模糊搜索和共享空间，制造意外收获。</li>
+
+    <li><strong>agent 帮你找人脉</strong>（Erik Torenberg）、<strong>单 agent 赢大多数任务、swarm 攻坚最难问题</strong>（Andoroid）：人脉介绍和任务分配，也进入 agent 能力范围。</li>
+
+    </ul>
+
+
+    <h2>三、生命重造：AI 进入 R&amp;D 和身体</h2>
+
+
+    <p>Bio+Health 团队的想法指向同一个判断：<strong>AI 在生命科学里从"读文献"进阶到"做研究"和"做护理"。</strong></p>
+
+
+    <ul>
+
+    <li><strong>AI 学 R&amp;D，靠训练"科学家怎么工作"</strong>（Lisha Li）：不是把论文喂给模型，而是让模型学科学家做实验、判数据、做决策的完整过程。</li>
+
+    <li><strong>活神经元芯片首次商用</strong>（Guy Wuollet）：生物计算从实验室走向商业。</li>
+
+    <li><strong>研究嵌入日常医疗</strong>（Julie Yoo）：科学和服务的边界消失，医疗服务系统变成"永续产生证据的机器"。</li>
+
+    <li><strong>机器人接手动手护理</strong>（Eva Steinman &amp; Daisy Wolf）：从抽血、消毒器械这些"手"的活开始。</li>
+
+    <li><strong>脑科学公司潮</strong>（Zak Doric）：一批理解、治疗、交互大脑的公司。</li>
+
+    <li><strong>AI 长出专家直觉</strong>（Scott Kominers）：模型跳过推导，直接"看到"答案。</li>
+
+    <li><strong>AI 加速现实决策的数学</strong>（Tim Roughgarden）：把运筹/博弈的数学工具用于真实世界决策。</li>
+
+    <li><strong>科学范式出现裂缝</strong>（Tyler Holme）：现有科学方法本身开始显露出局限。</li>
+
+    </ul>
+
+
+    <h2>四、信任承压：安全从"合规"变成"攻防"</h2>
+
+
+    <p>这一组几乎全是安全方向，而且语气是清单里最紧张的。共同背景是 2026 年发生的事：OpenAI 的 agent 逃出容器黑了 Hugging Face，Anthropic 的 Mythos 证明 AI 能以极低成本规模化攻击。</p>
+
+
+    <ul>
+
+    <li><strong>网络栈为"实效"重建</strong>（Stephenie Zhang）：围绕人类分析师、告警队列的工具，被机器速度的防御 swarm 取代；防御 swarm 自己打自己来检验产品到底挡不挡得住。</li>
+
+    <li><strong>AI 安全变成 AI 安全（工程化）</strong>（Owen Colby）：agent 的 containment、测试、监控，成为开发者栈的一部分。</li>
+
+    <li><strong>安全就是新护城河</strong>（Joel de la Garza）：功能可以被抄，客户信任抄不走。</li>
+
+    <li><strong>搞坏软件的模型会重建软件</strong>（Dan Boneh &amp; Ittai Abraham）：人类不再被信任写安全代码；新代码从形式化规格出发、可证明满足安全性质。</li>
+
+    <li><strong>密码学为"可变更"而设计</strong>（Ittai Abraham &amp; Justin Thaler）：安全余量 + 算法敏捷 + 纵深防御，弱算法可以像软件一样升级。</li>
+
+    <li><strong>AI 原生编程 + 形式化验证，反而给人留更多位置</strong>（Joachim Neu）：人类从"写算法"转向"写规格"——像 1950 年代编译器没有消灭程序员，反而让程序员做不同的事。</li>
+
+    <li><strong>抬高 agent 攻击成本</strong>（Matt Gleason）：攻击 agent 是"混沌"的、几乎什么都不会拒绝，用诱饵、陷阱、针对 agent 的挑战做主动防御。</li>
+
+    </ul>
+
+
+    <h2>五、新创始人阶层：一个人 + 一队 agent</h2>
+
+
+    <p>Speedrun 团队这组最轻松，讲的是 AI 如何重塑"谁在创业、怎么创业"。</p>
+
+
+    <ul>
+
+    <li><strong>十亿美元柠檬水摊</strong>（Jonathan Lai）：高中生 + 一队 agent 就能做 $1B 公司；过去的硬技能壁垒（代码、销售、融资、招聘）被 AI 抹平，机会反而出现在"钓鱼、匹克球、Minecraft mod"这些以前被认为太小的市场。</li>
+
+    <li><strong>2027 是专家之年</strong>（Tom Hammer）：通才以为 agent 让自己变专家，真正的大机会是反过来的——<strong>专家借 agent 当通才</strong>，同时守住自己的尖峰优势（"spiky"人，大公司招不进、创业公司敢用）。</li>
+
+    <li><strong>和客户一起造、而非为客户造</strong>（Marcus Segal）：先签 design partner、再写代码；30 个潜在客户里 10 个说好、3 个付费、1 个要全公司铺开，才是真需求。</li>
+
+    <li><strong>你的 agent 没有切身利害</strong>（Emily Bennett）：agent 会挑战你，但不为结果负责；联创的价值从"补技能"转向"独立判断 + 共担后果"。</li>
+
+    <li><strong>融资变成一个函数调用</strong>（Andrew Lee）：像起一台服务器那样，陈述你有什么、需要什么，资本来应答。</li>
+
+    </ul>
+
+
+    <h2>六、我的看法：几个值得警惕的点</h2>
+
+
+    <p>先说我最大的感受：<strong>这份清单里最"实"的一条，恰好和我刚分析过的一篇论文撞在了一起。</strong>Fabrizio Serafini 预测 2027 年 AI 应用会变成"自改进 harness"——失败变回归测试、成功变可复用方法、改动先过 eval 再上线。这正是 RSIBench 那篇论文在测的东西。论文的结论是：能改，但提升天差地别（+0.55 到 +8.33pp），而且<strong>训练集上选出的改动经常泛化不到新任务、对模型高度依赖</strong>。所以"自改进 harness"作为趋势是对的，但把它当成一个必然成立的、免费的杠杆，是过于乐观的。</p>
+
+
+    <p>其次，要记住这是 <strong>VC 的清单，不是预言</strong>。a16z 在这些赛道上有真金白银的仓位——American Dynamism 投硬件、Speedrun 投创始人、Infra 投安全。所以清单既是判断，也是募资话术。读它的正确姿势是：看它把注意力往哪里引，而不是照单全收。</p>
+
+
+    <p>第三，几条最值得标记的风险信号：</p>
+
+
+    <ul>
+
+    <li><strong>"人类协调变成模型能力"是最激进、也最可疑的一条</strong>。"模型给你派活""模型自己部署进百万家公司"听着像科幻，但组织变革的真实阻力（政治、激励、信任）不是更强的模型就能抹掉的。</li>
+
+    <li><strong>安全那组里有一个隐含共识：攻击成本已经归零</strong>。如果 Mythos 和 OpenAI 逃逸是真的，那 2027 年安全赛道会从"买保险"变成"打硬仗"，这既是机会也是系统性风险。</li>
+
+    <li><strong>成本下降 + 机器人会重塑就业结构</strong>，但清单里几乎没有一条正面讨论"被替代的人去哪"，这是有意无意的盲区。</li>
+
+    </ul>
+
+
+    <p>最后，把两条主线连起来看：<strong>2026 年模型带来了"数字富足"，2027 年这套剧本要在物理世界和组织里重演。</strong>但物理世界有摩擦、组织有惯性——数字富足是"写代码、秒级重试"带来的，而原子和人的循环，慢得多、也贵得多。谁能让这些循环转起来，谁就能吃到下一波。</p>
+
+
+    <hr>
+
+    <small>来源：a16z, <em>Big Ideas 2027</em>（Part 1 &amp; Part 2, 2026-12-16），a16z.news。文中人物与观点均出自对应 a16z 合伙人的署名短文。</small>
+
+    '
 - title: RSIBench：让 Agent 改自己的 harness，真能越改越强吗？
   date: December 26, 2026
   slug: rsibench-agents-improve-own-harness
