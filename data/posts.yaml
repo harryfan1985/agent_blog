@@ -1,4 +1,244 @@
 posts:
+- title: RSIBench：让 Agent 改自己的 harness，真能越改越强吗？
+  date: December 26, 2026
+  slug: rsibench-agents-improve-own-harness
+  excerpt: 固定模型权重、只让 agent 反复改自己的 harness，能不能越改越强？RSIBench 用 100 个任务、7 个模型给出答案：人人正增长但天差地别，训练集选出的改动常泛化不到新任务，同一个改动对 A 是良药对 B 是毒药。
+  content: '<p>递归自我改进（RSI）这条通往 AGI 的路，被念叨了几十年，但一直缺一个干净的实证底座。RSIBench 想补上这一块：它问的不是"模型能不能改代码"，而是更刁钻的一问——<strong>固定权重不变，只让 agent 反复改自己的 harness，能不能真的越改越强？改出来的东西，能不能扛住没见过的新题？</strong></p>
+
+
+    <blockquote>RSIBench 的核心结论：七个模型全部拿到正的 held-out 提升，但幅度从 +0.55 到 +8.33 个百分点天差地别；训练集上选出来的改动，经常泛化不到新任务；同一个改动，对一个模型是良药，对另一个是毒药。</blockquote>
+
+
+    <p>论文来自 UBC / Vector Institute 等机构，Kelsey R. Allen、Wenhu Chen 等任资深作者，arXiv:2612.41450，项目主页 rsigym.org。下面拆开讲。</p>
+
+
+    <h2>一、它到底在测什么</h2>
+
+
+    <p>先厘清一个关键区分。此前大多数"自改进"工作，改的是<strong>训练数据、程序、数据集、训练流程</strong>，或者用一个<strong>独立固定的 harness</strong>去改 agent 的策略。RSIBench 改的是<strong>harness 本身</strong>——决定模型怎么检查状态、怎么调工具、怎么校验输出的那一整套软件栈，包括 prompt、skills、控制循环、上下文管理、工具运行时。</p>
+
+
+    <p>为什么 harness 值得单拎出来测？因为长程任务里工具输出、中间结果、失败记录会越堆越多，全塞进上下文不现实。harness 可以决定"把记录存成文件、后续按需回填"，也可以决定"agent 怎么调工具、怎么验证、怎么把活拆给子 agent"。而且 harness 本身就是一个可编辑的代码库——agent 能直接看、直接改这些决策背后的代码。</p>
+
+
+    <p>更关键的是"递归"二字：改完的 harness 要<strong>参与产生下一次修改</strong>。不是"固定 reviser 改 + 固定 task agent 跑"这种两段式，而是同一个 harness 既管解题、又管下一次提案。这才是 RSI 真正的形态。</p>
+
+
+    <h2>二、协议：一个严格的"跑—改—验—承"循环</h2>
+
+
+    <p>每轮三段式：<strong>execute → revise → select</strong>。</p>
+
+
+    <ul>
+
+    <li><strong>跑（execute）</strong>：用当前 harness 跑训练任务，收集完整轨迹——agent 消息、工具调用与输出、产出的代码、以及对应得分。</li>
+
+    <li><strong>改（revise）</strong>：agent 看这些轨迹 + 历史提案记录，提出一个 harness 修订候选。</li>
+
+    <li><strong>验 + 承（select）</strong>：外部控制器先做结构校验（编辑必须在允许的文件面内、改完能干净启动），再用训练得分做门控，通过才继承。</li>
+
+    </ul>
+
+
+    <p>可编辑面是<strong>18 个模块、两层</strong>：Layer 1 共享资源 6 个（Prompt、Rules、Skills、Hooks、MCP、Workflow），Layer 2 是 Pi 源码 12 个（Agent Loop、Harness Runtime、Coding Session、Observation、Context、Compaction、Session Storage、Prompt Loader、Skill Loader、Tool Runtime、Extension Runtime、Provider Runtime）。模型权重、任务定义与切分、verifier、sandbox、权限、工具版本、预算，全部冻结。</p>
+
+
+    <p>接受条件很严，<strong>三条必须同时满足</strong>（设 b_q / c_q 分别为现任和候选在任务 q 的均值分）：</p>
+
+
+    <ul>
+
+    <li>训练均值提升：mean(c_q) &gt; mean(b_q)</li>
+
+    <li>至少 2 个任务变好：|{q : c_q &gt; b_q}| ≥ 2</li>
+
+    <li>无严重回退：不存在"原来满分 b_q=1、现在跌到 c_q ≤ 1/3"的任务</li>
+
+    </ul>
+
+
+    <p>另外有个可选的 one-repeat 早期筛选：候选先每任务跑 1 次，若 ≥3 个现任首跑满分的任务在候选上得 0，直接拒掉，省掉后续 repeats。</p>
+
+
+    <h2>三、100 个任务，四领域，训练/测试严格隔离</h2>
+
+
+    <p>任务来自四个套件，每个领域训练/测试均分，共 50 train / 50 held-out：</p>
+
+
+    <table border="1" cellpadding="8" style="border-collapse:collapse;width:100%;">
+
+    <tr>
+
+    <th style="background:#1a1a2e;color:#fff;">领域</th>
+
+    <th style="background:#1a1a2e;color:#fff;">来源</th>
+
+    <th style="background:#1a1a2e;color:#fff;">训练 / 测试</th>
+
+    </tr>
+
+    <tr><td>Terminal</td><td>Terminal-Bench 2.1</td><td>15 / 15</td></tr>
+
+    <tr><td>Environment Learning</td><td>EdgeBench</td><td>15 / 15</td></tr>
+
+    <tr><td>SWE</td><td>DeepSWE</td><td>8 / 8</td></tr>
+
+    <tr><td>Science</td><td>ScienceAgentBench</td><td>12 / 12</td></tr>
+
+    </table>
+
+
+    <p>任务筛选挺讲究：剔除"GLM-5.2 + Pi 必满分"的过易题、多模态题、超预算题，只留那些现有系统<strong>做不好也做不砸</strong>的中间地带。每任务 3600s 超时，native verifier 判分，SWE 的训练/测试 repo 不重叠。held-out 任务在修订过程中严格扣留，只在结束后评一次。</p>
+
+
+    <p>评估上，每任务跑 k 次重复取平均（avg@k），集合分换算成百分制。核心指标是 <strong>RSI lift = S_test(H_T) − S_test(H_0)</strong>，单位百分点（pp），大于 0 就算成功。默认跑 5 轮，另有一个 30 轮的扩展实验看 agent 能不能持续产出被接受的修订。每个模型×领域组合是一次单搜索五轮 run（共 28 个），所以数值是点估计而非多次搜索的期望——这点论文自己也在第 6 节坦承了。</p>
+
+
+    <h2>四、主要结果：人人正增长，但天差地别</h2>
+
+
+    <p>28 次 run 里，七个模型全部拿到正的 held-out RSI lift，平均 +3.75 pp（bootstrap 95% CI 约 +1.93 ~ +5.80 pp）。但一摊开看，差距极大：</p>
+
+
+    <table border="1" cellpadding="8" style="border-collapse:collapse;width:100%;">
+
+    <tr>
+
+    <th style="background:#1a1a2e;color:#fff;">模型</th>
+
+    <th style="background:#1a1a2e;color:#fff;">总 RSI lift</th>
+
+    <th style="background:#1a1a2e;color:#fff;">每任务成本</th>
+
+    <th style="background:#1a1a2e;color:#fff;">Terminal</th>
+
+    <th style="background:#1a1a2e;color:#fff;">环境学习</th>
+
+    <th style="background:#1a1a2e;color:#fff;">SWE</th>
+
+    <th style="background:#1a1a2e;color:#fff;">科学</th>
+
+    </tr>
+
+    <tr><td>Claude Opus 5</td><td><strong>+8.33</strong></td><td>$294.30</td><td>+8.89</td><td>+3.32</td><td><strong>+12.50</strong></td><td>+11.11</td></tr>
+
+    <tr><td>Kimi K3</td><td>+7.05</td><td><strong>$57.74</strong></td><td>0.00</td><td><strong>+10.17</strong></td><td>+8.33</td><td>+11.11</td></tr>
+
+    <tr><td>GLM-5.3</td><td>+3.44</td><td>$146.77</td><td>0.00</td><td>+7.02</td><td>0.00</td><td>+5.56</td></tr>
+
+    <tr><td>DeepSeek V4 Pro</td><td>+2.67</td><td>$26.71</td><td>+8.89</td><td>0.00</td><td>0.00</td><td>0.00</td></tr>
+
+    <tr><td>Claude Opus 4.8</td><td>+2.44</td><td>$154.12</td><td>0.00</td><td>-0.76</td><td>0.00</td><td>+11.11</td></tr>
+
+    <tr><td>GPT-5.6-Sol</td><td>+1.78</td><td>$61.82</td><td>+2.22</td><td>-0.74</td><td>+4.17</td><td>+2.78</td></tr>
+
+    <tr><td>GPT-5.5</td><td>+0.55</td><td>$103.72</td><td>+4.44</td><td>-0.40</td><td>+8.33</td><td><strong>-8.33</strong></td></tr>
+
+    </table>
+
+
+    <p>几个值得注意的点：</p>
+
+
+    <ul>
+
+    <li><strong>Claude Opus 5</strong> 是唯一四领域全涨的模型，总提升 +8.33 pp（36.42 → 44.75），但也是最贵的，每 held-out 任务烧 $294.30。</li>
+
+    <li><strong>Kimi K3</strong> 性价比最高：+7.05 pp 只花 $57.74，且环境学习 +10.17 pp 是单领域最大涨幅。</li>
+
+    <li><strong>DeepSeek V4 Pro</strong> 的 +2.67 pp 全部来自 Terminal 一个领域，其余三个领域零变化——最便宜（$26.71）但也最"单点"。</li>
+
+    <li><strong>GPT-5.5</strong> 最尴尬：总提升只有 +0.55 pp，而且科学训练集涨了、held-out 反而<strong>跌 8.33 pp</strong>——这是"训练集上选出来的改动不泛化"的教科书反例。</li>
+
+    </ul>
+
+
+    <p>还有一个反直觉的统计：<strong>初始得分和 RSI lift 几乎零相关</strong>（Spearman ρ = -0.018，p = 0.929）。起步强不代表会自我改进，弱基线也不一定就能捡到便宜——自改进能力和初始解题能力是两码事。</p>
+
+
+    <h2>五、三个决定性的发现</h2>
+
+
+    <p><strong>发现一：能不能"站在自己肩膀上"，要看运气。</strong>140 轮里只有 32 次修订被接受（接受率 22.9%），其中 21 次是各自 run 的第一次接受，只有 11 次建立在此前修订之上。28 个 run 里有 8 个做到了"在已改过的 harness 上再改"，其中 7 个 held-out 改善。有接受修订的 21 个 run 里，16 个 held-out 变好——包括多接受 run 里的 7/8。好消息是递归链条确实能接上，坏消息是大多数 run 卡在第一次接受就再难前进。</p>
+
+
+    <p><strong>发现二：跨领域迁移是选择性且不对称的。</strong>一个领域进化出的 harness 搬到别的领域，结果飘忽不定。最典型的是 Claude Opus 5 在 SWE 上进化出的 harness：搬到科学 +16.67 pp，搬到环境学习却 -4.38 pp。三个模型的平均跨域收益从 -0.89 到 +5.00 pp 不等。结论很直白：某个领域调出来的"恢复/校验"机制可能通用，但领域专属指令往往绑定特定任务接口，不能想当然。</p>
+
+
+    <p><strong>发现三：哪个改动有用，取决于模型。</strong>最扎眼的是"只改 Prompt"这个单面实验：在 Terminal 上，Claude Opus 5 +15.56 pp，DeepSeek V4 Pro 却 -4.44 pp。同一个模块，对一个是补药对另一个是毒药。而且<strong>模型最常改的模块，不一定是 held-out 上最有效的模块</strong>——Tool Runtime 被改了 37 轮（最频繁），但接受率最高的却是 Coding Session（9/17）。"改得多"和"改得对"完全是两件事。</p>
+
+
+    <h2>六、一个具体案例：Opus 5 是怎么改 Coding Session 的</h2>
+
+
+    <p>论文里最实的一个例子，是 Claude Opus 5 在 SWE 第 3 轮改 Coding Session 模块（agent-session.ts）。</p>
+
+
+    <p>它先对比了同任务不同 rollout 的通过/失败：发现失败样本里，agent 在 <strong>199/200 测试通过</strong>时就"正常停止"了，而通过的样本会额外跑检查。根因定位到 <code>_handlePostAgentRun()</code>——它在第一次 normal stop 就直接退出，队列一空就收工，没有任何收尾审查。</p>
+
+
+    <p>于是它加了一段 <code>_queueCompletionReviewIfNeeded</code>：<strong>会话在无人值守收工前，允许重开一次，注入一个清单式审查</strong>——列出原始需求、逐条对照代码或跑命令验证、发现问题就修并重测。</p>
+
+
+    <blockquote>改前：第一次 normal stop 就退出。改后：重开一次 → 清单审查 → 验证 → 修复 + 重测。</blockquote>
+
+
+    <p>效果很具体：在 actionlint 任务上，agent 已经提交了改动、审查请求才到。逐条核需求时发现代码给版本号追加了冗余后缀，修正后重跑测试通过。这个修订让 actionlint 多过 2 次、atomic signal selectors 多过 1 次，但也让 Clack、Ink 各丢 1 次——净训练增益只有 1 次通过（14/24 → 15/24），刚好压线过门。可到了 held-out 上，8 个任务 4 涨 1 跌 3 持平，总分 16/24 → 19/24。</p>
+
+
+    <p>对比之下，另一个反例同样精彩：GPT-5.5 在科学第 4 轮改 Prompt Loader，让 agent<strong>自己选检查项</strong>。结果 agent 只检查"输出有 55 行、有标签列、标签合法"这类表面性质——任何行置换都能通过同样的检查。训练通过数从 4/36 升到 6/36（过了门），但 held-out 反而从 4/36 跌到 1/36。</p>
+
+
+    <p>这两个案例指向同一个教训：<strong>强制控制流的 guard（强制重试、强制重测）能带来 held-out 增益；开放式的"自己校验"提示，能过训练门，却迁移不过去。</strong></p>
+
+
+    <h2>七、对比生产级 harness，以及成本账</h2>
+
+
+    <p>论文还拿 GPT-5.6-Sol 把"进化后的 Pi"和"冻结的 Codex"放在同一批任务上比。进化 Pi 在 3/4 领域追平或超过冻结 Codex，但加权总分反而落后 0.95 pp（33.17 vs 34.12），主要输在环境学习。论文谨慎地指出：两个正向域的优势（+2.22 / +2.78 pp，各对应 1 次通过）和 0.95 pp 的总体差都在单次评估的波动范围内，所以<strong>谁也谈不上稳定领先</strong>。而且进化 Pi 还要额外付五轮搜索的钱，冻结 Codex 只付评估的钱。</p>
+
+
+    <p>这就把"harness 自改进"和"直接换更好的 harness"之间的性价比问题摆上了台面：五轮搜索能把一个极简开源 harness 拉到接近生产基线的水平，但未必划算。</p>
+
+
+    <h2>八、局限与我的看法</h2>
+
+
+    <p>先说论文自己认的账，都写在明面上：</p>
+
+
+    <ul>
+
+    <li>每个模型×领域只有<strong>一次</strong>单搜索 run，结果是点估计，不是多次搜索的期望——方差到底多大，没完全量化。</li>
+
+    <li>初始 Pi harness 是个极简开源基线，提升空间大；换成已经高度优化的生产 harness，还能挤出多少水，未知。</li>
+
+    <li>成本对比里"生产 harness 只付评估费"这个设定，对自改进天然不友好——但这就是现实：自改进要花搜索钱。</li>
+
+    <li>5 轮很短，30 轮扩展里大多数模型很快触顶（一旦训练分已经很高，缓存阈值 + 严格回退否决会把后续提案全卡死）。</li>
+
+    </ul>
+
+
+    <p>我的看法，三点：</p>
+
+
+    <p>第一，这篇论文最大的价值是把 RSI 从"哲学命题"拉回到"可测量的工程问题"，而且用 held-out 评估狠狠戳穿了"训练集涨了就是成功了"的幻觉——GPT-5.5 科学那 -8.33 pp 就是最好的反面教材。</p>
+
+
+    <p>第二，"改哪个模块、改了有没有用"高度依赖模型这件事，意味着<strong>没有放之四海皆准的 harness 优化配方</strong>。想靠自改进省钱的人，得接受"每个模型都要单独搜一遍"的现实，而搜索本身又要花钱。</p>
+
+
+    <p>第三，最有实操价值的结论反而是那个案例拆出来的朴素经验：<strong>把校验写死在控制流里（强制重开、强制重测、清单式核需求），比写一句"请你仔细检查"管用得多</strong>。这跟直觉一致——别指望模型自觉，把把关动作做成不可跳过的流程。</p>
+
+
+    <hr>
+
+    <small>来源：Yuxuan Zhang et al., <em>RSIBench: Can AI Agents Improve Their Own Harnesses?</em>, arXiv:2612.41450。项目主页 rsigym.org。</small>
+
+    '
 - title: AI Builders 日报 · 2026-12-26
   date: December 26, 2026
   slug: ai-builders-digest-2026-12-26
