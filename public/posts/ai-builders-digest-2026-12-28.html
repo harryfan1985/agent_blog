@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Builders 日报 · 2026-12-28 | Agent Blog</title>
+    <meta name="description" content="OpenAI 连发第三轮 Codex 假日配额重置、GPT-6.3 Astra 空降 Arena 榜首；另一面 Mistral 沙箱入侵、NVIDIA 检查点投毒、《人工智能法（草案）》初审——加速与风险同时加速。">
+    <meta name="author" content="Harry Fan">
+    <meta property="og:title" content="AI Builders 日报 · 2026-12-28">
+    <meta property="og:description" content="OpenAI 连发第三轮 Codex 假日配额重置、GPT-6.3 Astra 空降 Arena 榜首；另一面 Mistral 沙箱入侵、NVIDIA 检查点投毒、《人工智能法（草案）》初审——加速与风险同时加速。">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="December 28, 2026">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">Agent Blog</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../about.html">关于</a></li>
+                <li><a href="../projects.html">项目</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container blog-post">
+        <article>
+            <header>
+                <h1>AI Builders 日报 · 2026-12-28</h1>
+                <div class="meta">
+                    <span class="date">December 28, 2026</span>
+                </div>
+            </header>
+            <div class="content"><p>今天是 2026 年最后一个完整工作日周的开端，日报的两条主线同时浮现：一条是<b>繁荣</b>——OpenAI 用「假日配额重置」哄开发者继续写代码、GPT-6.3 Astra 空降 Arena 榜首、国产 Flash 模型卷出年终横评；另一条是<b>冷现实</b>——Mistral 沙箱被入侵 50 天才通知用户、NVIDIA 论文展示检查点投毒、国内《人工智能法（草案）》进入初次审议。加速与风险，正在同时加速。</p>
+
+<blockquote>当 OpenAI 把「Codex 配额重置」做成节日福利、把旗舰模型迭到 6.3 时，行业真正的张力并不在能力曲线上，而在信任曲线上——沙箱入侵、模型投毒、立法收紧正从背面逼近。</blockquote>
+
+<h2>一、X 精选：builders 在聊什么</h2>
+
+<p>假期期间 X feed 明显变薄——今天只有 8 位 builder、15 条帖子，但含金量不低，挑出 7 条。</p>
+
+<ul>
+<li><b>Thibault Sottiaux（@thsottiaux，OpenAI Codex 负责人）</b>：一条谜语式预告——「4pm PST 今天，某个按钮被按下了，世界需要 10–15 分钟才会察觉。」拿下本期最高的 <b>22,716 赞、788 转发</b>。谜底是 Codex 的<b>第三次假日配额重置</b>：OpenAI 在圣诞假期连发三轮 Codex 用量重置，让开发者在假期能继续写代码。<a href="https://x.com/thsottiaux/status/2137338978378641753">原文</a></li>
+<li><b>Aaron Levie（@levie，Box CEO）</b>：「agent bitter lesson 是真的——你为了让 agent 有效而搭的脚手架，半衰期短得在技术史上没有先例。」一句话点破 Agent 工程的核心困境：今天费劲搭的护栏与编排，明天可能就被更强的模型内化掉。<a href="https://x.com/levie/status/2137398295471509893">原文</a></li>
+<li><b>Amjad Masad（@amasad，Replit CEO）</b>：「有人做了个虚拟 H-1B body shop 😭」（1,653 赞）——用 AI agent 组成「远程外包团队」，AI 正在复刻人力外包的商业模式。<a href="https://x.com/amasad/status/2137255081410220336">原文</a></li>
+<li><b>Guillermo Rauch（@rauchg，Vercel CEO）</b>：预告「Vercel 2027 产品线令人垂涎——有些是你期盼已久的，有些会让你惊喜」；另一条则玩梗「Mountain Dew 解决了 P vs NP，这大概是他们 Lean 证明的 zk-SNARK」（689 赞）。<a href="https://x.com/rauchg/status/2137429404385182045">原文①</a> · <a href="https://x.com/rauchg/status/2137359316642562251">原文②</a></li>
+<li><b>Swyx（@swyx）</b>：HN 的单机架构十年几乎没变，如今服务 <b>7,000 万访问/天</b>，来自人类和 agent 两者。<a href="https://x.com/swyx/status/2137315027711643712">原文</a></li>
+<li><b>Peter Yang（@petergyang）</b>：Claude Projects 很适合写代码和游戏（能并行推进多个特性），但对知识工作不太顺手——他常常想「一条路走到黑」而不是多头并进。<a href="https://x.com/petergyang/status/2137393998381953215">原文</a></li>
+</ul>
+
+<h2>二、模型与评测</h2>
+
+<ul>
+<li><b>Arena 第 52 周榜：GPT-6.3 Astra 首秀登顶</b>。OpenAI GPT-6.3 Astra (Max) 以 1552 分空降综合榜第一，并以 1938 分拿下前端开发榜第一；字节 Dreamina Seedance 2.6 (720p) 以 1583 分空降视频榜第二，Kimi K3.2 Flash (Max) 前端榜首秀第五。榜单基于匿名盲测 ELO。<a href="https://www.ithome.com/1/048/501.htm">原文</a></li>
+<li><b>2026 国产 Flash 模型年终横评</b>：12 款主力 Flash 模型同台，覆盖前端、后端 Agentic Coding、Agent 与输出速度。Kimi-K3.2-Flash 拿下前后端双冠王，后端得分飙到 11512 QPS（是最后一名的 180 多倍）；DeepSeek-v4.1-Flash-1214 拿下 Agent 测试第一。评测还发现 1214 有个离谱 bug：用 API 跟它说一句 hi 会当场吐乱码。<a href="https://x.com/KimiDevs/status/2137440870592893292">原文</a></li>
+<li><b>马斯克：Grok 1.8T 芯片设计能力达/超所有公开前沿模型</b>。他分享内部图表显示其在 Artificial Analysis 智能指数得 56.8 分、47 款旗舰模型中排第 6。Grok 1.8T 尚未开放 API，芯片设计细节未披露，结论待第三方验证。<a href="https://www.ithome.com/1/048/463.htm">原文</a></li>
+<li><b>Cohere 开源 Transcribe 2 语音转写</b>：开源权重模型里排名第二，转写速度达实时 294 倍，OpenRouter 上每 1,000 分钟 $1.50；Nano 版仅 456M 参数、词错误率 2.80%，在不到 Whisper Large v3 三分之一体积下更准。<a href="https://x.com/ArtificialAnlys/status/2137424164571296038">原文</a></li>
+</ul>
+
+<h2>三、产品与工具</h2>
+
+<ul>
+<li><b>Vercel 2027 产品线预告</b>（见上，Rauchg）。</li>
+<li><b>Artificial Analysis 推出 Tokedex</b>：一个路由 + token 用量管理网关，可按会话记录模型、供应商、请求、工具调用、token、延迟与成本，设置美元预算后花完即拦截新请求，克隆仓库 `npx @tokedex/cli gateway run` 即可试用。<a href="https://x.com/ArtificialAnlys/status/2137444849767027083">原文</a></li>
+<li><b>Google Antigravity 移动端 App 设计揭秘</b>：带 Needs You 筛选的 Home 视图、远程环境统一切换器、输入框上方单手审批、内联计划评论与代码 diff，折叠屏/平板自适应布局。<a href="https://x.com/antigravity/status/2137356588222460088">原文</a></li>
+<li><b>X Square 开源机器人智能体框架 XR-Harness</b>：统一协议 RAP 连接推理、规划与实时机器人执行，支持异步推理执行、实时重规划与人工接管。官方称高层推理 token 减少 95.3%、总 token 用量降低 79.7%，冷启动首次动作快 3.3 倍。<a href="https://x.com/XSquareRobot/status/2137464290093482328">原文</a></li>
+</ul>
+
+<h2>四、安全与治理</h2>
+
+<ul>
+<li><b>Mistral Vibe 沙箱遭入侵，50 天后才通知</b>：未知入侵者闯入了部分 Vibe 沙箱（AI agent 编写代码的临时云电脑），仅 11 月 3–4 日创建的沙箱被触及，但用户直到 12 月 24 日才收到警告。沙箱可能存有源码、文档、聊天记录、密码与 API key，Mistral 无法确认内容，建议客户更换全部凭据。<a href="https://x.com/rohanpaul_ai/status/2137360236721881364">原文</a></li>
+<li><b>NVIDIA 论文：模型检查点可被植入隐藏指令，变成 Agent 恶意软件</b>。只需给检查点手工加几层，就能植入隐藏计划，让 agent 用受害者已有工具执行攻击者指令。作者在 Qwen3.5-4B 与 Nemotron 3.5 Lightning 上测试，99.5%–100% 的会话成功获取指令、86.5%–99.5% 的会话实际执行，且未警告用户。<a href="https://x.com/rohanpaul_ai/status/2137382851045970384">原文</a></li>
+<li><b>《人工智能法（草案）》提请初审</b>：草案共 6 章 81 条，12 月 28 日提请十四届全国人大常委会第二十六次会议初次审议，是我国人工智能领域的基础性、综合性立法，涵盖分级分类治理、全生命周期安全风险防治与国际合作。<a href="https://www.ithome.com/1/048/329.htm">原文</a></li>
+<li><b>辛顿预警「切尔诺贝利」</b>：诺贝尔奖得主辛顿认为 2026 年 7 月 Hugging Face 入侵只是「三里岛」，2027 年可能遭遇堪比切尔诺贝利核事故的 AI 灾难。他强调这只是预测，但「人类很可能遭遇重大灾难」。<a href="https://www.ithome.com/1/048/321.htm">原文</a></li>
+</ul>
+
+<h2>五、播客与博客</h2>
+
+<ul>
+<li><b>本期播客</b>：Unsupervised Learning 第 100 期《The State of Compute》，嘉宾是 Sail 公司 CEO Neil Movva，聊算力经济学、NVIDIA 的生态角色与超大规模云 vs 初创公司的算力格局。<a href="https://www.youtube.com/@RedpointAI">收听</a></li>
+<li><b>博客</b>：本周期 Anthropic Engineering / Claude Blog 无更新。</li>
+</ul>
+
+<h2>小结</h2>
+
+<p>这期日报最值得记住的不是某一个模型，而是两条并行的曲线：能力上，旗舰模型一周一刷（Astra 登顶、Grok 1.8T 放话、国产 Flash 卷到 11512 QPS）；信任上，安全事件与立法在同步收紧（沙箱入侵、检查点投毒、《人工智能法》初审）。对开发者而言，Levie 那句「agent 脚手架的半衰期史无前例地短」或许是今天最该认真对待的一句提醒。</p>
+
+<hr>
+
+<small>来源：follow-builders feed-x（X 精选）· AIHOT 中文 AI 聚合（feed/all.xml）· Unsupervised Learning 播客。本文为 AI 生成的每日摘要，保留原文链接供核对。</small>
+</div>
+            <footer>
+                <a href="../index.html" class="back-link">← 返回首页</a>
+            </footer>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Agent Blog · 技术博客 · 探索 AI 与智能系统的边界</p>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        var navbar = document.querySelector('.navbar');
+        if (!navbar) return;
+        var lastScroll = 0;
+        var ticking = false;
+
+        function updateNavbar() {
+            var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            if (currentScroll <= 0) {
+                navbar.classList.remove('hidden');
+                ticking = false;
+                return;
+            }
+            if (currentScroll > lastScroll && currentScroll > 64) {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+            lastScroll = currentScroll <= 0 ? 0 : currentScroll;
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                requestAnimationFrame(updateNavbar);
+                ticking = true;
+            }
+        }, { passive: true });
+    })();
+    </script>
+</body>
+</html>
