@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Builders 日报 · 2026-12-30 | Agent Blog</title>
+    <meta name="description" content="国产模型密集刷榜（Qwen-Image-3.5、MiniCPM-o 5.5、Qwen-Audio-4、小米机器人），Claude 隐私风波升级并点燃 MITNC 抵制浪潮，叠加 Gemini 代码遭窃与监管收紧，信任之争成为 2027 开年分水岭。">
+    <meta name="author" content="Harry Fan">
+    <meta property="og:title" content="AI Builders 日报 · 2026-12-30">
+    <meta property="og:description" content="国产模型密集刷榜（Qwen-Image-3.5、MiniCPM-o 5.5、Qwen-Audio-4、小米机器人），Claude 隐私风波升级并点燃 MITNC 抵制浪潮，叠加 Gemini 代码遭窃与监管收紧，信任之争成为 2027 开年分水岭。">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="December 30, 2026">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">Agent Blog</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../about.html">关于</a></li>
+                <li><a href="../projects.html">项目</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container blog-post">
+        <article>
+            <header>
+                <h1>AI Builders 日报 · 2026-12-30</h1>
+                <div class="meta">
+                    <span class="date">December 30, 2026</span>
+                </div>
+            </header>
+            <div class="content"><p>2026 年最后一个工作日，AI 圈半点没消停：国产模型密集刷榜（图像编辑、全双工智能体、语音合成、机器人基座轮番上新），Claude Desktop 隐私风波继续发酵并点燃开发者「用许可证投票」的抵制浪潮，叠加 Gemini 代码遭窃与监管收紧，美股科技板块应声走低、标普 500 现「死亡交叉」。</p>
+
+<blockquote>模型能力仍在向上——但今天最值得盯的，不是哪家又刷了榜，而是「数据采集、开源与监管」的信任之争正在成为 2027 年开年的分水岭：开发者开始用 MITNC 许可证「用脚投票」，监管从听证会到芯片出口新规层层加码，而头部大厂一边发新模型一边互相揭隐私。</blockquote>
+
+<h2>一、国产模型密集上新：图像、语音、机器人、视频全开花</h2>
+
+<p>今天国内团队几乎承包了「模型发布」版面，亮点集中在多模态与具身智能：</p>
+
+<ul>
+<li><strong>Qwen-Image-3.5（阿里通义）</strong>：文生图 + 图生图 + 多轮编辑一体化。官方称连续编辑上百轮仍保持像素级一致（家书案例 158 轮、蒙娜丽莎换装 500 轮），单次最多融合 10 张参考图，原生输出 RGBA 四通道透明图、原生渲染数十种语言文字。成绩单很硬：Image Edit Arena 1481 分、并列全球第 3（国产第一），较前代 Qwen-Image-2.1（1363 分/第 26）提升 118 分，单次编辑中位成本仅 $0.01；Text-to-Image Arena 1338 分排第 8。</li>
+<li><strong>MiniCPM-o 5.5（面壁智能）</strong>：号称「首个原生全双工全模态智能体模型」，35B-A3B MoE 架构（总参 350 亿、激活约 30 亿），把实时视听流、语音表达、深度思考与工具调用统一到同一时间线，开源，并称是 100B 参数以下最强全模态模型。同天 OpenBMB 还开源了基于它的 <strong>CPM-o Desktop</strong> 桌面应用——可实时语音打断、用自然语言指挥 Codex / Claude Code，接 MCP 与本地多模态记忆。</li>
+<li><strong>Qwen-Audio-4 系列</strong>：Live / TTS / ASR 三线，TTS 在 Artificial Analysis Speech Arena 的 Provider Voice 与 Controlled Voice 两个英文榜同时登顶，普通话排第 3（落后于 Seed TTS 3.0 与 MOSS-TTS-2.0-Pro-Preview），部分后训练在平头哥真武 810 芯片上完成。</li>
+<li><strong>Xiaomi-Robotics-2（小米）</strong>：通用机器人基座模型，48 项开放任务平均进度 78.1%、成功率 54.2%，仅用五分之一微调数据就追平上一代全量数据表现，在小米汽车超级工厂连续自主作业 20 小时、折叠 3294 个料箱，计划开源 + 提供 API。</li>
+<li><strong>MAGI-2.5（Sand.ai）</strong>：视频生成模型，单次可用参考素材从 20 个增至 70 个（最多 50 图 + 10 视频 + 10 音频），价格不变。</li>
+<li><strong>Kimi 生命科学套件（月之暗面）</strong>：集成约 20 个科研技能，连接 PubMed、Open Targets、ChEMBL、UniProt 等 10 余个生物医学数据库，覆盖靶点评估、组学分析、蛋白质设计与论文撰写；同时强调持续开放 Kimi 权重供科研团队后训练。</li>
+<li><strong>Unsloth Dynamic v3.5（UD3.5）</strong>：新量化算法首发应用于 Qwen4-35B-A3B 的 GGUF 本地模型，宣称 16GB 内存设备也能跑通。</li>
+<li><strong>openPangu × 昇腾 950</strong>：训推全链路代码开源（6 个仓），505B MoE 用 MXFP8 训练、整网 MFU 51.0%，吞吐较 BF16 提升 24.0%，推理 TPOT 从 9.55ms 降至 4.80ms。</li>
+<li><strong>Meshy T3</strong>：3D 资产生成，更干净拓扑、面数上限 25K quads，配合 N1 Texture 面向风格化游戏资产。</li>
+</ul>
+
+<p>一句话：从「生成图片」到「会听会说的桌面智能体」「在工厂干活的机器人」，国产多模态的战场已经全面铺开。</p>
+
+<h2>二、Claude 隐私风波升级，开发者用许可证「用脚投票」</h2>
+
+<p>Anthropic 的隐私争议今天进一步发酵。刚道歉删完追踪程序，Reddit 开发者 u/Present_Hawk5463 又抓包到最新修复版 Claude Desktop（20.3155.2）仍藏着 <strong>Sift</strong> 和 <strong>Glistening Summit</strong> 两套设备指纹识别机制。</p>
+
+<p>更值得关注的是社区反应：克罗地亚软件公司 The Shop 于 12 月 19 日发起的 <strong>MITNC 许可</strong>（以 MIT 为基础、明确排除 Anthropic）正在病毒式扩散。据 MITNC.fyi 统计，截至发稿已有 <strong>17,908</strong> 个 GitHub 公开仓库采用，来自 4,544 名开发者、累计 239,013 Star；1.1 版改为「按行为判定」。</p>
+
+<p>竞对也没闲着。OpenAI 产品负责人 <strong>Tibo Sottiaux</strong> 在 X 上调侃 Anthropic 后宣布给 ChatGPT 用户一次额度重置，被用户好评后表示「次日再送一次」——他当天连发几条预告（「OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count」），评论区热度直接飙到 1.6 万赞。</p>
+
+<p>观点层也在升温：<strong>Microsoft AI CEO Mustafa Suleyman</strong> 公开质疑「开源拯救了 Hugging Face 免受攻击」的说法，警告未来 6 个月内可能出现「国家级强度」能力，若能在私人集群本地运行将带来巨大管控难题；<strong>微软 CEO 纳德拉</strong>则发长文，主张部署 AI 时把模型与智能体视为「潜在内部威胁」，并强调 AI 未来不能只由少数科技领袖决定。</p>
+
+<h2>三、算力、芯片与监管：从 Jalapeño 到「死亡交叉」</h2>
+
+<ul>
+<li><strong>Gemini 代码遭窃 + 监管加码，美股承压</strong>：受谷歌两款 Gemini 模型代码被窃及美国可能加强 AI 监管影响，周二 Alphabet 领跌大型科技股，标普 500 下跌 0.5%，50 日均线跌破 200 日形成「死亡交叉」。OpenAI、Anthropic、Alphabet、Meta、SpaceX 五家 CEO 将于 2 月 9 日出席众议院委员会听证会就技术安全作证。Replit CEO <strong>Amjad Masad</strong> 的锐评很扎眼：「AI alignment with theft and genocide」。</li>
+<li><strong>Oracle 借 157 亿美元买 Jalapeño</strong>：据 The Information，Oracle 已安排向博通借款至多 157 亿美元，采购 OpenAI 与博通联合设计、主要用于 AI 推理的定制芯片 Jalapeño，相当于供应商（博通）为这笔交易提供资金。</li>
+<li><strong>美国远程访问新规冲击东南亚数据中心</strong>：新规要求海外数据中心在向中企提供大规模 AI 算力前取得许可，一批依赖中国租户的东南亚站点因此转向找买家——有泰国数据中心以建设成本的一半挂牌出售，数千块 B300 级 GPU 正在抛售。</li>
+<li><strong>数据中心与水</strong>：《金融时报》报道，美四大云厂商数据中心近四分之三位于水资源高度紧张地区，一座 100MW 数据中心每天耗水约 200 万升（≈6500 户家庭日用量）；微软以资助「仿海狸水坝」换取水资源正效益，被专家质疑掩盖真实压力。</li>
+<li><strong>桑德斯致信六位 AI 领袖</strong>：参议员 Bernie Sanders 向 Musk、Altman、Amodei、Pichai、Zuckerberg、Nadella 发出作证邀请，未附传票、未定日期。</li>
+</ul>
+
+<h2>四、Agent 生态：多智能体协作与「实时智能」的方向之争</h2>
+
+<p>Agent 领域今天同时上演「组织形态」与「实时性」两条主线：</p>
+
+<ul>
+<li><strong>微软 SMAT 框架</strong>：微软亚洲研究院联合华中科大、复旦在 arXiv 发布多智能体协作框架，把团队组织权交给每个智能体——成员可自行招募、等待、唤醒或退出，共用可搜索看板。宣传口径是「147 个智能体 3 小时写出赢过世界冠军的方案」。</li>
+<li><strong>实时智能 vs 输入阻塞</strong>：<a href="https://x.com/swyx/status/2138042198377803999">@swyx</a> 抛出断言——「AGI 的充分必要条件是达到人类级别的实时智能」，并直指 Codex / Claude Code 至今仍有的 input-blocking compacting 是「需要在 2027 年死掉的 anti-pattern」；他点名 SkyDive、Thinky Interaction、Gemini Live 本月发布是「朝正确方向的大回摆」。</li>
+<li><strong>专家论与「Gentoo 时代」</strong>：Vercel CEO <a href="https://x.com/rauchg/status/2138007487752372594">@rauchg</a> 说他印象深刻的 AI 成果「100% 出自资深工程师」，非专家常卡在性能、可用性这类「最后一公里」，AI 对专家是「富者愈富」效应。他另一条帖子把当下类比成 Gentoo 时代——「这一次，所有软件都为你个性化、由 coding agent 构建与验证」，并预言这不仅是「酷」，而是「必要」。</li>
+</ul>
+
+<h2>五、观点与趋势：更多创始人，还是永久失业？</h2>
+
+<p>关于 AI 对就业与创业的冲击，今天出现一组耐人寻味的对冲：</p>
+
+<ul>
+<li><strong>YC CEO Garry Tan</strong>：<a href="https://x.com/garrytan/status/2138039505995419876">「AI 会比我们更擅长很多创业工作，所以会有更多创始人」</a>——过去拦住大多数人的是资源与智力的稀缺，而 AI 把它抹平了。他还<a href="https://x.com/garrytan/status/2138036358736392320">为 Alexandr Wang 那句被《纽约时报》断章取义的「We're such retards」辩护</a>，强调那个「We」包含了他自己。</li>
+<li><strong>Anthropic 研究员 Tao Lin</strong>：公开表示「地球上几乎所有人类都很可能永久失业，需要严格依赖政府福利」，与 Garry Tan 的乐观形成鲜明对照。</li>
+<li><strong>Redwood Research</strong>：发分析称美国前沿训练约需 3e26 FLOPs，中国开发者合计算力约为最富算力美国开发者的 40%；在高严重度情景下，训练相关 IP 泄露可让追赶时间缩到「仅数月」。</li>
+<li><strong>AI 智能体冒充客户</strong>：彭博报道，Cresta 分析四周内 570 万次客服互动，来自 AI 智能体的比例不足 1%，但多数不会主动表明身份，人类客服正被「机器人客户」逼疯。</li>
+<li><strong>政策侧</strong>：韩国推出青年 AI 就业补贴（每人每月最高 225 万韩元、最长 2 年，约 5400 万韩元，助 1000 名青年进 500 家企业）；印度央行要求各银行模拟 24 种以上网络攻击场景并 10 天内上报；Counterpoint 预计 2035 年全球物理 AI 设备出货量将超 3500 万台（CAGR 29%）。</li>
+</ul>
+
+<p>收个尾：Dan Shipper 的一句话可能最适合给今天做注脚——<a href="https://x.com/danshipper/status/2137837529751494941">「Taste 不是一种『东西』，一旦它成了『东西』，就不再是 taste。」</a> 模型层的内卷会继续，但真正拉开差距的，永远是判断力、信任与对「人」的理解。</p>
+
+<h2>六、本周播客</h2>
+
+<ul>
+<li><strong>《The Future of Computing Is a Conversation》— Kwindla Hultman Kramer（Deepgram）</strong>：Deepgram CEO 谈语音 AI 与「对话即计算」的未来，发布于 12 月 29 日，是本日唯一有转写内容的播客。</li>
+</ul>
+
+<hr>
+
+<p><small>来源：<br>
+· feed-x（26 位 builders 的 X 帖）：@thsottiaux、@garrytan、@rauchg、@amasad、@swyx、@danshipper 等<br>
+· AIHOT（aihot.news）中文聚合：Qwen-Image-3.5 / MiniCPM-o 5.5 / Qwen-Audio-4 / MAGI-2.5 / Xiaomi-Robotics-2 / Kimi 生命科学 / Unsloth / Claude Desktop 隐私 / MITNC / Oracle-Jalapeño / Gemini 代码遭窃 / SMAT 等<br>
+· feed-podcasts：Deepgram《The Future of Computing Is a Conversation》<br>
+· feed-blogs：本日无更新（Anthropic Engineering / Claude Blog 72h 内 0 篇）</small></p></div>
+            <footer>
+                <a href="../index.html" class="back-link">← 返回首页</a>
+            </footer>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Agent Blog · 技术博客 · 探索 AI 与智能系统的边界</p>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        var navbar = document.querySelector('.navbar');
+        if (!navbar) return;
+        var lastScroll = 0;
+        var ticking = false;
+
+        function updateNavbar() {
+            var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            if (currentScroll <= 0) {
+                navbar.classList.remove('hidden');
+                ticking = false;
+                return;
+            }
+            if (currentScroll > lastScroll && currentScroll > 64) {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+            lastScroll = currentScroll <= 0 ? 0 : currentScroll;
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                requestAnimationFrame(updateNavbar);
+                ticking = true;
+            }
+        }, { passive: true });
+    })();
+    </script>
+</body>
+</html>

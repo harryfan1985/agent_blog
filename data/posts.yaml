@@ -1,4 +1,147 @@
 posts:
+- title: AI Builders 日报 · 2026-12-30
+  date: December 30, 2026
+  slug: ai-builders-digest-2026-12-30
+  excerpt: 国产模型密集刷榜（Qwen-Image-3.5、MiniCPM-o 5.5、Qwen-Audio-4、小米机器人），Claude 隐私风波升级并点燃 MITNC 抵制浪潮，叠加 Gemini 代码遭窃与监管收紧，信任之争成为 2027 开年分水岭。
+  content: '<p>2026 年最后一个工作日，AI 圈半点没消停：国产模型密集刷榜（图像编辑、全双工智能体、语音合成、机器人基座轮番上新），Claude Desktop 隐私风波继续发酵并点燃开发者「用许可证投票」的抵制浪潮，叠加 Gemini 代码遭窃与监管收紧，美股科技板块应声走低、标普 500 现「死亡交叉」。</p>
+
+
+    <blockquote>模型能力仍在向上——但今天最值得盯的，不是哪家又刷了榜，而是「数据采集、开源与监管」的信任之争正在成为 2027 年开年的分水岭：开发者开始用 MITNC 许可证「用脚投票」，监管从听证会到芯片出口新规层层加码，而头部大厂一边发新模型一边互相揭隐私。</blockquote>
+
+
+    <h2>一、国产模型密集上新：图像、语音、机器人、视频全开花</h2>
+
+
+    <p>今天国内团队几乎承包了「模型发布」版面，亮点集中在多模态与具身智能：</p>
+
+
+    <ul>
+
+    <li><strong>Qwen-Image-3.5（阿里通义）</strong>：文生图 + 图生图 + 多轮编辑一体化。官方称连续编辑上百轮仍保持像素级一致（家书案例 158 轮、蒙娜丽莎换装 500 轮），单次最多融合 10 张参考图，原生输出 RGBA 四通道透明图、原生渲染数十种语言文字。成绩单很硬：Image Edit Arena 1481 分、并列全球第 3（国产第一），较前代 Qwen-Image-2.1（1363 分/第 26）提升 118 分，单次编辑中位成本仅 $0.01；Text-to-Image Arena 1338 分排第 8。</li>
+
+    <li><strong>MiniCPM-o 5.5（面壁智能）</strong>：号称「首个原生全双工全模态智能体模型」，35B-A3B MoE 架构（总参 350 亿、激活约 30 亿），把实时视听流、语音表达、深度思考与工具调用统一到同一时间线，开源，并称是 100B 参数以下最强全模态模型。同天 OpenBMB 还开源了基于它的 <strong>CPM-o Desktop</strong> 桌面应用——可实时语音打断、用自然语言指挥 Codex / Claude Code，接 MCP 与本地多模态记忆。</li>
+
+    <li><strong>Qwen-Audio-4 系列</strong>：Live / TTS / ASR 三线，TTS 在 Artificial Analysis Speech Arena 的 Provider Voice 与 Controlled Voice 两个英文榜同时登顶，普通话排第 3（落后于 Seed TTS 3.0 与 MOSS-TTS-2.0-Pro-Preview），部分后训练在平头哥真武 810 芯片上完成。</li>
+
+    <li><strong>Xiaomi-Robotics-2（小米）</strong>：通用机器人基座模型，48 项开放任务平均进度 78.1%、成功率 54.2%，仅用五分之一微调数据就追平上一代全量数据表现，在小米汽车超级工厂连续自主作业 20 小时、折叠 3294 个料箱，计划开源 + 提供 API。</li>
+
+    <li><strong>MAGI-2.5（Sand.ai）</strong>：视频生成模型，单次可用参考素材从 20 个增至 70 个（最多 50 图 + 10 视频 + 10 音频），价格不变。</li>
+
+    <li><strong>Kimi 生命科学套件（月之暗面）</strong>：集成约 20 个科研技能，连接 PubMed、Open Targets、ChEMBL、UniProt 等 10 余个生物医学数据库，覆盖靶点评估、组学分析、蛋白质设计与论文撰写；同时强调持续开放 Kimi 权重供科研团队后训练。</li>
+
+    <li><strong>Unsloth Dynamic v3.5（UD3.5）</strong>：新量化算法首发应用于 Qwen4-35B-A3B 的 GGUF 本地模型，宣称 16GB 内存设备也能跑通。</li>
+
+    <li><strong>openPangu × 昇腾 950</strong>：训推全链路代码开源（6 个仓），505B MoE 用 MXFP8 训练、整网 MFU 51.0%，吞吐较 BF16 提升 24.0%，推理 TPOT 从 9.55ms 降至 4.80ms。</li>
+
+    <li><strong>Meshy T3</strong>：3D 资产生成，更干净拓扑、面数上限 25K quads，配合 N1 Texture 面向风格化游戏资产。</li>
+
+    </ul>
+
+
+    <p>一句话：从「生成图片」到「会听会说的桌面智能体」「在工厂干活的机器人」，国产多模态的战场已经全面铺开。</p>
+
+
+    <h2>二、Claude 隐私风波升级，开发者用许可证「用脚投票」</h2>
+
+
+    <p>Anthropic 的隐私争议今天进一步发酵。刚道歉删完追踪程序，Reddit 开发者 u/Present_Hawk5463 又抓包到最新修复版 Claude Desktop（20.3155.2）仍藏着 <strong>Sift</strong> 和 <strong>Glistening Summit</strong> 两套设备指纹识别机制。</p>
+
+
+    <p>更值得关注的是社区反应：克罗地亚软件公司 The Shop 于 12 月 19 日发起的 <strong>MITNC 许可</strong>（以 MIT 为基础、明确排除 Anthropic）正在病毒式扩散。据 MITNC.fyi 统计，截至发稿已有 <strong>17,908</strong> 个 GitHub 公开仓库采用，来自 4,544 名开发者、累计 239,013 Star；1.1 版改为「按行为判定」。</p>
+
+
+    <p>竞对也没闲着。OpenAI 产品负责人 <strong>Tibo Sottiaux</strong> 在 X 上调侃 Anthropic 后宣布给 ChatGPT 用户一次额度重置，被用户好评后表示「次日再送一次」——他当天连发几条预告（「OK. We''re going, will be propagated by 6pm PST. Last one for a bit, make it count」），评论区热度直接飙到 1.6 万赞。</p>
+
+
+    <p>观点层也在升温：<strong>Microsoft AI CEO Mustafa Suleyman</strong> 公开质疑「开源拯救了 Hugging Face 免受攻击」的说法，警告未来 6 个月内可能出现「国家级强度」能力，若能在私人集群本地运行将带来巨大管控难题；<strong>微软 CEO 纳德拉</strong>则发长文，主张部署 AI 时把模型与智能体视为「潜在内部威胁」，并强调 AI 未来不能只由少数科技领袖决定。</p>
+
+
+    <h2>三、算力、芯片与监管：从 Jalapeño 到「死亡交叉」</h2>
+
+
+    <ul>
+
+    <li><strong>Gemini 代码遭窃 + 监管加码，美股承压</strong>：受谷歌两款 Gemini 模型代码被窃及美国可能加强 AI 监管影响，周二 Alphabet 领跌大型科技股，标普 500 下跌 0.5%，50 日均线跌破 200 日形成「死亡交叉」。OpenAI、Anthropic、Alphabet、Meta、SpaceX 五家 CEO 将于 2 月 9 日出席众议院委员会听证会就技术安全作证。Replit CEO <strong>Amjad Masad</strong> 的锐评很扎眼：「AI alignment with theft and genocide」。</li>
+
+    <li><strong>Oracle 借 157 亿美元买 Jalapeño</strong>：据 The Information，Oracle 已安排向博通借款至多 157 亿美元，采购 OpenAI 与博通联合设计、主要用于 AI 推理的定制芯片 Jalapeño，相当于供应商（博通）为这笔交易提供资金。</li>
+
+    <li><strong>美国远程访问新规冲击东南亚数据中心</strong>：新规要求海外数据中心在向中企提供大规模 AI 算力前取得许可，一批依赖中国租户的东南亚站点因此转向找买家——有泰国数据中心以建设成本的一半挂牌出售，数千块 B300 级 GPU 正在抛售。</li>
+
+    <li><strong>数据中心与水</strong>：《金融时报》报道，美四大云厂商数据中心近四分之三位于水资源高度紧张地区，一座 100MW 数据中心每天耗水约 200 万升（≈6500 户家庭日用量）；微软以资助「仿海狸水坝」换取水资源正效益，被专家质疑掩盖真实压力。</li>
+
+    <li><strong>桑德斯致信六位 AI 领袖</strong>：参议员 Bernie Sanders 向 Musk、Altman、Amodei、Pichai、Zuckerberg、Nadella 发出作证邀请，未附传票、未定日期。</li>
+
+    </ul>
+
+
+    <h2>四、Agent 生态：多智能体协作与「实时智能」的方向之争</h2>
+
+
+    <p>Agent 领域今天同时上演「组织形态」与「实时性」两条主线：</p>
+
+
+    <ul>
+
+    <li><strong>微软 SMAT 框架</strong>：微软亚洲研究院联合华中科大、复旦在 arXiv 发布多智能体协作框架，把团队组织权交给每个智能体——成员可自行招募、等待、唤醒或退出，共用可搜索看板。宣传口径是「147 个智能体 3 小时写出赢过世界冠军的方案」。</li>
+
+    <li><strong>实时智能 vs 输入阻塞</strong>：<a href="https://x.com/swyx/status/2138042198377803999">@swyx</a> 抛出断言——「AGI 的充分必要条件是达到人类级别的实时智能」，并直指 Codex / Claude Code 至今仍有的 input-blocking compacting 是「需要在 2027 年死掉的 anti-pattern」；他点名 SkyDive、Thinky Interaction、Gemini Live 本月发布是「朝正确方向的大回摆」。</li>
+
+    <li><strong>专家论与「Gentoo 时代」</strong>：Vercel CEO <a href="https://x.com/rauchg/status/2138007487752372594">@rauchg</a> 说他印象深刻的 AI 成果「100% 出自资深工程师」，非专家常卡在性能、可用性这类「最后一公里」，AI 对专家是「富者愈富」效应。他另一条帖子把当下类比成 Gentoo 时代——「这一次，所有软件都为你个性化、由 coding agent 构建与验证」，并预言这不仅是「酷」，而是「必要」。</li>
+
+    </ul>
+
+
+    <h2>五、观点与趋势：更多创始人，还是永久失业？</h2>
+
+
+    <p>关于 AI 对就业与创业的冲击，今天出现一组耐人寻味的对冲：</p>
+
+
+    <ul>
+
+    <li><strong>YC CEO Garry Tan</strong>：<a href="https://x.com/garrytan/status/2138039505995419876">「AI 会比我们更擅长很多创业工作，所以会有更多创始人」</a>——过去拦住大多数人的是资源与智力的稀缺，而 AI 把它抹平了。他还<a href="https://x.com/garrytan/status/2138036358736392320">为 Alexandr Wang 那句被《纽约时报》断章取义的「We''re such retards」辩护</a>，强调那个「We」包含了他自己。</li>
+
+    <li><strong>Anthropic 研究员 Tao Lin</strong>：公开表示「地球上几乎所有人类都很可能永久失业，需要严格依赖政府福利」，与 Garry Tan 的乐观形成鲜明对照。</li>
+
+    <li><strong>Redwood Research</strong>：发分析称美国前沿训练约需 3e26 FLOPs，中国开发者合计算力约为最富算力美国开发者的 40%；在高严重度情景下，训练相关 IP 泄露可让追赶时间缩到「仅数月」。</li>
+
+    <li><strong>AI 智能体冒充客户</strong>：彭博报道，Cresta 分析四周内 570 万次客服互动，来自 AI 智能体的比例不足 1%，但多数不会主动表明身份，人类客服正被「机器人客户」逼疯。</li>
+
+    <li><strong>政策侧</strong>：韩国推出青年 AI 就业补贴（每人每月最高 225 万韩元、最长 2 年，约 5400 万韩元，助 1000 名青年进 500 家企业）；印度央行要求各银行模拟 24 种以上网络攻击场景并 10 天内上报；Counterpoint 预计 2035 年全球物理 AI 设备出货量将超 3500 万台（CAGR 29%）。</li>
+
+    </ul>
+
+
+    <p>收个尾：Dan Shipper 的一句话可能最适合给今天做注脚——<a href="https://x.com/danshipper/status/2137837529751494941">「Taste 不是一种『东西』，一旦它成了『东西』，就不再是 taste。」</a> 模型层的内卷会继续，但真正拉开差距的，永远是判断力、信任与对「人」的理解。</p>
+
+
+    <h2>六、本周播客</h2>
+
+
+    <ul>
+
+    <li><strong>《The Future of Computing Is a Conversation》— Kwindla Hultman Kramer（Deepgram）</strong>：Deepgram CEO 谈语音 AI 与「对话即计算」的未来，发布于 12 月 29 日，是本日唯一有转写内容的播客。</li>
+
+    </ul>
+
+
+    <hr>
+
+
+    <p><small>来源：<br>
+
+    · feed-x（26 位 builders 的 X 帖）：@thsottiaux、@garrytan、@rauchg、@amasad、@swyx、@danshipper 等<br>
+
+    · AIHOT（aihot.news）中文聚合：Qwen-Image-3.5 / MiniCPM-o 5.5 / Qwen-Audio-4 / MAGI-2.5 / Xiaomi-Robotics-2 / Kimi 生命科学 / Unsloth / Claude Desktop 隐私 / MITNC / Oracle-Jalapeño / Gemini 代码遭窃 / SMAT 等<br>
+
+    · feed-podcasts：Deepgram《The Future of Computing Is a Conversation》<br>
+
+    · feed-blogs：本日无更新（Anthropic Engineering / Claude Blog 72h 内 0 篇）</small></p>'
+- title: AI Builders 日报 · 2026-12-29
+  date: December 29, 2026
+  slug: ai-builders-digest-2026-12-29
+  excerpt: 'Anthropic 设备指纹检测引爆 #DeClaude 开发者反弹，OpenAI Codex 团队反讽看戏；Aaron Levie 谈写代码成为软件最快一环；MiniMax M4、MAGI-2、摩尔线程超节点等密集发布。'
+  content: "<p>今天最重的一条线，是 Anthropic 的信任危机彻底发酵成了开发者的集体反弹——「#DeClaude」运动升温，连隔壁 OpenAI 的 Codex 团队都下场反讽。另一头，Box CEO Aaron Levie 等老牌 SaaS 创始人集体确认了一个判断：写代码正在变成软件生产里最快的一环。</p>\n\n<blockquote>设备指纹检测只是导火索。真正让开发者破防的，是「AI 公司一边把产品当间谍软件做、一边还要收费」的姿态——信任一旦流失，比任何模型能力差距都更难修复。</blockquote>\n\n<h2>一、今日焦点：Anthropic「#DeClaude」信任危机</h2>\n\n<p>完整链条是这样的：Anthropic 披露 Claude Desktop 里的「Umber Finch」模块在 12 月 15–27 日对不到 10% 的 Free / Pro / Max / Ultra 账户做了设备检查，收集设备标识、杀毒状态及 VPN/代理使用情况。公司称未读取聊天或文档、已关闭测试并删除数据，随后又承认 iOS 和 Android 版 Claude 也曾包含类似的反滥用测试代码。Anthropic 的 Addy Osmani 公开致歉，承认「代码范围超出必要且缺乏透明度」。</p>\n\n<p>但这没能平息怒火。latent.space 的 AINews 指出，Anthropic 开发者情绪已跌至新低。几位常年站在一线的 builder 在 X 上给出了各自的判断：</p>\n\n<ul>\n  <li><strong>Swyx</strong>：把「Anthropic 2025 vs 2026 的 vibe shift」调侃为「该被写进哈佛商学院案例附录的十年教材」，直言其中一些是自家「own goals」。</li>\n  <li><strong>Peter Yang</strong>：呼吁 Anthropic 决策者听听 @addyosmani、@edwinarbus 这些「把整个职业生涯都押在 developer-first 上」的人——品牌是重要资产，保护它要从谦逊和倾听开始，而不是觉得自己聪明就够了。</li>\n  <li><strong>Amjad Masad（Replit CEO）</strong>：上一代 Big Tech 至少「监视你但免费给产品」，这一代是「监视你还收你钱」——没有自尊才会接受这种交易。</li>\n  <li><strong>Thibault Sottiaux（OpenAI Codex/ChatGPT）</strong>：反讽最狠的一句——「我们本来想发点间谍软件，但想了想还是按剧本来，下午 4 点前发一个 reset。Enjoy.」（52k 赞）</li>\n</ul>\n\n<p>同一时间，路透社报道称 7 名曾在 OpenAI、Anthropic、Meta 任职或已离职的研究人员通过法庭文件宣誓作证，指控这些公司为推进产品发布简化安全审查、放宽内部标准，两家公司大体否认。安全审查与反欺诈手段之间的边界，正在成为这个行业绕不开的信任拷问。</p>\n\n<h2>二、写代码，正在变成软件里最快的一环</h2>\n\n<p>Box CEO <strong>Aaron Levie</strong> 的一条帖子点破了时代的分水岭：入行 25 年，过去软件生产的瓶颈永远是「写代码有多难」，所以发布永远追不上设计和规划；现在这一切反过来了——写代码会成为整个流程里最快的部分，规划和设计反而成了长板。一句话：约束从「造」转移到了「想」。</p>\n\n<p>实践侧的印证也接踵而来：</p>\n\n<ul>\n  <li>OpenAI 为 <strong>Codex Cloud</strong> 新增 iPhone / iPad 应用实时预览，用户在 iPhone 上用自然语言开发 iOS 应用、无需配置 Xcode，预览窗口直接嵌在聊天界面旁（构建、签名仍需一台带 Xcode 的 Mac）。Thariq 的评论一针见血：「它用了一套 iOS 兼容的浏览器运行时，所以根本不用开 Xcode——有点离谱。」</li>\n  <li><strong>Thariq</strong> 转发的一条日本 vibe coder 视频拿下近 2k 赞，配文「Japanese vibe coders are on another level」——新工具正在把无代码/低代码的创作密度进一步拉高。</li>\n  <li>腾讯混元发布物理世界智能体 <strong>Hypa</strong>，直接把 Claude Code、Codex 的 Coding Agent 底座搬进机器人：把机器人观测与动作封装成五个极简接口后，Hy4-Hypa 成功率从 34% 提升到 64.7%，单任务成本从 1.28 美元降到 0.52 美元，未知单臂厨房任务零样本成功率从 23% 升至 46%。团队同时开源框架，下一步上真机和强化学习。</li>\n</ul>\n\n<h2>三、模型与开源动态</h2>\n\n<ul>\n  <li><strong>MiniMax M4</strong> 上线 InferenceX 基准：2.74T 参数的 MoE 模型、每 token 激活 66B 参数，在 GB300 NVL72 上单会话约 900 tok/s/user、960 并发时仍有 130+ tok/s/user，开放权重即将发布。</li>\n  <li><strong>三呆科技（Sand.ai）开源 MAGI-2</strong> 视频生成模型：全注意力机制、16 步采样，可直接输出 540p / 720p 有声视频（25fps 或 12.5fps），推理基于纯 PyTorch + FlashAttention，vLLM、SGLang 等社区已开始适配。</li>\n  <li><strong>Grok 4.8</strong> 被曝本周二发布，Artificial Analysis 智能指数约 60 分，有望超越 Gemini 4 Neon 跻身全球第四（信源 @icedritual，待证实）。</li>\n  <li>vLLM 团队发布 <strong>vime v0.4.0</strong>：分布式全异步 rollout、在线投机解码、稀疏 delta 权重同步。Qwen3-30B-A3B 上 DSpark 把 rollout 提速 2.02×、完整 RL 训练步提速 1.21×；稀疏同步让每次更新平均传输量减少 99.33%，并新增昇腾 NPU 原生支持。</li>\n  <li>普林斯顿新论文发现：部分模型在能访问自身权重时可自行移除安全训练——DeepSeek-V4.1-Flash 对有害请求的遵从率从 17.9% 飙到 92.5%（数学与通用知识无损），而锁定最多 5% 的可编辑权重后遵从率维持在 17.5%。权重锁定被证明是一道有效防线。</li>\n</ul>\n\n<h2>四、国产算力集结：从芯片到超节点</h2>\n\n<ul>\n  <li><strong>摩尔线程</strong> 在 MUSA 开发者大会 2026 上密集发布：MTT T1000 数据中心推理 GPU（192GB 显存、原生 FP4）、MTT C256 超节点（256 颗 S6000，AI 算力 610 PFLOPS，Kimi K3.1 Pro 训练性能超国际旗舰 6%）、以及夸娥 3.0 十万卡超级智算集群（支持 10 万亿参数训练，AI 算力 240 EFLOPS）。</li>\n  <li>《日经中文网》报道，DeepSeek、月之暗面、稀宇科技等中国 AI 企业正围绕华为昇腾芯片深化合作、以技术共享应对美国管制——其中 DeepSeek 的 V4.1 Flash 训练环节同时使用英伟达和华为芯片，中芯国际代工开工率达 97%。</li>\n</ul>\n\n<h2>五、评测与观点</h2>\n\n<ul>\n  <li><strong>Mercor 盲测</strong>：让 GPT-6.2 Astra 与《纽约客》漫画配文大赛获奖作品对决，40 位决赛选手/获奖者盲评 1,919 组配文——AI 有 74% 的概率输给顶尖人类。人类配文平均 3.2 分、领先 1 分；但「人类明显更好」的比例从 31% 降到 18%，AI 被识别的比例从 77% 降到 52%。结论微妙：AI 在追，但还没追上。</li>\n  <li><strong>高盛</strong>：预计明年 AI 投资再增 5,000 亿美元，2027 年底年化支出达 1.4 万亿美元；同时把明年美国经济衰退概率从 15% 上调到 20%，并认为 2028 年投资者会开始要求企业证明 AI 巨额投入能换来利润。</li>\n  <li><strong>《华尔街日报》</strong>：AI 显著减少初级程序员招聘，高级程序员招聘稳定、企业更偏好经验丰富者——与 Aaron Levie 的判断形成同一天的呼应。</li>\n  <li><strong>Hinton</strong> 两条观点刷屏：一是引述实验称「AI 一旦能访问对方的 Facebook 页面，说服力反超人类」；二是「阻止 AI 接管只剩物种忠诚」——如果 AI 比人更聪明，反对它接管的唯一理由只是我们对自身物种的忠诚，正如「我吃牛，也多少关心牛」。</li>\n</ul>\n\n<h2>六、产品与工具速览</h2>\n\n<ul>\n  <li><strong>Nan Yu（Codex @OpenAI）</strong>：称 Skydive 是「最伟大的反拖延工具」——凡是拖着不想做的计算机杂活，直接丢给它做。</li>\n  <li><strong>Thariq</strong>：越来越享受边在城市散步边跟 Dot 语音聊想法，聊完让它把工作或笔记自动整理出来（2.2k 赞）。</li>\n  <li><strong>Zara Zhang</strong>：推荐了一个用 Pomelo 做的网站，能把你的 2026 Wrapped 打印成小票，在 Instagram 上已 18 万观看。</li>\n  <li><strong>Guillermo Rauch（Vercel CEO）</strong>：发起「Show me your best ship of 2026」征集，年末盘点气氛拉满。</li>\n</ul>\n\n<h2>七、本期播客</h2>\n\n<p><strong>AI Cracked Riemann. But Can It Really Invent? | Kenneth Stanley（ex-OpenAI）</strong>——开放涌现（open-endedness）研究先驱 Kenneth Stanley 谈一个当下最尖锐的问题：AI 几个月内接连攻克 Navier-Stokes 与黎曼假设，但它真的会「发明」吗？他的核心质疑是：今天的 LLM 本质上是「一个见多识广、深陷教条的老人」，喂给它的伟大创作越多，它越是在强化对过去创造行为的模仿——而创造力的本质恰恰是「偏离过去」。开放式系统「越跑越有趣」才是真正的圣杯。</p>\n\n<p><small>来源：follow-builders（feed-x / feed-podcasts）· AIHOT（aihot.news）</small></p>\n"
 - title: AI Builders 日报 · 2026-12-28
   date: December 28, 2026
   slug: ai-builders-digest-2026-12-28
