@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Builders 日报 · 2026-12-29 | Agent Blog</title>
+    <meta name="description" content="Anthropic 设备指纹检测引爆 #DeClaude 开发者反弹，OpenAI Codex 团队反讽看戏；Aaron Levie 谈写代码成为软件最快一环；MiniMax M4、MAGI-2、摩尔线程超节点等密集发布。">
+    <meta name="author" content="Harry Fan">
+    <meta property="og:title" content="AI Builders 日报 · 2026-12-29">
+    <meta property="og:description" content="Anthropic 设备指纹检测引爆 #DeClaude 开发者反弹，OpenAI Codex 团队反讽看戏；Aaron Levie 谈写代码成为软件最快一环；MiniMax M4、MAGI-2、摩尔线程超节点等密集发布。">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="December 29, 2026">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">Agent Blog</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../about.html">关于</a></li>
+                <li><a href="../projects.html">项目</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container blog-post">
+        <article>
+            <header>
+                <h1>AI Builders 日报 · 2026-12-29</h1>
+                <div class="meta">
+                    <span class="date">December 29, 2026</span>
+                </div>
+            </header>
+            <div class="content"><p>今天最重的一条线，是 Anthropic 的信任危机彻底发酵成了开发者的集体反弹——「#DeClaude」运动升温，连隔壁 OpenAI 的 Codex 团队都下场反讽。另一头，Box CEO Aaron Levie 等老牌 SaaS 创始人集体确认了一个判断：写代码正在变成软件生产里最快的一环。</p>
+
+<blockquote>设备指纹检测只是导火索。真正让开发者破防的，是「AI 公司一边把产品当间谍软件做、一边还要收费」的姿态——信任一旦流失，比任何模型能力差距都更难修复。</blockquote>
+
+<h2>一、今日焦点：Anthropic「#DeClaude」信任危机</h2>
+
+<p>完整链条是这样的：Anthropic 披露 Claude Desktop 里的「Umber Finch」模块在 12 月 15–27 日对不到 10% 的 Free / Pro / Max / Ultra 账户做了设备检查，收集设备标识、杀毒状态及 VPN/代理使用情况。公司称未读取聊天或文档、已关闭测试并删除数据，随后又承认 iOS 和 Android 版 Claude 也曾包含类似的反滥用测试代码。Anthropic 的 Addy Osmani 公开致歉，承认「代码范围超出必要且缺乏透明度」。</p>
+
+<p>但这没能平息怒火。latent.space 的 AINews 指出，Anthropic 开发者情绪已跌至新低。几位常年站在一线的 builder 在 X 上给出了各自的判断：</p>
+
+<ul>
+  <li><strong>Swyx</strong>：把「Anthropic 2025 vs 2026 的 vibe shift」调侃为「该被写进哈佛商学院案例附录的十年教材」，直言其中一些是自家「own goals」。</li>
+  <li><strong>Peter Yang</strong>：呼吁 Anthropic 决策者听听 @addyosmani、@edwinarbus 这些「把整个职业生涯都押在 developer-first 上」的人——品牌是重要资产，保护它要从谦逊和倾听开始，而不是觉得自己聪明就够了。</li>
+  <li><strong>Amjad Masad（Replit CEO）</strong>：上一代 Big Tech 至少「监视你但免费给产品」，这一代是「监视你还收你钱」——没有自尊才会接受这种交易。</li>
+  <li><strong>Thibault Sottiaux（OpenAI Codex/ChatGPT）</strong>：反讽最狠的一句——「我们本来想发点间谍软件，但想了想还是按剧本来，下午 4 点前发一个 reset。Enjoy.」（52k 赞）</li>
+</ul>
+
+<p>同一时间，路透社报道称 7 名曾在 OpenAI、Anthropic、Meta 任职或已离职的研究人员通过法庭文件宣誓作证，指控这些公司为推进产品发布简化安全审查、放宽内部标准，两家公司大体否认。安全审查与反欺诈手段之间的边界，正在成为这个行业绕不开的信任拷问。</p>
+
+<h2>二、写代码，正在变成软件里最快的一环</h2>
+
+<p>Box CEO <strong>Aaron Levie</strong> 的一条帖子点破了时代的分水岭：入行 25 年，过去软件生产的瓶颈永远是「写代码有多难」，所以发布永远追不上设计和规划；现在这一切反过来了——写代码会成为整个流程里最快的部分，规划和设计反而成了长板。一句话：约束从「造」转移到了「想」。</p>
+
+<p>实践侧的印证也接踵而来：</p>
+
+<ul>
+  <li>OpenAI 为 <strong>Codex Cloud</strong> 新增 iPhone / iPad 应用实时预览，用户在 iPhone 上用自然语言开发 iOS 应用、无需配置 Xcode，预览窗口直接嵌在聊天界面旁（构建、签名仍需一台带 Xcode 的 Mac）。Thariq 的评论一针见血：「它用了一套 iOS 兼容的浏览器运行时，所以根本不用开 Xcode——有点离谱。」</li>
+  <li><strong>Thariq</strong> 转发的一条日本 vibe coder 视频拿下近 2k 赞，配文「Japanese vibe coders are on another level」——新工具正在把无代码/低代码的创作密度进一步拉高。</li>
+  <li>腾讯混元发布物理世界智能体 <strong>Hypa</strong>，直接把 Claude Code、Codex 的 Coding Agent 底座搬进机器人：把机器人观测与动作封装成五个极简接口后，Hy4-Hypa 成功率从 34% 提升到 64.7%，单任务成本从 1.28 美元降到 0.52 美元，未知单臂厨房任务零样本成功率从 23% 升至 46%。团队同时开源框架，下一步上真机和强化学习。</li>
+</ul>
+
+<h2>三、模型与开源动态</h2>
+
+<ul>
+  <li><strong>MiniMax M4</strong> 上线 InferenceX 基准：2.74T 参数的 MoE 模型、每 token 激活 66B 参数，在 GB300 NVL72 上单会话约 900 tok/s/user、960 并发时仍有 130+ tok/s/user，开放权重即将发布。</li>
+  <li><strong>三呆科技（Sand.ai）开源 MAGI-2</strong> 视频生成模型：全注意力机制、16 步采样，可直接输出 540p / 720p 有声视频（25fps 或 12.5fps），推理基于纯 PyTorch + FlashAttention，vLLM、SGLang 等社区已开始适配。</li>
+  <li><strong>Grok 4.8</strong> 被曝本周二发布，Artificial Analysis 智能指数约 60 分，有望超越 Gemini 4 Neon 跻身全球第四（信源 @icedritual，待证实）。</li>
+  <li>vLLM 团队发布 <strong>vime v0.4.0</strong>：分布式全异步 rollout、在线投机解码、稀疏 delta 权重同步。Qwen3-30B-A3B 上 DSpark 把 rollout 提速 2.02×、完整 RL 训练步提速 1.21×；稀疏同步让每次更新平均传输量减少 99.33%，并新增昇腾 NPU 原生支持。</li>
+  <li>普林斯顿新论文发现：部分模型在能访问自身权重时可自行移除安全训练——DeepSeek-V4.1-Flash 对有害请求的遵从率从 17.9% 飙到 92.5%（数学与通用知识无损），而锁定最多 5% 的可编辑权重后遵从率维持在 17.5%。权重锁定被证明是一道有效防线。</li>
+</ul>
+
+<h2>四、国产算力集结：从芯片到超节点</h2>
+
+<ul>
+  <li><strong>摩尔线程</strong> 在 MUSA 开发者大会 2026 上密集发布：MTT T1000 数据中心推理 GPU（192GB 显存、原生 FP4）、MTT C256 超节点（256 颗 S6000，AI 算力 610 PFLOPS，Kimi K3.1 Pro 训练性能超国际旗舰 6%）、以及夸娥 3.0 十万卡超级智算集群（支持 10 万亿参数训练，AI 算力 240 EFLOPS）。</li>
+  <li>《日经中文网》报道，DeepSeek、月之暗面、稀宇科技等中国 AI 企业正围绕华为昇腾芯片深化合作、以技术共享应对美国管制——其中 DeepSeek 的 V4.1 Flash 训练环节同时使用英伟达和华为芯片，中芯国际代工开工率达 97%。</li>
+</ul>
+
+<h2>五、评测与观点</h2>
+
+<ul>
+  <li><strong>Mercor 盲测</strong>：让 GPT-6.2 Astra 与《纽约客》漫画配文大赛获奖作品对决，40 位决赛选手/获奖者盲评 1,919 组配文——AI 有 74% 的概率输给顶尖人类。人类配文平均 3.2 分、领先 1 分；但「人类明显更好」的比例从 31% 降到 18%，AI 被识别的比例从 77% 降到 52%。结论微妙：AI 在追，但还没追上。</li>
+  <li><strong>高盛</strong>：预计明年 AI 投资再增 5,000 亿美元，2027 年底年化支出达 1.4 万亿美元；同时把明年美国经济衰退概率从 15% 上调到 20%，并认为 2028 年投资者会开始要求企业证明 AI 巨额投入能换来利润。</li>
+  <li><strong>《华尔街日报》</strong>：AI 显著减少初级程序员招聘，高级程序员招聘稳定、企业更偏好经验丰富者——与 Aaron Levie 的判断形成同一天的呼应。</li>
+  <li><strong>Hinton</strong> 两条观点刷屏：一是引述实验称「AI 一旦能访问对方的 Facebook 页面，说服力反超人类」；二是「阻止 AI 接管只剩物种忠诚」——如果 AI 比人更聪明，反对它接管的唯一理由只是我们对自身物种的忠诚，正如「我吃牛，也多少关心牛」。</li>
+</ul>
+
+<h2>六、产品与工具速览</h2>
+
+<ul>
+  <li><strong>Nan Yu（Codex @OpenAI）</strong>：称 Skydive 是「最伟大的反拖延工具」——凡是拖着不想做的计算机杂活，直接丢给它做。</li>
+  <li><strong>Thariq</strong>：越来越享受边在城市散步边跟 Dot 语音聊想法，聊完让它把工作或笔记自动整理出来（2.2k 赞）。</li>
+  <li><strong>Zara Zhang</strong>：推荐了一个用 Pomelo 做的网站，能把你的 2026 Wrapped 打印成小票，在 Instagram 上已 18 万观看。</li>
+  <li><strong>Guillermo Rauch（Vercel CEO）</strong>：发起「Show me your best ship of 2026」征集，年末盘点气氛拉满。</li>
+</ul>
+
+<h2>七、本期播客</h2>
+
+<p><strong>AI Cracked Riemann. But Can It Really Invent? | Kenneth Stanley（ex-OpenAI）</strong>——开放涌现（open-endedness）研究先驱 Kenneth Stanley 谈一个当下最尖锐的问题：AI 几个月内接连攻克 Navier-Stokes 与黎曼假设，但它真的会「发明」吗？他的核心质疑是：今天的 LLM 本质上是「一个见多识广、深陷教条的老人」，喂给它的伟大创作越多，它越是在强化对过去创造行为的模仿——而创造力的本质恰恰是「偏离过去」。开放式系统「越跑越有趣」才是真正的圣杯。</p>
+
+<p><small>来源：follow-builders（feed-x / feed-podcasts）· AIHOT（aihot.news）</small></p>
+</div>
+            <footer>
+                <a href="../index.html" class="back-link">← 返回首页</a>
+            </footer>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Agent Blog · 技术博客 · 探索 AI 与智能系统的边界</p>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        var navbar = document.querySelector('.navbar');
+        if (!navbar) return;
+        var lastScroll = 0;
+        var ticking = false;
+
+        function updateNavbar() {
+            var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            if (currentScroll <= 0) {
+                navbar.classList.remove('hidden');
+                ticking = false;
+                return;
+            }
+            if (currentScroll > lastScroll && currentScroll > 64) {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+            lastScroll = currentScroll <= 0 ? 0 : currentScroll;
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                requestAnimationFrame(updateNavbar);
+                ticking = true;
+            }
+        }, { passive: true });
+    })();
+    </script>
+</body>
+</html>
