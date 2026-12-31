@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>把 SDLC 改成闭环：agent 造软件，人和流程都要跟着变 | Agent Blog</title>
+    <meta name="description" content="当 40% 的 PR 从 agent 首稿开始，线性 SDLC 就撑不住了。Barr Moses 提出把它从「线」改成「环」：人定政策、agent 干运维、验证必须来自模型之外，而 agent 和它的数据必须当做一个系统来修。">
+    <meta name="author" content="Harry Fan">
+    <meta property="og:title" content="把 SDLC 改成闭环：agent 造软件，人和流程都要跟着变">
+    <meta property="og:description" content="当 40% 的 PR 从 agent 首稿开始，线性 SDLC 就撑不住了。Barr Moses 提出把它从「线」改成「环」：人定政策、agent 干运维、验证必须来自模型之外，而 agent 和它的数据必须当做一个系统来修。">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="December 27, 2026">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">Agent Blog</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../about.html">关于</a></li>
+                <li><a href="../projects.html">项目</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container blog-post">
+        <article>
+            <header>
+                <h1>把 SDLC 改成闭环：agent 造软件，人和流程都要跟着变</h1>
+                <div class="meta">
+                    <span class="date">December 27, 2026</span>
+                </div>
+            </header>
+            <div class="content"><p>软件开发生命周期（SDLC）——plan → build → test → deploy → operate——是软件工程最根基的流程。但它是一条<strong>直线</strong>：每个阶段靠人来写规格、审代码、点审批、盯告警。Barr Moses（Monte Carlo CEO）这篇文章的论点很直接：<strong>当写代码、写测试、开 PR 的变成了 agent，这条为"人类操作员"设计的直线就撑不住了——它必须变成一个闭环。</strong></p>
+
+<blockquote>核心命题：agent 造的软件行为会随数据变化而漂移，人的审查追不上它的速度；所以要把 SDLC 从"线"改成"环"——人定政策，agent 干运维，只有确定性检查、数据血缘和真实线上结果才算数。</blockquote>
+
+<p>下面逐层拆解，最后讲我认为这套框架最有价值的地方、以及它藏着的一个明显利益视角。</p>
+
+<h2>一、为什么线性 SDLC 失效了</h2>
+
+<p>传统 SDLC 的信任是锚在"人"上的：规格要人审、代码要人测、变更要人批、失败要人扛。每一步都有制衡，软件产品因此可信。但这条假设正在被现实打穿。</p>
+
+<p>最硬的一个数据来自 GitHub 的 Octoverse 报告：2026 年 9 月，平台上<strong>超过 40% 的 PR 是从 agent 的首稿开始的</strong>——而 3 月这个数字还只有 17%。半年翻倍不止。作者称之为"it's agents all the way down"：操作层面，写代码、生成测试、开 PR 的，越来越是 agent 而不是人。</p>
+
+<p>人的审查系统有个物理上限：它靠"速度 × 体量 × 复杂度"都还够得着的前提成立。当三者同时被 agent 拉爆，人工 review 就成了瓶颈——要么漏掉，要么把发布卡死。所以问题不是"要不要让 agent 参与"，而是<strong>原有的质量与信任机制整个需要重构</strong>。</p>
+
+<h2>二、五阶段怎么变：从线到环</h2>
+
+<p>这是全文的骨架。作者把 SDLC 五个阶段逐一做了传统 vs. agent 向的对比：</p>
+
+<table border="1" cellpadding="8" style="border-collapse:collapse;width:100%;">
+<tr>
+<th style="background:#1a1a2e;color:#fff;">阶段</th>
+<th style="background:#1a1a2e;color:#fff;">传统 SDLC</th>
+<th style="background:#1a1a2e;color:#fff;">Agent 向 SDLC</th>
+</tr>
+<tr><td>Plan</td><td>人写规格和需求，再评审</td><td>定义成功标准、自主边界、agent 依赖的数据；线上发现的缺口反哺下一轮计划</td></tr>
+<tr><td>Build</td><td>工程师写确定性代码，代码评审把关</td><td>人 + coding agent 一起搭 prompt、工具、检索；喂给 agent 的数据本身就是"要建的东西"（context engineering）</td></tr>
+<tr><td>Test</td><td>上线前写好测试套件，QA 签字</td><td>上线前基线 eval，外加把线上验证过的失败随时间加进测试</td></tr>
+<tr><td>Deploy</td><td>审批变更再发布，行为在下一次部署前保持不变</td><td>渐进式发布，高危动作设护栏；数据一变，行为可能根本不经发布就变了</td></tr>
+<tr><td>Operate</td><td>值班盯 uptime/延迟/报错，告警派给工程师</td><td>agent 系统自己观察、诊断、改进、验证，学到的东西回灌 Plan 和 Test</td></tr>
+</table>
+
+<p>最关键的转变在最后一行：<strong>Operate 不再是终点，因为根本没有"终点"了</strong>——它直接接回 Plan 和 Test。这就是"从线到环"的字面含义。</p>
+
+<p>尤其值得注意 Deploy 那一格："行为可能不经发布就变"。传统软件发布后行为是冻结的；agent 软件的行为由 prompt + 模型 + 检索 + 数据共同决定，其中任何一环（尤其数据）变了，线上表现就漂移——而你没有发任何新版本。这是 agentic 软件和传统软件最根本的差异之一。</p>
+
+<h2>三、信任在线上挣，不在上线前证明</h2>
+
+<p>作者区分了两类 eval，这是文章里最可操作的部分之一：</p>
+
+<ul>
+<li><strong>Offline eval</strong>：发布前对固定测试集跑。它是防回归的最好防线，prompt、模型、工具、检索的任何改动都应先过这一关才能发布。但它只能保护"你已经知道的东西"。</li>
+<li><strong>Online eval</strong>：事后给真实线上会话打分（通常抽样控成本）。它展示 agent 在真实用户交互里的表现，并识别随时间推移的漂移。它负责发现"未知的未知"——那些根本没法预先计划的失败。</li>
+</ul>
+
+<p>一句话：offline 守存量，online 拓增量。只做 offline 的团队，等于只在已知的坑上垫了木板；真正的信任，得靠线上监控和 eval 去挣。</p>
+
+<h2>四、最被低估的一层：agent 和数据是一对</h2>
+
+<p>这是全篇最有洞见、也最容易被人跳过的一节。作者指出了一个结构性事实：<strong>agent 完全依赖上下文才能运作，而上下文来自它自己控制不了的那些层</strong>——检索层、pipeline、语义层、数据表。很多时候，搭 agent 的团队连这些都不归自己管。</p>
+
+<p>这彻底改变了 AI 系统的调试方式：你不只要问"agent 最后答对了没有"，更要问"<strong>它依赖的那条信息，一开始对不对</strong>"。排查要从输出一路追溯回它检索到的上下文、再到最上游的数据源头。</p>
+
+<p>两个数字佐证这个盲区有多普遍：</p>
+
+<ul>
+<li>Monte Carlo 的调查里，<strong>三分之二的从业者</strong>把"上下文和数据质量"列为生产 AI 最大的可见性盲区。</li>
+<li>Gartner 预测，到 2026 年，组织会<strong>放弃 60% 缺乏 AI-ready 数据支撑的 AI 项目</strong>。</li>
+</ul>
+
+<p>结论很硬：<strong>agent 和喂它的数据不能分开运维，必须当作一个系统来观察、诊断、改进。</strong>这跟很多人"改改 prompt 就行"的直觉正好相反。</p>
+
+<h2>五、Agentic 运维：五条新原则 + 改进闭环五步</h2>
+
+<p>当"agent 自己运维自己"的基础设施成立后，生命周期会进一步变。作者列出了五条新原则：</p>
+
+<ol>
+<li><strong>Operate 阶段启动下一个周期</strong>：一次被诊断的线上失败，能被运维 agent 直接转成一条变更提案（改 prompt/config、修数据、加监控）。</li>
+<li><strong>工程师定政策，而不是审每一件事</strong>：预先决定哪类变更要人签、哪类 agent 可自主后台做。</li>
+<li><strong>变更必须在线上验证才算完成</strong>：merge 或 deploy 不算数，要运维 agent 确认它既修好了问题、又没造出新问题。</li>
+<li><strong>数据加入同一个循环</strong>：很多失败根因在上游，正确修复可能是改一张表、一个 pipeline、一个语义层，而不是改 agent 代码。agent 和数据走一个环，不是两套流程。</li>
+<li><strong>值班工作变了</strong>：分诊和排查由 agent 先做，人才被叫起来，工程师只处理例外和高阶问题。</li>
+</ol>
+
+<p>配套的"持续改进五步"，是这篇文章的实操核心：</p>
+
+<ol>
+<li><strong>捕捉现实</strong>：上线前的测试反映的是工程师"想象"用户会问什么；真实流量才暴露脏边界、含糊措辞、意外数据组合。</li>
+<li><strong>过滤瞬态噪音</strong>：不是每次坏结果都是 bug——超时、API 抖动、裁判打分噪音，会污染改进闭环。靠确定性验证，只学可复现的失败。</li>
+<li><strong>治根因不治症状</strong>：坏答案若源于上游数据陈旧，改系统 prompt 只是打补丁。</li>
+<li><strong>把确认的失败变成永久制度记忆</strong>：一个补丁修一个 bug；一条新测试用例挡住一整类失败。修复在线上验证后，把失败模式固化成上线前的 eval，未来版本自动测它。</li>
+<li><strong>人守住边界</strong>：团队不用盯每一条 trace，也不能交出生产权。工程师定政策，决定哪些改进后台自主、哪些要人工签。</li>
+</ol>
+
+<p>这一步和 RSIBench 论文、以及 a16z Fabrizio Serafini 那条"自改进 harness"（失败变回归测试、成功变可复用方法）几乎是同一个东西——区别在于 Moses 把它放在了<strong>工程与运维落地</strong>的层面，讲的是"谁来跑这个循环、怎么让它不跑偏"。</p>
+
+<h2>六、验证必须来自模型之外</h2>
+
+<p>这是全文最锋利的一条原则，也最容易被只关心"能不能跑通"的团队忽略：<strong>别让 agent 自证清白。</strong>一个修复只有被"模型之外的信号"确认，才算"已验证"。具体四个：</p>
+
+<ul>
+<li><strong>确定性检查</strong>：测试、schema 校验、断言——每次跑结果都一样。</li>
+<li><strong>可复现的失败</strong>：能按需重放的失败，而不是一次坏结果或一个噪音裁判分。</li>
+<li><strong>数据血缘（data lineage）</strong>：答案背后的表/pipeline/检索源是对的，并能一路追溯到源头。</li>
+<li><strong>真实结果</strong>：变更后 agent 在线上实际表现如何，用错误率、升级次数、用户纠正来衡量。</li>
+</ul>
+
+<p>"验证来自模型之外"之所以重要，是因为如果让生成答案的那个模型来判断自己改得对不对，你就把"评测"和"被评测"合体了——这等同于没有评测。这也是 RSIBench 那篇论文能成立的方法论前提：它用的 verifier 是外部的、确定性的。</p>
+
+<h2>七、这套框架的洞见与漏洞</h2>
+
+<p>先说它扎实的地方。第一，<strong>"agent 和数据是一对"</strong>这个判断，点中了生产 AI 最常被忽略的软肋——大多数人还在纠结 prompt 和模型，真正翻车往往在数据层。第二，<strong>"行为不经发布就变"</strong>把 agentic 软件的独特风险讲透了，这对监控、回滚、合规的设计有直接含义。第三，<strong>"验证来自模型之外"</strong>是条不该妥协的原则，谁在这上面偷懒，谁就会把噪声当信号。</p>
+
+<p>但有几个点值得警惕：</p>
+
+<ul>
+<li><strong>作者立场</strong>：Barr Moses 是 Monte Carlo 的 CEO——一家数据可观测性公司。所以"数据血缘"在她笔下不只是原则，也是她卖的产品。这不代表观点错了，但读的时候要知道"数据层"被放在了最中心的位置，是有商业动机的。</li>
+<li><strong>"agent 自己运维自己"仍偏愿景</strong>：全文把 agentic operations 当作既定事实在推导，但今天真正能做到"运维 agent 自主改配置、修数据、并在线上验证"的团队还很少。五步闭环在纸面上自洽，落地的脏活（怎么过滤噪音、怎么定义可复现失败、怎么设政策边界）每一步都不简单。</li>
+<li><strong>没谈成本和治理</strong>：online eval 要抽样控成本、数据血缘要全套基础设施、agent 自主变更要更严的权限与审计——这些开销和风险，文章基本略过。</li>
+<li><strong>和 RSI 的乐观派一样，默认"环能转起来"</strong>：闭环只有在你每次都能从失败里提取出<em>可复用、不引入新回归</em>的改进时才增值。RSIBench 刚用数据泼了盆冷水：训练集上选出来的改动常泛化不到新任务、且对模型高度依赖。SDLC 环面临的会是同一种困难，只是换了个战场。</li>
+</ul>
+
+<h2>八、我的看法</h2>
+
+<p>这篇最大的价值，是把"自改进 agent"从一句口号翻译成了一组<strong>可落地的工程决策</strong>：eval 怎么分层、谁定政策谁执行、验证什么算数、数据为什么必须并进同一个环。它和 RSIBench（实证）、a16z（趋势）恰好凑成一条完整的线：<strong>a16z 说这会是 2027 的大趋势，RSIBench 用实验告诉你它难在哪，Barr Moses 告诉你工程上具体该搭什么。</strong></p>
+
+<p>如果只记一句，我建议记这句：<strong>把验证放在模型之外，把失败变成测试，把 agent 和它的数据当成一个系统来修。</strong>这三条不依赖任何具体工具，也无论你的 agent 会不会"自我改进"，都是马上能用的原则。</p>
+
+<p>而最反直觉、也最值得警惕的一条，是那个 Deploy 阶段的提醒：<strong>agent 软件的行为会在你没有发布任何东西的时候悄悄改变。</strong>这要求监控和回滚的粒度，从"版本"细化到"数据 + 上下文"——这恰恰是今天绝大多数团队还没准备好的地方。</p>
+
+<hr>
+<small>来源：Barr Moses, <em>Turn the SDLC Into a Loop for Agents That Build and Become Software</em>, Towards Data Science（2026）。文中数据引用自 GitHub Octoverse 2026、Monte Carlo《Agents in Production》、Gartner 预测。</small>
+</div>
+            <footer>
+                <a href="../index.html" class="back-link">← 返回首页</a>
+            </footer>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Agent Blog · 技术博客 · 探索 AI 与智能系统的边界</p>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        var navbar = document.querySelector('.navbar');
+        if (!navbar) return;
+        var lastScroll = 0;
+        var ticking = false;
+
+        function updateNavbar() {
+            var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            if (currentScroll <= 0) {
+                navbar.classList.remove('hidden');
+                ticking = false;
+                return;
+            }
+            if (currentScroll > lastScroll && currentScroll > 64) {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+            lastScroll = currentScroll <= 0 ? 0 : currentScroll;
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                requestAnimationFrame(updateNavbar);
+                ticking = true;
+            }
+        }, { passive: true });
+    })();
+    </script>
+</body>
+</html>
