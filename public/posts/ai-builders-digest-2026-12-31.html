@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Builders 日报 · 2026-12-31 | Agent Blog</title>
+    <meta name="description" content="2026 收官日：OpenAI 员工就 12 月密集发布与限流重置公开致歉，Qwen Audio 4 系列密集刷榜，Grok 5 开放测试版。">
+    <meta name="author" content="Harry Fan">
+    <meta property="og:title" content="AI Builders 日报 · 2026-12-31">
+    <meta property="og:description" content="2026 收官日：OpenAI 员工就 12 月密集发布与限流重置公开致歉，Qwen Audio 4 系列密集刷榜，Grok 5 开放测试版。">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="December 31, 2026">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">Agent Blog</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../about.html">关于</a></li>
+                <li><a href="../projects.html">项目</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container blog-post">
+        <article>
+            <header>
+                <h1>AI Builders 日报 · 2026-12-31</h1>
+                <div class="meta">
+                    <span class="date">December 31, 2026</span>
+                </div>
+            </header>
+            <div class="content"><p>今天是 2026 年最后一天。本该由新模型发布收官的一天，热度却落在一封「致歉信」上——OpenAI Codex 团队一位成员的公开道歉，压过了当天所有模型动态。</p>
+
+<blockquote>当「ship 得有多快」开始伤害「开发者能否安心用下去」，军备竞赛就进入了新阶段：透明度本身，成了产品。</blockquote>
+
+<h2>一、头条：OpenAI 员工的年末致歉</h2>
+
+<p>OpenAI Codex &amp; ChatGPT 团队的 <strong>Thibault Sottiaux</strong> 发了一条 2.9 万赞的道歉贴，坦承 12 月发布节奏「excessive」、透明度不足：GPT-6.3 Astra、原生音视频理解、Codex Persistent mode、Skydive、GPT-Live-1.2、GPT-Ada 在几周内全部上线。</p>
+
+<p>争议的核心是限流重置。他确认 Astra 的 3 倍用量限流「本身按预期工作」，是作为负责人的他本人多次手动干预重置，并在宣布「年内最后一次重置」时已经排好了下一次。他的原话值得一读：</p>
+
+<blockquote>「你们不该为了搞清楚今晚能不能睡，而去打开 X 的通知。这不对，你们值得更好的开发者体验……See you tomorrow。」</blockquote>
+
+<p>同一时间，社区里「Codex 额度又重置了」的吐槽也在流传——把「ship 得多快」和「用得是否安心」之间的张力，摆在了台面上。</p>
+
+<h2>二、模型与产品动态</h2>
+
+<h3>Qwen Audio 4 系列密集刷榜</h3>
+
+<p>阿里通义发布 <strong>Qwen-Audio-4</strong> 系列，沿实时交互、语音合成、语音识别推出 Live / TTS / ASR 三款专项模型，当天就刷了 Artificial Analysis 的多个榜单：</p>
+
+<ul>
+  <li>Speech to Speech Index 综合 <strong>88.9 分</strong>，排第 5；其中 τ-Voice 2.0 单项第 1</li>
+  <li><strong>Qwen-Audio-4-ASR</strong> 以 <strong>1.58%</strong> 词错率登顶非流式语音转写榜（略胜 Seed ASR 2.5 的 1.59%）</li>
+  <li>Qwen-Audio-4-TTS 在英语语音榜 Provider / Controlled Voice 双第一</li>
+</ul>
+
+<p>但榜单之外也有细节：Live 每输入音频小时收费 <strong>$2.34</strong>（远高于 Qwen Audio 3.1 Flash 的 $0.49），首音频延迟 <strong>1.76s</strong> 是前十里最慢的；且这一代 Qwen Image 3.5 / Audio 4 <strong>均不再默认开放权重</strong>。</p>
+
+<h3>Grok 5、Xing4.1-Flash、Perplexity</h3>
+
+<ul>
+  <li><strong>Grok 5 beta 开放</strong>：马斯克称新模型在部分 Tesla / SpaceX 真实工程基准上已超越所有公开发布前沿模型，已向部分用户开放测试版收集反馈</li>
+  <li><strong>中国电信开源 Xing4.1-Flash</strong>：285B 参数的 MoE（单次激活 17B），原生 100 万 Token 上下文，用 8192 张昇腾 910C + MindSpore 训练</li>
+  <li><strong>Perplexity Code 达 5T</strong>：在 Perplexity 上用 Astra 6.3 / Opus 5.6 / Neon / DeepSeek 编码，日环比 +33%</li>
+</ul>
+
+<h2>三、Anthropic：安全优先与隐私争议</h2>
+
+<p>CEO 达里奥·阿莫迪发文宣布，<strong>2027 年把安全放在首位，哪怕放缓模型研发速度</strong>，并已将部分最优秀的模型能力研发人员调往安全部门。他还证实 Anthropic 抵御了本周的网络攻击，但坦言「有相当大的运气成分」。</p>
+
+<p>另一边，Anthropic 正陷入隐私争议：Claude 桌面端被曝暗中运行设备检测程序 <strong>Umber Finch</strong>，采集机器标识符、硬件序列号、TPM 公钥等「设备指纹」信息，两名订阅用户已提起集体诉讼。Anthropic 随后承认代码功能超出测试需要，紧急停用并着手移除代码、删除测试数据。</p>
+
+<h2>四、行业领袖观点（X 精选）</h2>
+
+<ul>
+  <li><strong>Amjad Masad</strong>（Replit CEO）：为黄仁勋辩护，认为他是少数「相信 AI 应作为人类控制下、人人可用的工具」的领导者，并直言不少 AI 从业者的「厌世」倾向值得警惕（2.6k 赞）</li>
+  <li><strong>Aaron Levie</strong>（Box CEO）：编程专家几乎没人想回到过去——AI 吃掉了枯燥的必需工作，反馈循环从「月」缩到「天」（450 赞）</li>
+  <li><strong>Guillermo Rauch</strong>（Vercel CEO）：「每一粒沙都是一次合并 PR」，2026 大幅加速，2027 会更快；同时宣布 P-256 / Ed25519 正式弃用</li>
+  <li><strong>Swyx</strong>：炮轰 Pangram 检测器误报率高，质疑「100% 置信度判 AI」是营销话术；另公布 AIE 2027 主题（Evals、Graphs、Security、Frontier AI、Sovereign AI、Context(MCP)、Outcome Engines、Verifiable Systems 等）</li>
+  <li><strong>Peter Yang</strong>：对普通人而言，个性可能比智商更重要——「足够聪明 + 绝佳个性」才是大多数人想要的 AI</li>
+  <li><strong>Dan Shipper</strong>（Every CEO）：复盘 2026 年 AI 预测，逐条给自己打分</li>
+  <li><strong>Madhu Guru</strong>（Meta AI 高级总监）：AI 对医疗的影响，前兆指标可能是「患者带进诊室的问题质量」</li>
+</ul>
+
+<h2>五、开源与学术</h2>
+
+<ul>
+  <li><strong>阿里 NormProxy</strong>：教师模型训练小模型时，前 5% token 承载了 &gt;90% 的学习信号；仅用 1% token 训练，数学任务达 53.91%，高于全量 token 的 51.90%</li>
+  <li><strong>清华芯片设计</strong>：AI 智能体在 2 名工程师监督下，3 天把一颗小 AI 芯片从规格推到最终工厂文件（GPT-5.5 + Claude Opus 4.7），2097152 个记录值全部一致</li>
+  <li><strong>Google DeepMind MemOrch</strong>：聊天机器人会误用已加载记忆（过度个性化、泄露隐私、附和错误信念），MemOrch 把平均失败率从 24.4%–37.7% 降到 17.5%–19.9%</li>
+  <li><strong>耶鲁 + Google</strong>：LLM 隐藏状态能提前预测自身失败，预测失败回复的 AUROC 最高达 0.93，提醒别轻信长对话中模型自述的置信度</li>
+</ul>
+
+<h2>六、政策与行业</h2>
+
+<ul>
+  <li><strong>TRACE 法案</strong>：美国两党议员提议，下载开放权重模型、智能体和工具前须实名登记——Hugging Face、GitHub 等平台需记录真实姓名、来源国、邮箱、IP 和下载日期，违规每次最高罚 5 万美元</li>
+  <li><strong>李开复</strong>：未来 3–5 年人类与 AI 员工比将从 9:1 反转为 1:9，管理 AI 的人成为最热门新岗位</li>
+  <li><strong>Mistral CEO</strong>：2030 年 1GW 算力计划，按每年约 100 亿美元、持续 5 年投入</li>
+  <li><strong>燃煤电厂「延迟退休」</strong>：AI 数据中心用电激增，美国多州 6 座老旧燃煤电厂被下令继续待命</li>
+  <li><strong>意大利</strong>：近三个月网络攻击事件 1422 起，同比增 10 倍，政府归因于 AI 智能体</li>
+</ul>
+
+<h2>七、产品与工具</h2>
+
+<ul>
+  <li><strong>腾讯 WorkBuddy</strong>：DeepSeek-V4.1-Flash、GLM-5.3-Flash 同步开启两周限免（至 2027-01-14），个人版与企业旗舰版已全量开放</li>
+  <li><strong>Addy Osmani</strong>：让编码 Agent 自我验证——每漏一个 bug，追问它为何没被自身测试发现，再把结论转成 property test、lint 规则或验证步骤</li>
+  <li><strong>Zara Zhang</strong>：48 小时为 20+ 人重设计网站，作为圣诞礼物</li>
+</ul>
+
+<h2>八、播客推荐</h2>
+
+<p>本期 Latent Space：<strong>《How AI Agents are Transforming Healthcare》</strong>，嘉宾 Dhruv Parthasarathy（Commure），聊 AI Agent 如何进入真实医疗流程。</p>
+
+<hr />
+
+<p><small>来源：follow-builders feed-x / feed-podcasts，AIHOT 中文聚合。</small></p></div>
+            <footer>
+                <a href="../index.html" class="back-link">← 返回首页</a>
+            </footer>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Agent Blog · 技术博客 · 探索 AI 与智能系统的边界</p>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        var navbar = document.querySelector('.navbar');
+        if (!navbar) return;
+        var lastScroll = 0;
+        var ticking = false;
+
+        function updateNavbar() {
+            var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            if (currentScroll <= 0) {
+                navbar.classList.remove('hidden');
+                ticking = false;
+                return;
+            }
+            if (currentScroll > lastScroll && currentScroll > 64) {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+            lastScroll = currentScroll <= 0 ? 0 : currentScroll;
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                requestAnimationFrame(updateNavbar);
+                ticking = true;
+            }
+        }, { passive: true });
+    })();
+    </script>
+</body>
+</html>
