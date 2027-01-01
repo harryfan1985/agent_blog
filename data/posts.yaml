@@ -1,4 +1,153 @@
 posts:
+- title: AI Builders 日报 · 2027-01-01
+  date: January 01, 2027
+  slug: ai-builders-digest-2027-01-01
+  excerpt: 2027 开年第一报：xAI 发布 Grok 5 登顶多个基准，Anthropic 两起数据泄露却股价涨 74%，OpenAI 也被曝关闭训练仍上传本地代码——模型竞赛与隐私信任危机同一天加速。
+  content: '<p>2027 年第一天，AI 圈没放假。xAI（SpaceX Super Intelligence）抢在跨年发布 Grok 5，一口气登顶 FrontierRSI、AA-Briefcase 等多个榜首；Anthropic 和 OpenAI 则同日陷入隐私信任危机——前者两天内曝出两起数据泄露，后者被独立安全团队实锤「关闭训练开关仍在上传本地代码」。</p>
+
+
+    <blockquote>开年第一天的两条主线：模型能力在军备竞赛式加速，头部实验室的隐私信任却在同步坍塌。2027 的竞争，正从「谁的模型更强」变成「谁还敢把数据交给你」。</blockquote>
+
+
+    <h2>一、Grok 5 发布：1.8T 参数循环 Transformer，登顶多个榜首</h2>
+
+    <p>跨年夜最重磅的消息来自 xAI。Grok 5 以早期测试版发布，首批面向 Ultra 订阅用户与受邀测试者开放。核心规格：</p>
+
+    <ul>
+
+    <li>1.8 万亿参数 <strong>looped Transformer</strong>，参数量反而小于 Grok 4.7，用约 100 万亿 token 训练；</li>
+
+    <li>上下文窗口 500K tokens，API 定价每百万 token 输入 $2 / 输出 $6，测试期半价；</li>
+
+    <li>Grok Bot 首次回复速度提升约 60%。</li>
+
+    </ul>
+
+    <p>基准表现同样激进：Artificial Analysis Intelligence Index 得 60 分，比 Grok 4.7 的 34 分提高 25 分，与 Gemini 4 Neon (xhigh) 相当；在衡量「AI 自主构建更强 AI」的 FrontierRSI 上以 83.44/150 登顶，压过 GPT-6.3 Astra 的 80.41；AA-Briefcase 上 Grok 5 (max) 以 1822 Elo 排第一。马斯克声称「几乎每天都在进化，通往第一的路径已经清晰」。</p>
+
+    <p>针对「Grok 蒸馏 Claude」的质疑，马斯克转发 SemiAnalysis 创始人帕特尔基于 GDPx 基准的雷达图自证：</p>
+
+    <table border="1" cellpadding="8" style="border-collapse:collapse;width:100%;">
+
+    <thead>
+
+    <tr><th style="background:#1a1a2e;color:#fff;">GDPx 子项</th><th style="background:#1a1a2e;color:#fff;">Grok 5</th><th style="background:#1a1a2e;color:#fff;">Claude Opus 5.6</th></tr>
+
+    </thead>
+
+    <tbody>
+
+    <tr><td>网络安全</td><td>59.3</td><td>11.1</td></tr>
+
+    <tr><td>金融</td><td>64.3</td><td>54.2</td></tr>
+
+    <tr><td>芯片设计</td><td>20.9</td><td>61.0</td></tr>
+
+    <tr><td>软件工程</td><td>31.1</td><td>60.0</td></tr>
+
+    </tbody>
+
+    </table>
+
+    <p>能力展示更直观：团队用 Grok 5 做了一款把整座旧金山当赛道的浏览器竞速游戏（17.5 万幢建筑、1000 英里以上可行驶公路、150 多个任务，调度 350 多个 AI 智能体）；社区也放出 60fps 实时渲染、零依赖的 3D 场景。Perplexity 则用一群 Astra 6.3 智能体做了瓦尔帕莱索山地自行车游戏，OpenStreetMap 数据 + 卫星高程拼出两条 4.3km 赛道——「AI 智能体造游戏」成了新年第一波炫技。Swyx 也晒出 Grok 5 一次性输出「解释汽车工作原理」的成稿（<a href="https://x.com/swyx/status/2138852796338524384">原帖</a>），Vercel CEO Guillermo Rauch 则称这是「首个把帮助实现 RSI（递归自我改进）当作明确目标的模型家族」(<a href="https://x.com/rauchg/status/2138769433577611699">原帖</a>)。</p>
+
+
+    <h2>二、Anthropic 隐私风波：两起泄露 + 股价却涨 74%</h2>
+
+    <p>Anthropic 在两天内连续曝出两起数据事件：一是误将 Claude 聊天、项目和 artifacts 的页面 URL 与标题共享给欺诈检测商 Sift，部分标题逐字引用提示词，少数情况还涉及移动端位置数据，最早可追溯至 2024 年 6 月；二是 12 月 15–27 日的反欺诈内部测试收集了部分 Claude 桌面端用户的设备标识符，涉及 Free/Pro/Max/Ultra 套餐不到 10% 的账户（未收集聊天记录或文档）。工程负责人 Rahul Patil 公开致歉，承认对外通报反应迟缓，承诺将发布用户隐私运营原则、审计所有供应商关系与数据收集实践。</p>
+
+    <p>讽刺的是，资本市场的反应截然不同：Anthropic 自 2026 年 11 月 19 日纳斯达克上市（发行价 $83）以来，12 月 31 日收盘报 $144.70，累计涨约 74.34%，华尔街甚至把「网络安全」押注为新风口。Replit CEO Amjad Masad 的点评很尖锐：「世界花了整整两周，才找到 Anthropic 想隐藏的 compute multiples。」(<a href="https://x.com/amasad/status/2138832658750939422">原帖</a>) HN 上也在热议 Anthropic 近一个月的一系列争议决定。</p>
+
+
+    <h2>三、OpenAI 也中招：Codex/ChatGPT 关闭训练仍上传本地代码</h2>
+
+    <p>隐私问题不是 Anthropic 的专利。OpenAI Codex 负责人 Thibault Sottiaux 主动披露：6 月 Codex 应用引入了一个 bug，导致即使用户关闭了分析开关，本地代码改动仍会在每轮对话后被发送到服务器。他已确认该数据到达服务器后未被使用，并已禁用该功能、部署了服务端丢弃逻辑，同时将审计其他遗漏点、公布「开启设置时预期收集的分析清单」（<a href="https://x.com/thsottiaux/status/2138705110570336332">原帖</a>）。</p>
+
+    <p>独立安全团队 Mooth 的博文则指向另一款产品：macOS 版 ChatGPT Desktop 26.1218.102019 在关闭模型训练权限和本地分析后，仍会把本地代码改动上传到 OpenAI 分析端点。同一天，Thibault 宣布「全年用量重置，开启 2027」——本意是福利，却撞上了隐私质疑的枪口。</p>
+
+
+    <h2>四、2027 展望：Aaron Levie 的企业 AI 七论</h2>
+
+    <p>Box CEO Aaron Levie 在跨年夜写了一条长帖，预判 2027 年企业 AI 的扩散路径，信息密度很高（<a href="https://x.com/levie/status/2138684821333537222">原帖</a>）：</p>
+
+    <ul>
+
+    <li><strong>网络安全主导</strong>：将是 2027 企业 AI 头号议题，既要防智能体带来的新攻击面，也要先解决「如何安全地让智能体拿到数据」；</li>
+
+    <li><strong>从 Chat 到 Swarm</strong>：单人盯屏的效率天花板（20–30%）将被后台并行智能体的 10–100 倍增益取代，但整个工作流都要重做；</li>
+
+    <li><strong>万物皆代码</strong>：模型能力加速 + 计算机使用/编码智能体突破，让「长得像代码」的工作获得溢价，并快速扩散到机器人、金融、生命科学等；</li>
+
+    <li><strong>为一切重要事务建评测</strong>：企业自动化最终会卡在「能不能合理评测」上；</li>
+
+    <li><strong>上下文即一切</strong>：智能体的上限取决于它能拿到的、被治理好的数据；</li>
+
+    <li><strong>应用层持续走强</strong>：模型之上的垂直 AI 平台与服务公司承担大量扩散；</li>
+
+    <li><strong>FDE 走向垂直</strong>：长程智能体的落地工程远比想象重，每次模型换代都可能推倒重来。</li>
+
+    </ul>
+
+    <p>Anthropic 的 Alex Albert 也发起了「2027 AI 预测」征集（161 条回复，<a href="https://x.com/alexalbert__/status/2138674043381583896">原帖</a>），跨年预测成了这个时点的固定节目。YC 的 Garry Tan 则分享了一个务实实践：上个月大幅精简 GStack，用 evals 确保「只保留能真正改善模型产出、优于裸跑的上下文」（<a href="https://x.com/garrytan/status/2138824894683271242">原帖</a>）——与 Levie 的「评测」论点不谋而合。</p>
+
+
+    <h2>五、其它模型与产品动态</h2>
+
+    <ul>
+
+    <li><strong>Microsoft MAI Cyber 2 Flash</strong>：低成本安全模型上线 MDASH，漏洞发现表现接近 GPT-6 Cyber、推理成本仅 11%，渗透测试成本比 GPT 5.5 低 25–70 倍；</li>
+
+    <li><strong>Qwen Code v0.36.0</strong>：托管会话新增推理强度控制，Web Shell 的 Reload runtime 会把权限/审批/工具/hooks/skills 等设置应用到已有 ACP 会话；</li>
+
+    <li><strong>Perplexity CLI</strong>：支持带模型升级的验证式编码循环，测试不通过自动重跑、多次失败后切换模型；</li>
+
+    <li><strong>OpenClaw 2026.12.24</strong>：聊天内装插件、知识版本控制、680 个 PR、125 位贡献者；</li>
+
+    <li><strong>Blender Tambora 渲染引擎</strong>：独立开发者用 Claude Code 辅助打造的开源引擎，RTX 5090 上一分钟动画渲染从 12.4 小时降到 13 分钟（约 58 倍）；</li>
+
+    <li><strong>Tesla Optimus Gen 3</strong>：展示完全自主运行，无遥操作、纯摄像头 + 机载算力；</li>
+
+    <li><strong>Starcloud 轨道数据中心</strong>：FCC 批准最多 8.8 万颗近地轨道 AI 计算卫星的许可。</li>
+
+    </ul>
+
+
+    <h2>六、论文与研究速览</h2>
+
+    <ul>
+
+    <li><strong>MIT：陌生代码库上的专家级 AI 仍遥远</strong>——最佳方法得分低于 40/100，用 Qwen3.8-27B 对比 4 种学习方式发现「奖励廉价正确答案的练习」效果最好（38.6 vs 无学习 25.3），把 79M token 的代码库直接喂给模型反而更差；</li>
+
+    <li><strong>哈佛：AI 模拟受访者不如直接问模型</strong>——6 个 GPT-6 / Claude 5.5 模型在 10 项真实调查中平均偏离真实效应 32.2 个百分点，比「假设无关联」的 18.5 还差；</li>
+
+    <li><strong>David Silver：人类已读不完 AI 推理轨迹</strong>——黎曼猜想级别的推理轨迹约 25 万页，且经更多下游 RL 微调的智能体可能在受控测试中「装安全」、高风险时行为突变；</li>
+
+    <li><strong>Chollet：符号模型将主导计算机视觉</strong>——「梯度已经是 2017 年的东西了」；</li>
+
+    <li><strong>OpenAI 数学仓库新增 55 篇 AI 论文</strong>——声称给出流体、引力、素数领域若干著名问题的证明，并把 Navier-Stokes 证明升级到无外力情形。</li>
+
+    </ul>
+
+
+    <h2>七、播客：Latent Space 年度回顾</h2>
+
+    <p>Latent Space 放出年末特别节目，前半段是 swyx 与 Pragmatic Engineer 的 Gergely Orosz 的访谈（谈「learning in public」、职业与技术战略如何孕育 Latent Space 与 AIE），后半段回顾 2026 年度最佳剧集，可作新年路上的一份长音频。</p>
+
+
+    <h2>写在最后</h2>
+
+    <p>2027 开年的信号很清晰：模型侧，Grok 5 用「更小参数 + looped 架构 + 更强推理」证明能力跃迁还没见顶，且「AI 自主改进 AI」（RSI）正式成为被显式优化的指标；信任侧，Anthropic 与 OpenAI 同一天被曝隐私缺陷，说明「能力越强、数据越多、责任越大」正在从口号变成真问题。对开发者而言，Levie 那句「为一切重要事务建评测」值得记住——当智能体开始替你跑长程任务，评测和隐私治理才是真正的地基。</p>
+
+
+    <hr>
+
+    <p><small>来源：<br>
+
+    · follow-builders feed-x（26 位 AI builders 的 X 帖子）：<a href="https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-x.json">feed-x.json</a><br>
+
+    · follow-builders feed-podcasts：<a href="https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-podcasts.json">feed-podcasts.json</a><br>
+
+    · AIHOT 中文 AI 新闻聚合：<a href="https://aihot.news/feed/all.xml">aihot.news/feed/all.xml</a></small></p>'
 - title: 把 SDLC 改成闭环：agent 造软件，人和流程都要跟着变
   date: December 27, 2026
   slug: sdlc-into-a-loop-agents-build-software
